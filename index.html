@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="main_styles.css?v=1.0.8">  <!--for cache busting -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="main_styles.css?v=1.1.0">  <!--for cache busting -->
     <link id="favicon" rel="icon" type="image/png" href="images/home.png">
     <script src="https://kit.fontawesome.com/2338e2b11b.js" crossorigin="anonymous"></script>
     <title>Home | Sachin</title>
@@ -54,9 +63,9 @@
         </ul>   
     </nav>
     <div class="mode-change">
-        <a href="#">
+        <a href="#" id="theme-toggle" aria-label="Toggle theme">
             <i class="fa-solid fa-sun"></i>
-            <span class="tooltip">This feature is not implemented yet 🙂</span>
+            <span class="tooltip">Switch to Light Mode</span>
         </a>
     </div>
 </header>
@@ -73,7 +82,7 @@
         </div>
     </div>
     <div class="hero-image">
-        <img src="images/background.jpg" alt="Hero Image">
+        <img src="images/potrait.png" alt="Hero Image">
     </div>
 
 <a href="#about" class="scroll-down-link">
@@ -93,7 +102,7 @@
 <section id="about" class="About-me">
     <div class="about-container">
         <div class="about-image">
-            <img src="images/background.jpg" alt="Profile Image">
+            <img src="images/potrait.png" alt="Profile Image">
         </div>
         
         <div class="about-content">

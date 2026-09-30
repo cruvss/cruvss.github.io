@@ -29,28 +29,59 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    const modeToggle = document.querySelector(".mode-change i");
+    // --------------------------- Theme Toggle (Light / Dark Mode) ---------------------------
+    const themeToggleBtn = document.getElementById("theme-toggle") || document.querySelector(".mode-change a");
+    const modeToggleIcon = document.querySelector(".mode-change i");
+    const modeTooltip = document.querySelector(".mode-change .tooltip");
 
-    modeToggle.addEventListener("click", () => {
-        // Toggle light mode class on the body
-        document.body.classList.toggle("light-mode");
-
-        // Apply or remove light-mode class from specific elements
-        document.querySelector(".header").classList.toggle("light-mode");
-        document.querySelectorAll(".navbar li").forEach(item => {
-            item.classList.toggle("light-mode");
-        });
-        document.querySelector(".tooltip").classList.toggle("light-mode");
-
-        // Change icon and tooltip text dynamically
-        if (document.body.classList.contains("light-mode")) {
-            modeToggle.classList.replace("fa-sun", "fa-moon");
-            modeToggle.nextElementSibling.textContent = "This feature is not implemented yet 🙂";
+    function applyTheme(theme) {
+        const isLight = theme === "light";
+        if (isLight) {
+            document.body.classList.add("light-mode");
+            document.documentElement.classList.add("light-mode");
+            if (modeToggleIcon) {
+                modeToggleIcon.classList.remove("fa-sun");
+                modeToggleIcon.classList.add("fa-moon");
+            }
+            if (modeTooltip) {
+                modeTooltip.textContent = "Switch to Dark Mode";
+            }
         } else {
-            modeToggle.classList.replace("fa-moon", "fa-sun");
-            modeToggle.nextElementSibling.textContent = "This feature is not implemented yet 🙂";
+            document.body.classList.remove("light-mode");
+            document.documentElement.classList.remove("light-mode");
+            if (modeToggleIcon) {
+                modeToggleIcon.classList.remove("fa-moon");
+                modeToggleIcon.classList.add("fa-sun");
+            }
+            if (modeTooltip) {
+                modeTooltip.textContent = "Switch to Light Mode";
+            }
         }
-    });
+    }
+
+    // Determine initial theme
+    const savedTheme = localStorage.getItem("theme");
+    const systemPrefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    const initialTheme = savedTheme ? savedTheme : (systemPrefersLight ? "light" : "dark");
+    applyTheme(initialTheme);
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const currentIsLight = document.body.classList.contains("light-mode") || document.documentElement.classList.contains("light-mode");
+            const newTheme = currentIsLight ? "dark" : "light";
+            applyTheme(newTheme);
+            localStorage.setItem("theme", newTheme);
+        });
+    }
+
+    if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+            if (!localStorage.getItem("theme")) {
+                applyTheme(e.matches ? "light" : "dark");
+            }
+        });
+    }
 });
 
 
