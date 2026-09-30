@@ -12,7 +12,7 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="main_styles.css?v=1.1.0">  <!--for cache busting -->
+    <link rel="stylesheet" href="main_styles.css?v=1.7.2">  <!--for cache busting -->
     <link id="favicon" rel="icon" type="image/png" href="images/home.png">
     <script src="https://kit.fontawesome.com/2338e2b11b.js" crossorigin="anonymous"></script>
     <title>Home | Sachin</title>
@@ -20,7 +20,7 @@
 
 
 <body>
-<script src="script.js"></script>
+<script src="script.js?v=1.7.2"></script>
 <header class="header">
     <a class="cruvs" href="index.html"><span class="logo" >Cruvs</span></a>
     <nav class="navbar">
@@ -81,8 +81,322 @@
             <a href="https://www.linkedin.com/feed/" class="btn btn-secondary" target="_blank">View LinkedIn</a>
         </div>
     </div>
-    <div class="hero-image">
-        <img src="images/potrait.png" alt="Hero Image">
+    <div class="hero-visual" id="hero-visual">
+        <div class="cozy-glow"></div>
+        <svg class="cozy-desk-scene" viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cozy developer coding at workstation with coffee and cat">
+            <defs>
+                <!-- Room Backdrop Gradient -->
+                <linearGradient id="wallGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" class="wall-stop-1" stop-color="#141824" />
+                    <stop offset="100%" class="wall-stop-2" stop-color="#1e2436" />
+                </linearGradient>
+
+                <!-- Window Night Sky -->
+                <linearGradient id="windowNightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0b1120" />
+                    <stop offset="60%" stop-color="#1e1b4b" />
+                    <stop offset="100%" stop-color="#312e81" />
+                </linearGradient>
+
+                <!-- Window Day Sky -->
+                <linearGradient id="windowDaySky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#60a5fa" />
+                    <stop offset="65%" stop-color="#93c5fd" />
+                    <stop offset="100%" stop-color="#fef08a" />
+                </linearGradient>
+
+                <!-- Desk Wood Gradient -->
+                <linearGradient id="deskWood" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#b47b4f" />
+                    <stop offset="35%" stop-color="#8c532b" />
+                    <stop offset="100%" stop-color="#5f3517" />
+                </linearGradient>
+
+                <!-- Desk Rim / Shadow -->
+                <linearGradient id="deskRim" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4a2810" />
+                    <stop offset="100%" stop-color="#2d1707" />
+                </linearGradient>
+
+                <!-- Lamp Light Beam Gradient -->
+                <linearGradient id="lampCone" x1="0%" y1="0%" x2="40%" y2="100%">
+                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45" />
+                    <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Laptop Screen Beam -->
+                <linearGradient id="screenBeam" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Hoodie Gradient -->
+                <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="100%" stop-color="#4338ca" />
+                </linearGradient>
+
+                <!-- Skin Gradient -->
+                <linearGradient id="skinTone" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fcd34d" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+
+                <!-- Cat Ginger Fur -->
+                <linearGradient id="catFur" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fb923c" />
+                    <stop offset="100%" stop-color="#ea580c" />
+                </linearGradient>
+
+                <!-- Clip Path for Window -->
+                <clipPath id="windowClip">
+                    <rect x="55" y="35" width="120" height="150" rx="14" />
+                </clipPath>
+            </defs>
+
+            <!-- ==================== ROOM WALL ARCH & BACKDROP ==================== -->
+            <g class="room-backdrop">
+                <rect x="25" y="15" width="470" height="425" rx="30" class="room-arch" fill="url(#wallGradient)" />
+                <line x1="30" y1="410" x2="490" y2="410" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+            </g>
+
+            <!-- ==================== WINDOW WITH DUAL THEME SKY ==================== -->
+            <g class="scene-window">
+                <!-- Window Outer Trim -->
+                <rect x="51" y="31" width="128" height="158" rx="18" fill="#1f2937" stroke="rgba(255,255,255,0.12)" stroke-width="2" class="window-frame" />
+                
+                <!-- Window Sky Content (Clipped) -->
+                <g clip-path="url(#windowClip)">
+                    <rect x="55" y="35" width="120" height="150" class="window-sky" fill="url(#windowNightSky)" />
+                    
+                    <!-- Night Elements: Moon & Stars -->
+                    <g class="window-night-elements">
+                        <path d="M 142 55 A 14 14 0 0 0 152 74 A 16 16 0 1 1 142 55 Z" fill="#fef08a" class="crescent-moon" />
+                        <circle cx="80" cy="60" r="1.5" fill="#ffffff" class="window-star star-1" />
+                        <circle cx="115" cy="72" r="1.8" fill="#ffffff" class="window-star star-2" />
+                        <circle cx="95" cy="100" r="1.2" fill="#ffffff" class="window-star star-3" />
+                        <circle cx="70" cy="120" r="1.6" fill="#ffffff" class="window-star star-4" />
+                        <circle cx="130" cy="115" r="1.3" fill="#ffffff" class="window-star star-5" />
+                        <circle cx="105" cy="140" r="1.5" fill="#ffffff" class="window-star star-6" />
+                    </g>
+
+                    <!-- Day Elements: Sun & Clouds -->
+                    <g class="window-day-elements">
+                        <circle cx="140" cy="65" r="16" fill="#fde047" class="day-sun" />
+                        <path d="M 65 110 Q 75 95 90 100 Q 105 92 118 105 Q 128 112 120 120 L 70 120 Z" fill="rgba(255,255,255,0.85)" class="day-cloud" />
+                    </g>
+                </g>
+
+                <!-- Window Crossbars & Sill -->
+                <line x1="55" y1="110" x2="175" y2="110" stroke="#1f2937" stroke-width="3" />
+                <line x1="115" y1="35" x2="115" y2="185" stroke="#1f2937" stroke-width="3" />
+                <rect x="47" y="185" width="136" height="7" rx="3" fill="#374151" class="window-sill" />
+            </g>
+
+            <!-- ==================== WALL DECOR & SHELF ==================== -->
+            <g class="wall-decor">
+                <!-- Mini Framed Art -->
+                <rect x="205" y="42" width="60" height="42" rx="4" fill="#1e2436" stroke="#475569" stroke-width="2" />
+                <circle cx="230" cy="60" r="10" fill="#f97316" opacity="0.8" />
+                <path d="M 215 75 Q 235 62 255 75" stroke="#38bdf8" stroke-width="2" fill="none" />
+
+                <!-- Floating Shelf -->
+                <rect x="290" y="70" width="125" height="7" rx="3" fill="#8c532b" />
+                <path d="M 305 77 L 305 88 L 313 77 Z" fill="#475569" />
+                <path d="M 395 77 L 395 88 L 403 77 Z" fill="#475569" />
+
+                <!-- Books on shelf -->
+                <rect x="302" y="45" width="8" height="25" rx="1" fill="#ec4899" />
+                <rect x="312" y="40" width="10" height="30" rx="1" fill="#3b82f6" />
+                <rect x="324" y="48" width="7" height="22" rx="1" fill="#10b981" />
+                <g transform="translate(333, 49) rotate(16)">
+                    <rect x="0" y="0" width="8" height="22" rx="1" fill="#f59e0b" />
+                </g>
+
+                <!-- Mini Succulent on shelf -->
+                <rect x="375" y="55" width="16" height="15" rx="2" fill="#e2e8f0" />
+                <path d="M 383 55 Q 380 45 374 48 Q 382 52 383 55 Z" fill="#10b981" />
+                <path d="M 383 55 Q 388 42 393 46 Q 386 52 383 55 Z" fill="#059669" />
+                <path d="M 383 55 Q 384 40 382 35 Q 386 42 383 55 Z" fill="#34d399" />
+                <path d="M 388 65 Q 396 72 393 84" stroke="#10b981" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- ==================== DESK & CHAIR BACKDROP ==================== -->
+            <g class="desk-group">
+                <ellipse cx="260" cy="385" rx="200" ry="14" fill="rgba(0,0,0,0.3)" />
+                <rect x="80" y="325" width="12" height="75" rx="3" fill="#374151" />
+                <rect x="428" y="325" width="12" height="75" rx="3" fill="#374151" />
+                <line x1="86" y1="365" x2="434" y2="365" stroke="#374151" stroke-width="4" />
+                <rect x="50" y="305" width="420" height="14" rx="6" fill="url(#deskWood)" />
+                <rect x="52" y="318" width="416" height="8" rx="3" fill="url(#deskRim)" />
+            </g>
+
+            <g class="coder-chair">
+                <rect x="255" y="365" width="10" height="30" rx="3" fill="#1f2937" />
+                <path d="M 235 395 L 285 395" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
+                <circle cx="235" cy="397" r="3" fill="#111827" />
+                <circle cx="285" cy="397" r="3" fill="#111827" />
+                <rect x="215" y="335" width="80" height="16" rx="6" fill="#374151" />
+                <rect x="272" y="195" width="22" height="145" rx="9" fill="#1f2937" />
+                <rect x="276" y="205" width="14" height="125" rx="6" fill="#475569" />
+            </g>
+
+            <!-- ==================== DESK LAMP & WARM LIGHT CONE ==================== -->
+            <g class="desk-lamp-group" id="interactive-lamp" title="Click to toggle desk light!">
+                <!-- Light Cone -->
+                <polygon points="128,198 45,315 285,315" fill="url(#lampCone)" class="lamp-light-beam" id="lamp-beam" />
+                
+                <!-- Base & Neck -->
+                <rect x="75" y="296" width="34" height="9" rx="4" fill="#cbd5e1" class="lamp-metal" />
+                <circle cx="92" cy="296" r="4" fill="#94a3b8" />
+                <line x1="92" y1="296" x2="84" y2="235" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" class="lamp-metal" />
+                <circle cx="84" cy="235" r="4" fill="#94a3b8" />
+                <line x1="84" y1="235" x2="124" y2="198" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" class="lamp-metal" />
+                <circle cx="124" cy="198" r="4" fill="#94a3b8" />
+
+                <!-- Lamp Shade / Bulb -->
+                <g class="lamp-head" transform="translate(124, 198) rotate(32)">
+                    <path d="M -14 -4 L 14 -4 L 20 16 L -20 16 Z" fill="#f59e0b" class="lamp-shade" />
+                    <circle cx="0" cy="13" r="7" fill="#fef08a" class="lamp-bulb" />
+                </g>
+            </g>
+
+            <!-- ==================== STEAMING COFFEE MUG ==================== -->
+            <g class="coffee-mug-group" id="interactive-mug" title="Coffee = Code!">
+                <ellipse cx="152" cy="307" rx="12" ry="3" fill="rgba(0,0,0,0.25)" />
+                <rect x="142" y="278" width="22" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="mug-body" />
+                <path d="M 153 290 Q 153 287 150.5 287 Q 148 287 148 289.5 Q 148 293 153 296 Q 158 293 158 289.5 Q 158 287 155.5 287 Q 153 287 153 290 Z" fill="#ef4444" />
+                <path d="M 142 284 C 134 284, 134 298, 142 298" stroke="#f8fafc" stroke-width="3" fill="none" class="mug-handle" />
+                <ellipse cx="153" cy="278" rx="10" ry="3" fill="#78350f" />
+
+                <!-- Rising Steam -->
+                <g class="steam-group">
+                    <path d="M 148 274 Q 144 260 150 250 T 146 235" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" class="steam-path steam-1" />
+                    <path d="M 153 273 Q 158 258 152 246 T 156 230" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" class="steam-path steam-2" />
+                    <path d="M 158 274 Q 154 262 160 252 T 155 238" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" stroke-linecap="round" class="steam-path steam-3" />
+                </g>
+            </g>
+
+            <!-- ==================== POTTED MONSTERA PLANT ==================== -->
+            <g class="desk-plant-group">
+                <ellipse cx="430" cy="308" rx="18" ry="4" fill="rgba(0,0,0,0.25)" />
+                <path d="M 416 280 L 444 280 L 440 307 L 420 307 Z" fill="#ea580c" />
+                <rect x="414" y="275" width="32" height="6" rx="2" fill="#c2410c" />
+
+                <g class="plant-leaves">
+                    <path d="M 426 276 Q 405 258 410 240 Q 425 248 428 274 Z" fill="#15803d" class="leaf leaf-1" />
+                    <line x1="426" y1="276" x2="411" y2="242" stroke="#166534" stroke-width="1" />
+                    <path d="M 430 275 Q 425 240 435 224 Q 448 242 432 274 Z" fill="#22c55e" class="leaf leaf-2" />
+                    <line x1="430" y1="275" x2="433" y2="228" stroke="#15803d" stroke-width="1" />
+                    <path d="M 432 276 Q 455 255 450 236 Q 436 248 431 275 Z" fill="#16a34a" class="leaf leaf-3" />
+                    <line x1="432" y1="276" x2="448" y2="238" stroke="#15803d" stroke-width="1" />
+                    <path d="M 428 276 Q 432 260 422 254 Q 424 266 428 276 Z" fill="#4ade80" class="leaf leaf-4" />
+                </g>
+            </g>
+
+            <!-- ==================== SLEEPING CAT ==================== -->
+            <g class="sleeping-cat-group" id="interactive-cat" title="Sleepy cat taking a nap...">
+                <ellipse cx="360" cy="305" rx="34" ry="11" fill="#475569" opacity="0.7" />
+                <ellipse cx="360" cy="296" rx="24" ry="16" fill="url(#catFur)" />
+                <path d="M 352 284 Q 355 289 350 295" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path d="M 360 282 Q 363 289 359 298" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path d="M 368 284 Q 371 289 367 296" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+
+                <!-- Head & Ears -->
+                <circle cx="377" cy="294" r="12" fill="url(#catFur)" />
+                <polygon points="374,284 379,275 383,285" fill="#ea580c" />
+                <polygon points="376,284 379,278 382,284" fill="#fbcfe8" />
+                <polygon points="383,286 388,278 390,289" fill="#ea580c" />
+                <polygon points="384,286 388,280 389,288" fill="#fbcfe8" />
+                <path d="M 374 294 Q 377 291 380 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                <path d="M 383 294 Q 386 291 389 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                <polygon points="380,297 383,297 381.5,299" fill="#f472b6" />
+
+                <!-- Lazy Swishing Tail -->
+                <path d="M 338 298 C 326 298, 320 286, 328 278 C 333 273, 338 280, 334 285" stroke="url(#catFur)" stroke-width="5" fill="none" stroke-linecap="round" class="cat-tail" />
+            </g>
+
+            <!-- ==================== LAPTOP & SCREEN CODE ==================== -->
+            <g class="laptop-group">
+                <polygon points="230,230 180,310 270,310" fill="url(#screenBeam)" class="laptop-screen-glow" />
+                <path d="M 180 306 L 255 306 L 250 312 L 175 312 Z" fill="#94a3b8" />
+                <rect x="204" y="308" width="18" height="3" rx="1" fill="#64748b" />
+
+                <!-- Laptop Open Screen Lid -->
+                <path d="M 188 232 L 258 226 L 254 306 L 180 306 Z" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
+                <path d="M 191 235 L 255 230 L 251 302 L 183 302 Z" fill="#090d16" />
+
+                <!-- Syntax Highlighted Code Lines -->
+                <g class="screen-code">
+                    <line x1="195" y1="242" x2="206" y2="241" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" class="code-line cl-1" />
+                    <line x1="209" y1="241" x2="232" y2="239" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" class="code-line cl-2" />
+                    <line x1="200" y1="250" x2="220" y2="248" stroke="#34d399" stroke-width="2" stroke-linecap="round" class="code-line cl-3" />
+                    <line x1="223" y1="248" x2="242" y2="246" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" class="code-line cl-4" />
+                    <line x1="200" y1="258" x2="235" y2="255" stroke="#c084fc" stroke-width="2" stroke-linecap="round" class="code-line cl-5" />
+                    <line x1="200" y1="266" x2="225" y2="264" stroke="#fb923c" stroke-width="2" stroke-linecap="round" class="code-line cl-6" />
+                    <line x1="195" y1="274" x2="218" y2="272" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="code-line cl-7" />
+                    <!-- Blinking Cursor -->
+                    <line x1="221" y1="270" x2="221" y2="274" stroke="#00f5ff" stroke-width="2" class="code-cursor" />
+
+                    <!-- Status Bar -->
+                    <line x1="184" y1="299" x2="250" y2="299" stroke="#1e293b" stroke-width="2" />
+                    <circle cx="188" cy="299" r="1.5" fill="#22c55e" />
+                    <line x1="193" y1="299" x2="210" y2="299" stroke="#64748b" stroke-width="1.5" />
+                </g>
+            </g>
+
+            <!-- ==================== COZY CODER ==================== -->
+            <g class="coder-person">
+                <!-- Body & Hoodie -->
+                <g class="coder-torso">
+                    <rect x="238" y="325" width="40" height="28" rx="6" fill="#1e293b" />
+                    <path d="M 230 326 C 225 290, 230 248, 255 240 C 275 240, 285 260, 282 326 Z" fill="url(#hoodieGrad)" />
+                    <path d="M 245 275 Q 252 290 248 310" stroke="#312e81" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <path d="M 262 268 Q 268 285 265 312" stroke="#312e81" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <line x1="246" y1="242" x2="244" y2="265" stroke="#e0e7ff" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="252" y1="242" x2="251" y2="262" stroke="#e0e7ff" stroke-width="1.8" stroke-linecap="round" />
+                </g>
+
+                <!-- Arms & Hands Typing -->
+                <g class="coder-arms">
+                    <path d="M 235 255 Q 215 272 205 292" stroke="url(#hoodieGrad)" stroke-width="16" stroke-linecap="round" fill="none" />
+                    <path d="M 245 260 Q 225 280 215 296" stroke="#312e81" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.4" />
+                    <rect x="198" y="290" width="16" height="10" rx="3" fill="#3730a3" transform="rotate(-15, 198, 290)" />
+
+                    <g class="coder-hands">
+                        <ellipse cx="205" cy="303" rx="7" ry="4" fill="url(#skinTone)" class="typing-hand hand-left" />
+                        <ellipse cx="218" cy="302" rx="7" ry="4" fill="url(#skinTone)" class="typing-hand hand-right" />
+                    </g>
+                </g>
+
+                <!-- Head Bob Group (Lo-Fi Beats vibe!) -->
+                <g class="coder-head-group">
+                    <rect x="245" y="228" width="16" height="15" rx="4" fill="url(#skinTone)" />
+                    <path d="M 236 240 Q 252 248 268 240 Q 262 232 236 240 Z" fill="#3730a3" />
+
+                    <!-- Head & Face Profile -->
+                    <ellipse cx="248" cy="208" rx="15" ry="17" fill="url(#skinTone)" />
+                    <path d="M 235 210 Q 230 212 234 216" stroke="url(#skinTone)" stroke-width="3" stroke-linecap="round" fill="none" />
+                    <circle cx="238" cy="211" r="5" fill="#ffffff" opacity="0.15" />
+
+                    <!-- Glasses -->
+                    <rect x="230" y="202" width="12" height="9" rx="2" fill="none" stroke="#0f172a" stroke-width="1.8" />
+                    <line x1="242" y1="206" x2="252" y2="204" stroke="#0f172a" stroke-width="1.5" />
+                    <line x1="232" y1="205" x2="238" y2="209" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+
+                    <!-- Hair / Beanie -->
+                    <path d="M 232 205 C 230 185, 258 178, 264 195 C 266 205, 260 218, 258 222 C 252 216, 248 214, 232 205 Z" fill="#1e1b4b" />
+
+                    <!-- Over-Ear Headphones -->
+                    <g class="headphones">
+                        <path d="M 242 186 Q 256 180 264 196" stroke="#38bdf8" stroke-width="4.5" fill="none" stroke-linecap="round" class="hp-band" />
+                        <rect x="252" y="196" width="10" height="18" rx="5" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5" class="hp-cup" />
+                        <circle cx="257" cy="205" r="3" fill="#00f5ff" class="hp-led" />
+                    </g>
+                </g>
+            </g>
+        </svg>
     </div>
 
 <a href="#about" class="scroll-down-link">

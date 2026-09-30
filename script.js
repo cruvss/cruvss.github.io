@@ -283,3 +283,115 @@ document.addEventListener('DOMContentLoaded', function() {
     // Set initial content (Experience tab)
     updateContent('Experience');
 });
+
+
+// ==========================================================================
+// COZY DEVELOPER WORKSTATION INTERACTIVE SCENE
+// ==========================================================================
+function initCozyScene() {
+    const heroVisual = document.getElementById('hero-visual');
+    const sceneSvg = document.querySelector('.cozy-desk-scene');
+    if (!heroVisual || !sceneSvg) return;
+
+    // 1. Interactive Desk Lamp Light Toggle
+    const deskLamp = document.getElementById('interactive-lamp');
+    if (deskLamp) {
+        deskLamp.addEventListener('click', (e) => {
+            e.stopPropagation();
+            heroVisual.classList.toggle('lamp-off');
+            
+            // Subtle click animation on lamp head
+            const lampHead = deskLamp.querySelector('.lamp-head');
+            if (lampHead) {
+                lampHead.style.transition = 'transform 0.15s ease';
+                lampHead.style.transform = 'translate(124px, 198px) rotate(28deg) scale(0.95)';
+                setTimeout(() => {
+                    lampHead.style.transform = 'translate(124px, 198px) rotate(32deg) scale(1)';
+                }, 150);
+            }
+        });
+    }
+
+    // 2. Interactive Sleeping Cat (Click to purr and spawn mini bubble)
+    const catGroup = document.getElementById('interactive-cat');
+    if (catGroup) {
+        catGroup.style.cursor = 'pointer';
+        catGroup.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            // Cat tail rapid swish
+            const tail = catGroup.querySelector('.cat-tail');
+            if (tail) {
+                tail.style.animation = 'catTailSwish 0.8s ease-in-out 3';
+                setTimeout(() => {
+                    tail.style.animation = 'catTailSwish 4.5s ease-in-out infinite';
+                }, 2400);
+            }
+        });
+    }
+
+    // 3. Interactive Coffee Mug (Click to boost steam)
+    const coffeeMug = document.getElementById('interactive-mug');
+    if (coffeeMug) {
+        coffeeMug.style.cursor = 'pointer';
+        coffeeMug.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const steamPaths = coffeeMug.querySelectorAll('.steam-path');
+            steamPaths.forEach(path => {
+                path.style.animation = 'steamRise 1.2s ease-out 3';
+            });
+            setTimeout(() => {
+                steamPaths.forEach((path, i) => {
+                    path.style.animation = 'steamRise 3.2s ease-out infinite ' + (i * 1.1) + 's';
+                });
+            }, 3600);
+        });
+    }
+
+    // 4. Subtle 3D Parallax Tilt on Mouse Movement
+    const heroSection = document.getElementById('home');
+    let currentTiltX = 0;
+    let currentTiltY = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let animFrameId = null;
+
+    function handleMouseMove(e) {
+        const rect = heroVisual.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        // Normalized delta relative to screen bounds, clamped between -1 and 1
+        const deltaX = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth * 0.45)));
+        const deltaY = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight * 0.45)));
+
+        // Gentle, subtle micro-tilt (max 2.8deg yaw, 2.0deg pitch)
+        targetTiltY = deltaX * 4;
+        targetTiltX = -deltaY * 4;
+    }
+
+    function handleMouseLeave() {
+        targetTiltX = 0;
+        targetTiltY = 0;
+    }
+
+    function updateParallax() {
+        currentTiltX += (targetTiltX - currentTiltX) * 0.06;
+        currentTiltY += (targetTiltY - currentTiltY) * 0.06;
+
+        if (sceneSvg) {
+            sceneSvg.style.transform = 'perspective(1400px) rotateX(' + currentTiltX.toFixed(2) + 'deg) rotateY(' + currentTiltY.toFixed(2) + 'deg)';
+        }
+
+        animFrameId = requestAnimationFrame(updateParallax);
+    }
+
+    if (heroSection) {
+        heroSection.addEventListener('mousemove', handleMouseMove);
+        heroSection.addEventListener('mouseleave', handleMouseLeave);
+        animFrameId = requestAnimationFrame(updateParallax);
+    }
+}
+
+// Initialize on DOM ready
+document.addEventListener("DOMContentLoaded", initCozyScene);
