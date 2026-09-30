@@ -16,11 +16,9 @@ section {
 body {
     margin: 0;
     min-height: 100vh;
-    background-color: #000; 
-    background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 4px 4px;
+    background-color: #030712; 
+    background-color: #000000; 
+
     font-family: 'Poppins', sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -195,7 +193,10 @@ body {
     align-items: center;
     padding: 0 100px; 
     min-height: 100vh;
-    background-color: #000; /* Black background */
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.4s ease;
 }
 
 /* Animations */
@@ -211,6 +212,8 @@ body {
 .hero-content {
     max-width: 50%;
     animation: fadeIn 1s ease-in;
+    position: relative;
+    z-index: 2;
 }
 
 
@@ -268,6 +271,7 @@ body {
 /* ------------------------------- Hero Creative Cozy Desk Visualizer ------------------------------- */
 .hero-visual {
     position: relative;
+    z-index: 2;
     width: 490px;
     height: 450px;
     max-width: 48vw;
@@ -490,6 +494,290 @@ body {
     100% { opacity: 1; transform: scale(1.3); }
 }
 
+/* ==========================================================================
+   SUBTLE ATMOSPHERIC FULL-PAGE BACKGROUND (MULTI-LAYER COSMIC ZOOM ENGINE)
+   ========================================================================== */
+.page-bg-cosmos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+    user-select: none;
+    perspective: 1200px;
+}
+
+.bg-cosmos-dark,
+.bg-cosmos-light {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bg-cosmos-dark {
+    display: block;
+}
+
+.bg-cosmos-light {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   MULTI-DEPTH PARALLAX LAYERS (Hardware accelerated with translate3d & will-change)
+   -------------------------------------------------------------------------- */
+.cosmos-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform-origin: center center;
+    transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* BACK LAYER: Tiny stars, deep nebula, sparkles */
+.cosmos-layer-back {
+    transform: translate3d(0, calc(var(--scroll-progress, 0) * -22px), 0);
+    will-change: transform;
+}
+
+/* MID LAYER: Occasional comets & clouds */
+.cosmos-layer-mid {
+    transform: translate3d(0, calc(var(--scroll-progress, 0) * -40px), 0);
+    will-change: transform;
+}
+
+/* FRONT LAYER: Gentle daytime motes */
+.cosmos-layer-front {
+    transform: translate3d(0, calc(var(--scroll-progress, 0) * -65px), 0);
+    will-change: transform;
+}
+
+.cosmos-svg-back,
+.cosmos-svg-mid,
+.cosmos-svg-front,
+.daytime-svg-back,
+.daytime-svg-mid,
+.daytime-svg-front {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE NEBULA BLOOMS (Ambient background glow)
+   -------------------------------------------------------------------------- */
+.nebula-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    pointer-events: none;
+    opacity: calc(0.6 + var(--scroll-progress, 0) * 0.4);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.nebula-indigo {
+    top: -10%;
+    right: 4%;
+    width: 48vw;
+    height: 48vw;
+    max-width: 650px;
+    max-height: 650px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.13) 0%, rgba(79, 70, 229, 0.03) 55%, transparent 70%);
+}
+
+.nebula-cyan {
+    bottom: -15%;
+    left: -6%;
+    width: 42vw;
+    height: 42vw;
+    max-width: 550px;
+    max-height: 550px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.09) 0%, rgba(20, 184, 166, 0.02) 55%, transparent 70%);
+}
+
+.nebula-violet {
+    top: 45%;
+    left: 25%;
+    width: 38vw;
+    height: 38vw;
+    max-width: 500px;
+    max-height: 500px;
+    background: radial-gradient(circle, rgba(192, 132, 252, 0.08) 0%, rgba(139, 92, 246, 0.02) 55%, transparent 70%);
+}
+
+/* --------------------------------------------------------------------------
+   MID LAYER: OCCASIONAL CELESTIAL COMET
+   -------------------------------------------------------------------------- */
+.celestial-comet {
+    pointer-events: none;
+    opacity: 0;
+}
+
+.comet-primary {
+    animation: cometGlidePrimary 20s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+    animation-delay: 5s;
+}
+
+.comet-secondary {
+    animation: cometGlideSecondary 32s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+    animation-delay: 17s;
+}
+
+@keyframes cometGlidePrimary {
+    0%, 86% {
+        opacity: 0;
+        transform: translate(1440px, 40px);
+    }
+    88% {
+        opacity: 0.9;
+    }
+    92% {
+        opacity: 0.85;
+    }
+    94%, 100% {
+        opacity: 0;
+        transform: translate(-100px, 580px);
+    }
+}
+
+@keyframes cometGlideSecondary {
+    0%, 88% {
+        opacity: 0;
+        transform: translate(1440px, 260px);
+    }
+    90% {
+        opacity: 0.75;
+    }
+    94% {
+        opacity: 0.7;
+    }
+    96%, 100% {
+        opacity: 0;
+        transform: translate(-60px, 860px);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   BACK LAYER: STARFIELD TWINKLING & SPARKLES
+   -------------------------------------------------------------------------- */
+.bg-stars {
+    animation: bgStarsDrift 38s ease-in-out infinite alternate;
+}
+
+@keyframes bgStarsDrift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-14px); }
+}
+
+.bg-star {
+    animation: bgStarTwinkle 3.5s ease-in-out infinite alternate;
+}
+
+.s-twinkle-1 { animation-delay: 0s; animation-duration: 3.0s; opacity: 0.35; }
+.s-twinkle-2 { animation-delay: 0.9s; animation-duration: 3.8s; opacity: 0.55; }
+.s-twinkle-3 { animation-delay: 1.8s; animation-duration: 2.8s; opacity: 0.25; }
+.s-twinkle-4 { animation-delay: 2.5s; animation-duration: 4.2s; opacity: 0.65; }
+
+@keyframes bgStarTwinkle {
+    0% { opacity: 0.15; }
+    100% { opacity: 0.85; }
+}
+
+.bg-sparkle {
+    animation: bgSparklePulse 5s ease-in-out infinite alternate;
+}
+
+.sp-1 { animation-delay: 0.3s; animation-duration: 4.2s; }
+.sp-2 { animation-delay: 1.2s; animation-duration: 5.2s; }
+.sp-3 { animation-delay: 2.2s; animation-duration: 4.8s; }
+
+@keyframes bgSparklePulse {
+    0% { opacity: 0.15; }
+    50% { opacity: 0.7; }
+    100% { opacity: 0.2; }
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE DAYTIME ATMOSPHERIC ASCENT
+   -------------------------------------------------------------------------- */
+.daytime-sun-glow {
+    position: absolute;
+    top: -5%;
+    right: 6%;
+    width: 44vw;
+    height: 44vw;
+    max-width: 600px;
+    max-height: 600px;
+    background: radial-gradient(circle, rgba(253, 224, 71, 0.16) 0%, rgba(251, 191, 36, 0.04) 50%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.daytime-birds {
+    animation: birdSoar 25s ease-in-out infinite alternate;
+}
+
+@keyframes birdSoar {
+    0% { transform: translate(360px, 420px) translateY(0); }
+    100% { transform: translate(390px, 400px) translateY(-15px); }
+}
+
+.bg-cloud {
+    animation: bgCloudDrift 40s ease-in-out infinite alternate;
+}
+
+.cloud-1 { animation-duration: 42s; }
+.cloud-2 { animation-duration: 48s; animation-delay: -12s; }
+.cloud-3 { animation-duration: 45s; animation-delay: -6s; }
+
+@keyframes bgCloudDrift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(36px); }
+}
+
+.day-mote {
+    animation: dayMoteFloat 8s ease-in-out infinite alternate;
+}
+
+.dm-1 { animation-delay: 0s; }
+.dm-2 { animation-delay: 2s; }
+.dm-3 { animation-delay: 4s; }
+.dm-4 { animation-delay: 6s; }
+
+@keyframes dayMoteFloat {
+    0% { transform: translateY(0px) scale(0.9); opacity: 0.18; }
+    100% { transform: translateY(-16px) scale(1.15); opacity: 0.4; }
+}
+
+/* Accessibility: Reduce motion if preferred */
+@media (prefers-reduced-motion: reduce) {
+    .cosmos-layer-back,
+    .cosmos-layer-mid,
+    .cosmos-layer-front {
+        transform: none !important;
+        transition: none !important;
+    }
+    .celestial-comet,
+    .bg-stars,
+    .bg-star,
+    .bg-sparkle,
+    .daytime-birds,
+    .bg-cloud,
+    .day-mote {
+        animation: none !important;
+    }
+}
 
 @keyframes pulseGlow {
     0% { transform: scale(0.9); opacity: 0.6; }
@@ -575,7 +863,7 @@ body {
 /* -------------------------about me ----------------------------------------- */
 .About-me {
     min-height: 100vh;
-    background-color: #000000;
+    background-color: transparent;
     color: white;
     padding: 2rem;
     display: flex;
@@ -720,7 +1008,7 @@ body {
 /* ---------------------------css for tech page ------------------------------ */
 .tech {
     min-height: 100vh;
-    background-color: #000;
+    background-color: transparent;
     padding: 2rem;
 }
 
@@ -757,17 +1045,25 @@ body {
 }
 
 .card {
-    background-color: #1a1a1a;
-    border-radius: 8px;
+    background-color: rgba(20, 26, 44, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
     padding: 1rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: transform 0.4s, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+
 .card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8px) scale(1.04);
+    background-color: rgba(28, 38, 64, 0.88);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.22), 0 0 16px rgba(236, 72, 153, 0.16);
 }
 
 .icon {
@@ -800,7 +1096,7 @@ body {
 /* --------------------------------- css for projects ------------------------------- */
 .projects {
     min-height: 100vh;
-    background-color: #000;
+    background-color: transparent;
     padding: 2rem;
 }
 
@@ -840,16 +1136,24 @@ body {
 }
 
 .project-card {
-    background-color: #1a1a1a;
-    border-radius: 8px;
+    background: rgba(18, 24, 38, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    border-radius: 12px;
     padding: 1.5rem;
-    transition: transform 0.4s, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 .project-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-11px) scale(1.015);
+    background: rgba(24, 32, 54, 0.88);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 32px rgba(14, 165, 233, 0.2), 0 0 18px rgba(56, 189, 248, 0.14);
 }
 
 .project-header {
@@ -933,11 +1237,13 @@ body {
 /* ----------------------------foooter----------------------------------- */
 
 footer {
-    background-color: #0b0c10; /* Dark background */
-    color: #c5c6c7; /* Light text color */
+    background-color: rgba(3, 7, 18, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c5c6c7;
     padding: 40px 20px 2px;
-
-  }
+}
   
   .footer-container {
     display: flex;
@@ -1276,10 +1582,7 @@ footer {
 
 body.light-mode,
 html.light-mode body {
-    background-color: #f8f9fa;
-    background-image: 
-        linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-color: #f8fafc;
     color: #1f2937;
 }
 
@@ -1356,7 +1659,17 @@ html.light-mode .mode-change a .tooltip {
 /* Hero Section */
 body.light-mode .hero,
 html.light-mode .hero {
-    background-color: #f8f9fa;
+    background-color: transparent;
+}
+
+body.light-mode .bg-cosmos-dark,
+html.light-mode .bg-cosmos-dark {
+    display: none;
+}
+
+body.light-mode .bg-cosmos-light,
+html.light-mode .bg-cosmos-light {
+    display: block;
 }
 
 body.light-mode .greeting,
@@ -1478,7 +1791,7 @@ html.light-mode .cozy-desk-scene {
 /* About Me Section */
 body.light-mode .About-me,
 html.light-mode .About-me {
-    background-color: #ffffff;
+    background-color: transparent;
     color: #1f2937;
 }
 
@@ -1535,7 +1848,7 @@ html.light-mode .about-image {
 /* Projects Section */
 body.light-mode .projects,
 html.light-mode .projects {
-    background-color: #f8f9fa;
+    background-color: transparent;
 }
 
 body.light-mode .projects-content,
@@ -1588,7 +1901,7 @@ html.light-mode .project-description {
 /* Tech Stacks Section */
 body.light-mode .tech,
 html.light-mode .tech {
-    background-color: #ffffff;
+    background-color: transparent;
 }
 
 body.light-mode .tech-content,
@@ -1628,9 +1941,11 @@ html.light-mode .card span {
 /* Contact & Footer Section */
 body.light-mode footer,
 html.light-mode footer {
-    background-color: #f3f4f6;
+    background-color: rgba(248, 250, 252, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
     color: #374151;
-    border-top: 1px solid #e5e7eb;
 }
 
 body.light-mode .left-section h2,

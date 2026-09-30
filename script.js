@@ -393,5 +393,70 @@ function initCozyScene() {
     }
 }
 
+// ==========================================================================
+// MINIMAL COSMIC PARALLAX SCROLL ENGINE
+// Subtle, lightweight depth parallax for stars and planets
+// ==========================================================================
+function initCosmicScrollEngine() {
+    const bgCosmos = document.getElementById('page-bg-cosmos');
+    if (!bgCosmos) return;
+
+    let currentProgress = 0;
+    let targetProgress = 0;
+    let currentScrollY = 0;
+    let targetScrollY = 0;
+    let isRunning = false;
+    let rafId = null;
+
+    function clamp(val, min = 0, max = 1) {
+        return Math.max(min, Math.min(max, val));
+    }
+
+    function getScrollMetrics() {
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? clamp(scrollY / docHeight) : 0;
+        return { scrollY, progress };
+    }
+
+    function update() {
+        const deltaP = targetProgress - currentProgress;
+        const deltaY = targetScrollY - currentScrollY;
+
+        // Smooth lerp damping
+        currentProgress += deltaP * 0.10;
+        currentScrollY += deltaY * 0.10;
+
+        // Apply CSS custom properties for subtle multi-layer parallax
+        bgCosmos.style.setProperty('--scroll-progress', currentProgress.toFixed(4));
+        bgCosmos.style.setProperty('--scroll-y', currentScrollY.toFixed(1) + 'px');
+
+        if (Math.abs(deltaP) > 0.0001 || Math.abs(deltaY) > 0.1) {
+            rafId = requestAnimationFrame(update);
+        } else {
+            isRunning = false;
+        }
+    }
+
+    function onScroll() {
+        const metrics = getScrollMetrics();
+        targetProgress = metrics.progress;
+        targetScrollY = metrics.scrollY;
+        if (!isRunning) {
+            isRunning = true;
+            rafId = requestAnimationFrame(update);
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    // Initial trigger
+    onScroll();
+}
+
 // Initialize on DOM ready
-document.addEventListener("DOMContentLoaded", initCozyScene);
+document.addEventListener("DOMContentLoaded", () => {
+    initCozyScene();
+    initCosmicScrollEngine();
+});
