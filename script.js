@@ -367,272 +367,110 @@ function initRoleRotator() {
 }
 
 // ==========================================================================
-// INTERACTIVE NEURAL NETWORK CANVAS & TELEMETRY TILT
+// COZY DEVELOPER WORKSTATION INTERACTIVE SCENE
 // ==========================================================================
-function initNeuralCanvas() {
-    const canvas = document.getElementById('neural-canvas');
+function initCozyScene() {
     const heroVisual = document.getElementById('hero-visual');
-    const telemetryCard = document.querySelector('.telemetry-card');
+    const sceneSvg = document.querySelector('.cozy-desk-scene');
+    if (!heroVisual || !sceneSvg) return;
+
+    // 1. Interactive Desk Lamp Light Toggle
+    const deskLamp = document.getElementById('interactive-lamp');
+    if (deskLamp) {
+        deskLamp.addEventListener('click', (e) => {
+            e.stopPropagation();
+            heroVisual.classList.toggle('lamp-off');
+            
+            // Subtle click animation on lamp head
+            const lampHead = deskLamp.querySelector('.lamp-head');
+            if (lampHead) {
+                lampHead.style.transition = 'transform 0.15s ease';
+                lampHead.style.transform = 'translate(124px, 198px) rotate(28deg) scale(0.95)';
+                setTimeout(() => {
+                    lampHead.style.transform = 'translate(124px, 198px) rotate(32deg) scale(1)';
+                }, 150);
+            }
+        });
+    }
+
+    // 2. Interactive Sleeping Cat (Click to purr and tail swish)
+    const catGroup = document.getElementById('interactive-cat');
+    if (catGroup) {
+        catGroup.style.cursor = 'pointer';
+        catGroup.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            // Cat tail rapid swish
+            const tail = catGroup.querySelector('.cat-tail');
+            if (tail) {
+                tail.style.animation = 'catTailSwish 0.8s ease-in-out 3';
+                setTimeout(() => {
+                    tail.style.animation = 'catTailSwish 4.5s ease-in-out infinite';
+                }, 2400);
+            }
+        });
+    }
+
+    // 3. Interactive Coffee Mug (Click to boost steam)
+    const coffeeMug = document.getElementById('interactive-mug');
+    if (coffeeMug) {
+        coffeeMug.style.cursor = 'pointer';
+        coffeeMug.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const steamPaths = coffeeMug.querySelectorAll('.steam-path');
+            steamPaths.forEach(path => {
+                path.style.animation = 'steamRise 1.2s ease-out 3';
+            });
+            setTimeout(() => {
+                steamPaths.forEach((path, i) => {
+                    path.style.animation = 'steamRise 3.2s ease-out infinite ' + (i * 1.1) + 's';
+                });
+            }, 3600);
+        });
+    }
+
+    // 4. Subtle 3D Parallax Tilt on Mouse Movement
     const heroSection = document.getElementById('home');
-    if (!canvas || !heroVisual) return;
+    let currentTiltX = 0;
+    let currentTiltY = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let animFrameId = null;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let nodes = [];
-    const nodeCount = 38;
-    const maxConnectionDistance = 105;
-    const mouseRadius = 135;
-
-    let mouse = {
-        x: -9999,
-        y: -9999,
-        targetX: -9999,
-        targetY: -9999,
-        isOver: false
-    };
-
-    let isSectionVisible = true;
-    let animId = null;
-
-    // Check prefers-reduced-motion
-    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function resizeCanvas() {
+    function handleMouseMove(e) {
         const rect = heroVisual.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = rect.width;
-        height = rect.height;
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
 
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.scale(dpr, dpr);
+        // Normalized delta relative to screen bounds, clamped between -1 and 1
+        const deltaX = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth * 0.45)));
+        const deltaY = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight * 0.45)));
 
-        // Re-initialize particles if empty or bounds shifted significantly
-        if (nodes.length === 0) {
-            initNodes();
-        } else {
-            nodes.forEach(node => {
-                if (node.x > width) node.x = width * Math.random();
-                if (node.y > height) node.y = height * Math.random();
-            });
-        }
+        // Gentle, subtle micro-tilt (max 2.8deg yaw, 2.0deg pitch)
+        targetTiltY = deltaX * 4;
+        targetTiltX = -deltaY * 4;
     }
 
-    function initNodes() {
-        nodes = [];
-        for (let i = 0; i < nodeCount; i++) {
-            nodes.push({
-                x: Math.random() * (width || 400),
-                y: Math.random() * (height || 400),
-                vx: (Math.random() - 0.5) * 0.55,
-                vy: (Math.random() - 0.5) * 0.55,
-                radius: Math.random() * 2 + 1.8,
-                alpha: Math.random() * 0.5 + 0.4,
-                type: Math.random() > 0.65 ? 'cyan' : (Math.random() > 0.4 ? 'sky' : 'violet')
-            });
-        }
+    function handleMouseLeave() {
+        targetTiltX = 0;
+        targetTiltY = 0;
     }
 
-    // Mouse movement inside hero section
-    function onMouseMove(e) {
-        const rect = canvas.getBoundingClientRect();
-        mouse.targetX = e.clientX - rect.left;
-        mouse.targetY = e.clientY - rect.top;
-        mouse.isOver = (
-            e.clientX >= rect.left - 40 &&
-            e.clientX <= rect.right + 40 &&
-            e.clientY >= rect.top - 40 &&
-            e.clientY <= rect.bottom + 40
-        );
+    function updateParallax() {
+        currentTiltX += (targetTiltX - currentTiltX) * 0.06;
+        currentTiltY += (targetTiltY - currentTiltY) * 0.06;
 
-        // Parallax 3D tilt on telemetry card
-        if (telemetryCard && !prefersReducedMotion) {
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            const normX = Math.max(-1, Math.min(1, (e.clientX - centerX) / (rect.width * 0.6)));
-            const normY = Math.max(-1, Math.min(1, (e.clientY - centerY) / (rect.height * 0.6)));
-            telemetryCard.style.transform = `perspective(1000px) rotateY(${normX * 9}deg) rotateX(${-normY * 9}deg) translateY(-4px)`;
+        if (sceneSvg) {
+            sceneSvg.style.transform = 'perspective(1400px) rotateX(' + currentTiltX.toFixed(2) + 'deg) rotateY(' + currentTiltY.toFixed(2) + 'deg)';
         }
-    }
 
-    function onMouseLeave() {
-        mouse.isOver = false;
-        mouse.targetX = -9999;
-        mouse.targetY = -9999;
-        if (telemetryCard) {
-            telemetryCard.style.transform = '';
-        }
+        animFrameId = requestAnimationFrame(updateParallax);
     }
 
     if (heroSection) {
-        heroSection.addEventListener('mousemove', onMouseMove, { passive: true });
-        heroSection.addEventListener('mouseleave', onMouseLeave, { passive: true });
-    }
-
-    // Touch support for mobile devices
-    heroVisual.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) {
-            const rect = canvas.getBoundingClientRect();
-            mouse.targetX = e.touches[0].clientX - rect.left;
-            mouse.targetY = e.touches[0].clientY - rect.top;
-            mouse.isOver = true;
-        }
-    }, { passive: true });
-
-    heroVisual.addEventListener('touchend', () => {
-        mouse.isOver = false;
-        mouse.targetX = -9999;
-        mouse.targetY = -9999;
-    }, { passive: true });
-
-    // Animation Loop
-    function render() {
-        if (!isSectionVisible) {
-            animId = null;
-            return;
-        }
-
-        ctx.clearRect(0, 0, width, height);
-
-        // Smooth mouse lerping
-        mouse.x += (mouse.targetX - mouse.x) * 0.15;
-        mouse.y += (mouse.targetY - mouse.y) * 0.15;
-
-        const isLight = document.body.classList.contains('light-mode');
-
-        // Draw connections between nodes
-        for (let i = 0; i < nodes.length; i++) {
-            const p1 = nodes[i];
-            for (let j = i + 1; j < nodes.length; j++) {
-                const p2 = nodes[j];
-                const dx = p1.x - p2.x;
-                const dy = p1.y - p2.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < maxConnectionDistance) {
-                    const norm = 1 - dist / maxConnectionDistance;
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    if (isLight) {
-                        ctx.strokeStyle = `rgba(2, 132, 199, ${norm * 0.28})`;
-                    } else {
-                        ctx.strokeStyle = `rgba(0, 245, 255, ${norm * 0.25})`;
-                    }
-                    ctx.lineWidth = norm * 1.2;
-                    ctx.stroke();
-                }
-            }
-
-            // Connection to mouse cursor
-            if (mouse.isOver) {
-                const mdx = p1.x - mouse.x;
-                const mdy = p1.y - mouse.y;
-                const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-
-                if (mdist < mouseRadius) {
-                    const mnorm = 1 - mdist / mouseRadius;
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    if (isLight) {
-                        ctx.strokeStyle = `rgba(37, 99, 235, ${mnorm * 0.55})`;
-                    } else {
-                        ctx.strokeStyle = `rgba(0, 245, 255, ${mnorm * 0.65})`;
-                    }
-                    ctx.lineWidth = mnorm * 1.6;
-                    ctx.stroke();
-
-                    // Subtle organic pull towards cursor
-                    if (!prefersReducedMotion) {
-                        p1.x -= mdx * 0.015;
-                        p1.y -= mdy * 0.015;
-                    }
-                }
-            }
-        }
-
-        // Draw and update nodes
-        for (let i = 0; i < nodes.length; i++) {
-            const p = nodes[i];
-
-            if (!prefersReducedMotion) {
-                p.x += p.vx;
-                p.y += p.vy;
-
-                // Bounce off boundaries with smooth turn
-                if (p.x < 0) { p.x = 0; p.vx *= -1; }
-                if (p.x > width) { p.x = width; p.vx *= -1; }
-                if (p.y < 0) { p.y = 0; p.vy *= -1; }
-                if (p.y > height) { p.y = height; p.vy *= -1; }
-            }
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-
-            let nodeColor;
-            if (isLight) {
-                nodeColor = p.type === 'cyan' ? 'rgba(2, 132, 199, 0.85)' :
-                            (p.type === 'sky' ? 'rgba(37, 99, 235, 0.85)' : 'rgba(124, 58, 237, 0.85)');
-            } else {
-                nodeColor = p.type === 'cyan' ? 'rgba(0, 245, 255, 0.9)' :
-                            (p.type === 'sky' ? 'rgba(56, 189, 248, 0.9)' : 'rgba(167, 139, 250, 0.9)');
-            }
-
-            ctx.fillStyle = nodeColor;
-            ctx.fill();
-        }
-
-        if (!prefersReducedMotion) {
-            animId = requestAnimationFrame(render);
-        }
-    }
-
-    function startLoop() {
-        if (!animId) {
-            animId = requestAnimationFrame(render);
-        }
-    }
-
-    function stopLoop() {
-        if (animId) {
-            cancelAnimationFrame(animId);
-            animId = null;
-        }
-    }
-
-    // IntersectionObserver to pause canvas when off-screen
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                isSectionVisible = entry.isIntersecting;
-                if (isSectionVisible) {
-                    startLoop();
-                } else {
-                    stopLoop();
-                }
-            });
-        }, { threshold: 0.1 });
-
-        observer.observe(heroVisual);
-    }
-
-    window.addEventListener('resize', () => {
-        resizeCanvas();
-        if (prefersReducedMotion) {
-            render();
-        }
-    }, { passive: true });
-
-    resizeCanvas();
-    if (prefersReducedMotion) {
-        render();
-    } else {
-        startLoop();
+        heroSection.addEventListener('mousemove', handleMouseMove);
+        heroSection.addEventListener('mouseleave', handleMouseLeave);
+        animFrameId = requestAnimationFrame(updateParallax);
     }
 }
 
@@ -701,6 +539,6 @@ function initCosmicScrollEngine() {
 // Initialize on DOM ready
 document.addEventListener("DOMContentLoaded", () => {
     initRoleRotator();
-    initNeuralCanvas();
+    initCozyScene();
     initCosmicScrollEngine();
 });
