@@ -12,7 +12,7 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="main_styles.css?v=3.0.0">  <!--for cache busting -->
+    <link rel="stylesheet" href="main_styles.css?v=3.1.0">  <!--for cache busting -->
     <link id="favicon" rel="icon" type="image/png" href="images/home.png">
     <script src="https://kit.fontawesome.com/2338e2b11b.js" crossorigin="anonymous"></script>
     <title>Home | Sachin</title>
@@ -20,7 +20,7 @@
 
 
 <body>
-<script src="script.js?v=3.0.0"></script>
+<script src="script.js?v=3.1.0"></script>
 
 <!-- Subtle Atmospheric Full-Page Cosmic Background (Section-Aligned Journey) -->
 <div class="page-bg-cosmos" id="page-bg-cosmos" aria-hidden="true">
@@ -198,43 +198,46 @@
 <header class="header">
     <a class="cruvs" href="index.html"><span class="logo" >Cruvs</span></a>
     <nav class="navbar">
-        <ul>
-            
-            <li>
-                <a href="#home" class="nav-link" id="nav-home">
-                    <span>
-                        <i class=" fa-solid fa-house-chimney" ></i>
-                        Home
-                    </span>
-                </a>
-            </li>
-            
-            <li>
-                <a href="#about" class="nav-link" id="nav-about">
-                    <span>
-                        <i class="fa-solid fa-user"></i>
-                        About
-                    </span>
-                </a>
-            </li>
-
-            <li>
+        <div class="nav-pill">
+            <ul>
                 
-                <a href="#projects" class="nav-link" id="nav-projects">
-                    <span>
-                    <i class="fa-solid fa-folder"></i>
-                    Projects</span>
-                </a>
-            </li>
+                <li>
+                    <a href="#home" class="nav-link" id="nav-home">
+                        <span>
+                            <i class=" fa-solid fa-house-chimney" ></i>
+                            Home
+                        </span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#about" class="nav-link" id="nav-about">
+                        <span>
+                            <i class="fa-solid fa-user"></i>
+                            About
+                        </span>
+                    </a>
+                </li>
 
-            <li>
-                <a href="#tech" class="nav-link" id="nav-tech">
-                    <span>
-                    <i class="fa-solid fa-gears"></i>
-                    Tech</span>   
-                </a>
-            </li>
-        </ul>   
+                <li>
+                    <a href="#projects" class="nav-link" id="nav-projects">
+                        <span>
+                            <i class="fa-solid fa-folder"></i>
+                            Projects
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#tech" class="nav-link" id="nav-tech">
+                        <span>
+                            <i class="fa-solid fa-gears"></i>
+                            Tech
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
     </nav>
     <div class="mode-change">
         <a href="#" id="theme-toggle" aria-label="Toggle theme">
@@ -491,33 +494,50 @@
                 <path d="M 338 298 C 326 298, 320 286, 328 278 C 333 273, 338 280, 334 285" stroke="url(#catFur)" stroke-width="5" fill="none" stroke-linecap="round" class="cat-tail" />
             </g>
 
-            <!-- ==================== LAPTOP & SCREEN CODE ==================== -->
+            <!-- ==================== ALIGNED WORKSTATION MONITOR ==================== -->
             <g class="laptop-group">
-                <polygon points="230,230 180,310 270,310" fill="url(#screenBeam)" class="laptop-screen-glow" />
-                <path d="M 180 306 L 255 306 L 250 312 L 175 312 Z" fill="#94a3b8" />
-                <rect x="204" y="308" width="18" height="3" rx="1" fill="#64748b" />
+                <!-- Screen Glow Projected Towards Developer -->
+                <polygon points="150,222 240,227 240,305 150,280" fill="url(#screenBeam)" class="laptop-screen-glow" opacity="0.42" />
 
-                <!-- Laptop Open Screen Lid -->
-                <path d="M 188 232 L 258 226 L 254 306 L 180 306 Z" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
-                <path d="M 191 235 L 255 230 L 251 302 L 183 302 Z" fill="#090d16" />
+                <!-- Monitor Stand on Desk (Short & Sturdy) -->
+                <ellipse cx="185" cy="305" rx="16" ry="3.5" fill="#334155" />
+                <rect x="182" y="272" width="6" height="34" rx="2" fill="#475569" />
+                <rect x="180" y="270" width="10" height="6" rx="2" fill="#64748b" />
+
+                <!-- Monitor Frame (Big Screen: width 86, height 58, Short Stand) -->
+                <rect x="142" y="216" width="86" height="58" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1.8" class="monitor-frame" />
+                <!-- Screen Glass -->
+                <rect x="145" y="219" width="80" height="52" rx="3" fill="#090d16" class="monitor-screen" />
+
+                <!-- Code Editor Window Header -->
+                <rect x="145" y="219" width="80" height="8" rx="3" fill="#1e293b" />
+                <circle cx="150" cy="223" r="1.5" fill="#f43f5e" />
+                <circle cx="155" cy="223" r="1.5" fill="#fbbf24" />
+                <circle cx="160" cy="223" r="1.5" fill="#34d399" />
+                <!-- Editor Tab -->
+                <rect x="166" y="221" width="24" height="6" rx="1" fill="#090d16" />
+                <line x1="170" y1="224" x2="186" y2="224" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" />
 
                 <!-- Syntax Highlighted Code Lines -->
                 <g class="screen-code">
-                    <line x1="195" y1="242" x2="206" y2="241" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" class="code-line cl-1" />
-                    <line x1="209" y1="241" x2="232" y2="239" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" class="code-line cl-2" />
-                    <line x1="200" y1="250" x2="220" y2="248" stroke="#34d399" stroke-width="2" stroke-linecap="round" class="code-line cl-3" />
-                    <line x1="223" y1="248" x2="242" y2="246" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" class="code-line cl-4" />
-                    <line x1="200" y1="258" x2="235" y2="255" stroke="#c084fc" stroke-width="2" stroke-linecap="round" class="code-line cl-5" />
-                    <line x1="200" y1="266" x2="225" y2="264" stroke="#fb923c" stroke-width="2" stroke-linecap="round" class="code-line cl-6" />
-                    <line x1="195" y1="274" x2="218" y2="272" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="code-line cl-7" />
+                    <line x1="151" y1="233" x2="164" y2="233" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" class="code-line cl-1" />
+                    <line x1="168" y1="233" x2="194" y2="233" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="code-line cl-2" />
+                    <line x1="156" y1="240" x2="178" y2="240" stroke="#34d399" stroke-width="2" stroke-linecap="round" class="code-line cl-3" />
+                    <line x1="182" y1="240" x2="210" y2="240" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" class="code-line cl-4" />
+                    <line x1="156" y1="247" x2="200" y2="247" stroke="#c084fc" stroke-width="2" stroke-linecap="round" class="code-line cl-5" />
+                    <line x1="156" y1="254" x2="188" y2="254" stroke="#fb923c" stroke-width="2" stroke-linecap="round" class="code-line cl-6" />
+                    <line x1="151" y1="261" x2="175" y2="261" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="code-line cl-7" />
                     <!-- Blinking Cursor -->
-                    <line x1="221" y1="270" x2="221" y2="274" stroke="#00f5ff" stroke-width="2" class="code-cursor" />
-
+                    <line x1="178" y1="259" x2="178" y2="263" stroke="#00f5ff" stroke-width="2" class="code-cursor" />
                     <!-- Status Bar -->
-                    <line x1="184" y1="299" x2="250" y2="299" stroke="#1e293b" stroke-width="2" />
-                    <circle cx="188" cy="299" r="1.5" fill="#22c55e" />
-                    <line x1="193" y1="299" x2="210" y2="299" stroke="#64748b" stroke-width="1.5" />
+                    <rect x="145" y="267" width="80" height="4" fill="#0f172a" />
+                    <circle cx="149" cy="269" r="1" fill="#22c55e" />
+                    <line x1="153" y1="269" x2="174" y2="269" stroke="#64748b" stroke-width="1" />
                 </g>
+
+                <!-- Keyboard on Desk Under Hands -->
+                <rect x="186" y="302" width="44" height="5" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="1" />
+                <rect x="188" y="300" width="40" height="2" rx="0.5" fill="#64748b" />
             </g>
 
             <!-- ==================== COZY CODER ==================== -->

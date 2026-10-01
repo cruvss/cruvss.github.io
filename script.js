@@ -1,6 +1,11 @@
 // ---------------------------script for loading screen and light mode toggle---------------------------
 document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo(0, 0);
+
+
+
+
+
     if (!sessionStorage.getItem('hasVisited')) {
         // Create and add loader only on first visit
         const loaderHTML = `
@@ -117,21 +122,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener('DOMContentLoaded', () => {
     // Get all sections and nav links
+    const header = document.querySelector('.header');
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-link');
-    
+
+    let isHeaderScrolled = false;
+
+    // Check and toggle header .scrolled state on scroll
+    function checkHeaderScroll() {
+        if (!header) return;
+        const scrolled = window.scrollY > 30;
+        if (scrolled !== isHeaderScrolled) {
+            isHeaderScrolled = scrolled;
+            header.classList.toggle('scrolled', scrolled);
+        }
+    }
+
     // Function to update active nav link
     const updateActiveLink = (id) => {
         navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${id}`) {
-                link.classList.add('active');
-            }
+            const matches = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('active', matches);
         });
     };
 
     // Function to check which section is in view
     const handleScroll = () => {
+        checkHeaderScroll();
+
         let currentSection = '';
         
         sections.forEach(section => {
@@ -145,7 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         
-        updateActiveLink(currentSection);
+        if (currentSection) {
+            updateActiveLink(currentSection);
+        }
     };
 
     // Handle click events for smooth scrolling
@@ -168,12 +188,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Add scroll event listener
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     
     // Call handleScroll initially to set active state on page load
+    checkHeaderScroll();
     handleScroll();
 
-    // Optional: Add intersection observer for better performance
+    // Intersection observer for section tracking
     const observerOptions = {
         threshold: 0.5
     };
@@ -190,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(section);
     });
 });
+
 
 
 // ---------------------------------- for about me tabs --------------------------------------
