@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light-mode">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('theme');
-            const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-            if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.remove('light-mode');
+            } else {
                 document.documentElement.classList.add('light-mode');
             }
         })();
@@ -15,17 +16,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="main_styles.css?v=3.7.7">  <!--for cache busting -->
+    <link rel="stylesheet" href="main_styles.css?v=3.8.1">  <!--for cache busting -->
     <link id="favicon" rel="icon" type="image/png" href="images/home.png">
     <script src="https://kit.fontawesome.com/2338e2b11b.js" crossorigin="anonymous"></script>
     <title>Home | Sachin</title>
 </head>
 
 
-<body>
+<body class="light-mode">
+<script>
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.remove('light-mode');
+    }
+</script>
 <!-- Ambient Top Scroll Progress Bar -->
 <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
-<script src="script.js?v=3.7.7"></script>
+<script src="script.js?v=3.8.1"></script>
 
 <!-- Subtle Atmospheric Full-Page Cosmic Background (Section-Aligned Journey) -->
 <div class="page-bg-cosmos" id="page-bg-cosmos" aria-hidden="true">
@@ -263,8 +269,8 @@
     </nav>
     <div class="mode-change">
         <a href="#" id="theme-toggle" aria-label="Toggle theme">
-            <i class="fa-solid fa-sun"></i>
-            <span class="tooltip">Switch to Light Mode</span>
+            <i class="fa-solid fa-moon"></i>
+            <span class="tooltip">Switch to Dark Mode</span>
         </a>
     </div>
 </header>
@@ -305,7 +311,7 @@
     </div>
 
     <!-- Cozy Developer Workstation Interactive Animated Scene -->
-    <div class="hero-visual" id="hero-visual">
+    <div class="hero-visual lamp-off" id="hero-visual">
         <div class="cozy-glow"></div>
         <svg class="cozy-desk-scene" viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cozy developer coding at workstation with coffee and cat">
             <defs>
@@ -773,7 +779,7 @@
         <!-- Profile Portrait & Action Buttons -->
         <div class="about-image-wrapper reveal-left">
             <div class="about-image">
-                <img src="images/potrait.png" alt="Sachin Koirala - Machine Learning Developer">
+                <img src="images/potrait.png" alt="Sachin Koirala - Software Engineer & Machine Learning Developer">
             </div>
             <p class="about-motto">spiral out, keep going</p>
             <!-- Action Buttons -->
@@ -794,8 +800,7 @@
             </div>
             
             <p class="about-description">
-                I'm a Machine Learning Developer and Computer Engineering student at Tribhuvan University (IOE). 
-                I specialize in developing production-ready deep learning models across computer vision (vision transformers, attention architectures), security machine learning (image steganalysis, multimodal malware classification), and applied conversational AI.
+            👋 Hi, I'm Sachin Koirala. I'm a Machine Learning Developer and tech enthusiast from Nepal. I enjoy building AI systems, trying out new ideas, and turning them into things that actually work.
             </p>
 
             <!-- Enhanced Tabs with Icons & Counts -->
@@ -2310,132 +2315,87 @@
 
 <footer id="contact" class="contact-section">
     <div class="contact-container">
-        <!-- Section Header -->
-        <div class="contact-header-wrap reveal">
-            <div class="section-title-wrap">
-                <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Get In Touch</span>
-                <h1 class="contact-title">Let's Connect &amp; <span class="gradient-text">Collaborate</span></h1>
-                <p class="section-subtitle">Whether you have a breakthrough ML idea, engineering role, or research discussion, feel free to reach out.</p>
-                <div class="section-title-bar"></div>
-            </div>
-        </div>
-
         <!-- Main 2-Column Grid -->
         <div class="contact-grid">
-            <!-- Left: Info Card -->
-            <div class="contact-info-card reveal-left">
-                <h3 class="contact-info-headline">Have a project in mind or want to talk AI?</h3>
-                <p class="contact-info-desc">
-                    I'm always excited to discuss applied deep learning, computer vision models, distributed backends, or innovative software products.
-                </p>
+            <!-- Left: Info & Meta -->
+            <div class="contact-left reveal-left">
+                <div class="contact-title-group">
+                    <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Get In Touch</span>
+                    <h2 class="contact-title">Let's Connect &amp; <span class="gradient-text">Collaborate</span></h2>
+                    <p class="contact-desc">
+                        Open for machine learning engineering, computer vision models, distributed backends, or collaborative research.
+                    </p>
+                </div>
 
-                <div class="contact-channels">
-                    <a href="mailto:sachinkoirala2016@gmail.com" class="channel-item" title="Click to compose an email">
-                        <div class="channel-icon-box">
-                            <i class="fa-regular fa-envelope"></i>
-                        </div>
-                        <div class="channel-details">
-                            <span class="channel-label">Direct Email</span>
-                            <span class="channel-value">sachinkoirala2016@gmail.com</span>
-                        </div>
-                        <div class="channel-action-arrow">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </div>
+                <div class="contact-meta-channels">
+                    <a href="mailto:sachinkoirala2016@gmail.com" class="compact-channel-pill" title="Send direct email">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>sachinkoirala2016@gmail.com</span>
                     </a>
-
-                    <div class="channel-item channel-item-static">
-                        <div class="channel-icon-box">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div class="channel-details">
-                            <span class="channel-label">Location</span>
-                            <span class="channel-value">Kathmandu, Nepal · UTC+05:45</span>
-                        </div>
-                    </div>
-
-                    <div class="channel-item channel-item-static">
-                        <div class="channel-icon-box">
-                            <i class="fa-regular fa-clock"></i>
-                        </div>
-                        <div class="channel-details">
-                            <span class="channel-label">Response Time</span>
-                            <span class="channel-value">Typically within 24 hours</span>
-                        </div>
+                    <div class="compact-channel-pill compact-location-pill">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Kathmandu, Nepal · UTC+05:45</span>
                     </div>
                 </div>
 
-                <div class="contact-social-wrap">
-                    <span class="social-section-title">Digital Presence</span>
-                    <div class="contact-social-grid">
-                        <a href="https://github.com/cruvss" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
+                <div class="contact-actions-row">
+                    <div class="contact-social-icons">
+                        <a href="https://github.com/cruvss" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub Profile" title="GitHub">
                             <i class="fa-brands fa-github"></i>
-                            <span>GitHub</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/sachinkoirala/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
+                        <a href="https://www.linkedin.com/in/sachinkoirala/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
                             <i class="fa-brands fa-linkedin-in"></i>
-                            <span>LinkedIn</span>
                         </a>
-                        <a href="https://www.instagram.com/_cruvs/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram Profile">
+                        <a href="https://www.instagram.com/_cruvs/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram Profile" title="Instagram">
                             <i class="fa-brands fa-instagram"></i>
-                            <span>Instagram</span>
                         </a>
-                        <a href="https://www.facebook.com/schn.koirala0" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook Profile">
+                        <a href="https://www.facebook.com/schn.koirala0" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook Profile" title="Facebook">
                             <i class="fa-brands fa-facebook-f"></i>
-                            <span>Facebook</span>
                         </a>
                     </div>
-                </div>
-
-                <div class="contact-cv-wrap">
-                    <a href="sachin_cv.pdf" target="_blank" class="contact-cv-btn">
+                    <a href="sachin_cv.pdf" target="_blank" class="contact-cv-btn-compact" title="Download Resume">
                         <i class="fa-solid fa-file-arrow-down"></i>
-                        <span>Download Full Resume</span>
+                        <span>Resume</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Right: Form Card -->
-            <div class="contact-form-card reveal-right">
-                <div class="form-header">
-                    <h3 class="form-title">Send a Direct Message</h3>
-                    <p class="form-subtitle">Fill out the details below and I'll receive it straight to my inbox.</p>
+            <!-- Right: Compact Form Card -->
+            <div class="contact-right reveal-right">
+                <div class="contact-form-card">
+                    <div class="form-header">
+                        <h3 class="form-title">Send a Direct Message</h3>
+                    </div>
+
+                    <form id="contact-form" class="modern-contact-form" novalidate>
+                        <div class="form-row-2col">
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <input type="text" id="name" name="name" class="form-input" placeholder="Your Name" required autocomplete="name">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <input type="email" id="email" name="email" class="form-input" placeholder="Your Email" required autocomplete="email">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <textarea id="message" name="message" class="form-textarea" placeholder="Describe your vision, opportunity, or inquiry..." rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-status-msg" id="form-status-msg" aria-live="polite"></div>
+
+                        <button type="submit" class="btn-submit-modern" id="btn-submit">
+                            <span class="btn-submit-text">Send Message</span>
+                            <i class="fa-solid fa-paper-plane btn-submit-icon"></i>
+                        </button>
+                    </form>
                 </div>
-
-                <form id="contact-form" class="modern-contact-form" novalidate>
-                    <div class="form-group">
-                        <label for="name" class="form-label">
-                            <i class="fa-regular fa-user"></i> Your Name
-                        </label>
-                        <div class="input-wrapper">
-                            <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alan Turing" required autocomplete="name">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email" class="form-label">
-                            <i class="fa-regular fa-envelope"></i> Email Address
-                        </label>
-                        <div class="input-wrapper">
-                            <input type="email" id="email" name="email" class="form-input" placeholder="e.g. alan@example.com" required autocomplete="email">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message" class="form-label">
-                            <i class="fa-regular fa-message"></i> Message
-                        </label>
-                        <div class="input-wrapper">
-                            <textarea id="message" name="message" class="form-textarea" placeholder="Describe your vision, opportunity, or question..." rows="3" required></textarea>
-                        </div>
-                    </div>
-
-                    <div class="form-status-msg" id="form-status-msg" aria-live="polite"></div>
-
-                    <button type="submit" class="btn-submit-modern" id="btn-submit">
-                        <span class="btn-submit-text">Send Message</span>
-                        <i class="fa-solid fa-paper-plane btn-submit-icon"></i>
-                    </button>
-                </form>
             </div>
         </div>
 
@@ -2443,7 +2403,7 @@
         <div class="footer-bottom-bar">
             <div class="footer-bottom-left">
                 <span class="footer-logo">Sachin<span class="logo-dot">.</span></span>
-                <p class="footer-copyright">Copyright © 2026 Sachin Koirala. Engineered with precision.</p>
+                <span class="footer-copyright">Copyright © 2026 Sachin Koirala. Engineered with precision.</span>
             </div>
             
             <div class="footer-bottom-nav">

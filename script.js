@@ -76,10 +76,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Determine initial theme
+    // Determine initial theme (default to light mode unless dark is explicitly saved)
     const savedTheme = localStorage.getItem("theme");
-    const systemPrefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-    const initialTheme = savedTheme ? savedTheme : (systemPrefersLight ? "light" : "dark");
+    const initialTheme = savedTheme === "dark" ? "dark" : "light";
     applyTheme(initialTheme);
 
     if (themeToggleBtn) {
