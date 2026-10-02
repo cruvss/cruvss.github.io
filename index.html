@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="main_styles.css?v=3.4.0">  <!--for cache busting -->
+    <link rel="stylesheet" href="main_styles.css?v=3.7.7">  <!--for cache busting -->
     <link id="favicon" rel="icon" type="image/png" href="images/home.png">
     <script src="https://kit.fontawesome.com/2338e2b11b.js" crossorigin="anonymous"></script>
     <title>Home | Sachin</title>
@@ -23,7 +23,9 @@
 
 
 <body>
-<script src="script.js?v=3.4.0"></script>
+<!-- Ambient Top Scroll Progress Bar -->
+<div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+<script src="script.js?v=3.7.7"></script>
 
 <!-- Subtle Atmospheric Full-Page Cosmic Background (Section-Aligned Journey) -->
 <div class="page-bg-cosmos" id="page-bg-cosmos" aria-hidden="true">
@@ -418,10 +420,33 @@
 
             <!-- ==================== WALL DECOR & SHELF ==================== -->
             <g class="wall-decor">
-                <!-- Mini Framed Art -->
-                <rect x="205" y="42" width="60" height="42" rx="4" fill="#1e2436" stroke="#475569" stroke-width="2" />
-                <circle cx="230" cy="60" r="10" fill="#f97316" opacity="0.8" />
-                <path d="M 215 75 Q 235 62 255 75" stroke="#38bdf8" stroke-width="2" fill="none" />
+                <!-- Wall Clock -->
+                <g class="wall-clock" id="wall-clock" role="img" aria-label="Analog wall clock showing the current time">
+                    <circle cx="235" cy="39" r="1.8" fill="#94a3b8" />
+                    <circle cx="235" cy="63" r="21.5" fill="#8c532b" stroke="#5f3517" stroke-width="1.5" />
+                    <circle cx="235" cy="63" r="18.5" fill="#f8fafc" />
+                    <circle cx="235" cy="63" r="18.5" fill="none" stroke="#cbd5e1" stroke-width=".8" />
+                    <g stroke="#334155" stroke-linecap="round">
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(30 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(60 235 63)" />
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" transform="rotate(90 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(120 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(150 235 63)" />
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" transform="rotate(180 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(210 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(240 235 63)" />
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" transform="rotate(270 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(300 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(330 235 63)" />
+                    </g>
+                    <line id="clock-hour" class="clock-hand" x1="235" y1="63" x2="235" y2="54" stroke="#1e293b" stroke-width="2.4" />
+                    <line id="clock-min" class="clock-hand" x1="235" y1="63" x2="235" y2="48.5" stroke="#1e293b" stroke-width="1.6" />
+                    <line id="clock-sec" class="clock-hand" x1="235" y1="67" x2="235" y2="46.5" stroke="#ef4444" stroke-width=".9" />
+                    <circle cx="235" cy="63" r="2" fill="#ef4444" />
+                    <circle cx="235" cy="63" r=".8" fill="#ffffff" />
+                    <path d="M 220 56 A 17 17 0 0 1 232 45.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" />
+                </g>
 
                 <!-- Floating Shelf -->
                 <rect x="290" y="70" width="125" height="7" rx="3" fill="#8c532b" />
@@ -518,25 +543,116 @@
             </g>
 
             <!-- ==================== SLEEPING CAT ==================== -->
-            <g class="sleeping-cat-group" id="interactive-cat" title="Sleepy cat taking a nap...">
-                <ellipse cx="360" cy="305" rx="34" ry="11" fill="#475569" opacity="0.7" />
-                <ellipse cx="360" cy="296" rx="24" ry="16" fill="url(#catFur)" />
-                <path d="M 352 284 Q 355 289 350 295" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
-                <path d="M 360 282 Q 363 289 359 298" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
-                <path d="M 368 284 Q 371 289 367 296" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+            <g class="sleeping-cat-group" id="interactive-cat" title="Tap to wake the cat!" role="button" tabindex="0" aria-pressed="false" aria-label="Cat. Tap to wake up or put to sleep">
+                <ellipse class="cat-desk-shadow" cx="360" cy="306" rx="32" ry="6" fill="#475569" opacity="0.45" />
 
-                <!-- Head & Ears -->
-                <circle cx="377" cy="294" r="12" fill="url(#catFur)" />
-                <polygon points="374,284 379,275 383,285" fill="#ea580c" />
-                <polygon points="376,284 379,278 382,284" fill="#fbcfe8" />
-                <polygon points="383,286 388,278 390,289" fill="#ea580c" />
-                <polygon points="384,286 388,280 389,288" fill="#fbcfe8" />
-                <path d="M 374 294 Q 377 291 380 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
-                <path d="M 383 294 Q 386 291 389 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
-                <polygon points="380,297 383,297 381.5,299" fill="#f472b6" />
+                <g class="cat-zzz-group">
+                    <text x="388" y="272" class="cat-zzz zzz-1">z</text>
+                    <text x="396" y="262" class="cat-zzz zzz-2">z</text>
+                    <text x="404" y="250" class="cat-zzz zzz-3">Z</text>
+                </g>
 
-                <!-- Lazy Swishing Tail -->
-                <path d="M 338 298 C 326 298, 320 286, 328 278 C 333 273, 338 280, 334 285" stroke="url(#catFur)" stroke-width="5" fill="none" stroke-linecap="round" class="cat-tail" />
+                <!-- Pose 1: sleeping loaf -->
+                <g class="cat-pose pose-loaf">
+                    <path class="tail-rest" d="M 338 298 C 326 298, 320 286, 328 278 C 333 273, 338 280, 334 285" stroke="url(#catFur)" stroke-width="5" fill="none" stroke-linecap="round" />
+                    <g class="cat-paws">
+                        <ellipse cx="344" cy="303" rx="7" ry="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="372" cy="304" rx="6" ry="3.5" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="382" cy="304" rx="6" ry="3.5" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                    </g>
+                    <g class="cat-breathe">
+                        <ellipse cx="360" cy="296" rx="24" ry="16" fill="url(#catFur)" />
+                        <path d="M 352 284 Q 355 289 350 295" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                        <path d="M 360 282 Q 363 289 359 298" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                        <path d="M 368 284 Q 371 289 367 296" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                    </g>
+                    <g class="cat-head-loaf">
+                        <circle cx="377" cy="294" r="12" fill="url(#catFur)" />
+                        <polygon points="374,284 379,275 383,285" fill="#ea580c" />
+                        <polygon points="376,284 379,278 382,284" fill="#fbcfe8" />
+                        <polygon points="383,286 388,278 390,289" fill="#ea580c" />
+                        <polygon points="384,286 388,280 389,288" fill="#fbcfe8" />
+                        <g opacity="0.85">
+                            <line x1="374" y1="297" x2="367" y2="295" stroke="#fed7aa" stroke-width="0.8" />
+                            <line x1="374" y1="299" x2="366" y2="300" stroke="#fed7aa" stroke-width="0.8" />
+                            <line x1="384" y1="297" x2="391" y2="295" stroke="#fed7aa" stroke-width="0.8" />
+                            <line x1="384" y1="299" x2="392" y2="300" stroke="#fed7aa" stroke-width="0.8" />
+                        </g>
+                        <path d="M 374 294 Q 377 291 380 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <path d="M 383 294 Q 386 291 389 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <polygon points="380,297 383,297 381.5,299" fill="#f472b6" />
+                        <path d="M 380 300 Q 381.5 301.2 383 300" stroke="#9a3412" stroke-width="0.7" fill="none" stroke-linecap="round" />
+                    </g>
+                </g>
+
+                <!-- Pose 2: awake, sitting upright and facing the viewer (round head, amber slit eyes, tabby stripes) -->
+                <g class="cat-pose pose-sit">
+                    <!-- slim curled tail, behind the body -->
+                    <path class="tail-sit" d="M 377 301 C 392 304, 399 292, 391 280" stroke="url(#catFur)" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                    <path d="M 389 286 L 395 283 M 392 292 L 398 290" stroke="#c2410c" stroke-width="1.4" stroke-linecap="round" />
+
+                    <g class="sit-body">
+                        <!-- haunches -->
+                        <ellipse cx="360" cy="295" rx="19" ry="11" fill="url(#catFur)" />
+                        <path d="M 343 289 Q 348 291 346 297 M 346 285 Q 351 287 350 293" stroke="#c2410c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                        <path d="M 377 289 Q 372 291 374 297 M 374 285 Q 369 287 370 293" stroke="#c2410c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                        <ellipse cx="346" cy="304.4" rx="6" ry="2.8" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="374" cy="304.4" rx="6" ry="2.8" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <!-- chest -->
+                        <ellipse cx="360" cy="281" rx="12" ry="17" fill="url(#catFur)" />
+                        <path d="M 351 276 Q 354 279 352 283 M 369 276 Q 366 279 368 283" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                        <!-- front legs side by side -->
+                        <line x1="354" y1="285" x2="354" y2="302" stroke="#f97316" stroke-width="6" stroke-linecap="round" />
+                        <line x1="366" y1="285" x2="366" y2="302" stroke="#f97316" stroke-width="6" stroke-linecap="round" />
+                        <path d="M 351 293 L 357 293 M 351 297 L 357 297 M 363 293 L 369 293 M 363 297 L 369 297" stroke="#c2410c" stroke-width="1" stroke-linecap="round" />
+                        <ellipse cx="354" cy="304.3" rx="5" ry="2.7" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="366" cy="304.3" rx="5" ry="2.7" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <path d="M 352.5 303.4 L 352.5 305.4 M 355.5 303.4 L 355.5 305.4 M 364.5 303.4 L 364.5 305.4 M 367.5 303.4 L 367.5 305.4" stroke="#ea580c" stroke-width=".7" stroke-linecap="round" />
+                    </g>
+
+                    <g class="sit-head">
+                        <!-- ears: short and wide, set on top corners of the head -->
+                        <polygon points="347,256 348,241 360,249" fill="#ea580c" />
+                        <polygon points="350,254 350,246 357,250" fill="#fbcfe8" />
+                        <g class="sit-ear-r">
+                            <polygon points="373,256 372,241 360,249" fill="#ea580c" />
+                            <polygon points="370,254 370,246 363,250" fill="#fbcfe8" />
+                        </g>
+                        <!-- round head with cheek fluff -->
+                        <ellipse cx="360" cy="259" rx="13" ry="11.5" fill="url(#catFur)" />
+                        <ellipse cx="349.5" cy="263" rx="4.5" ry="3.4" fill="#fb923c" />
+                        <ellipse cx="370.5" cy="263" rx="4.5" ry="3.4" fill="#ea580c" />
+                        <!-- forehead tabby stripes -->
+                        <path d="M 360 248.5 L 360 253 M 355.5 249.2 L 356.6 253 M 364.5 249.2 L 363.4 253" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" />
+                        <!-- small pale muzzle -->
+                        <ellipse cx="360" cy="265" rx="5.5" ry="3.8" fill="#ffedd5" opacity=".9" />
+                        <!-- whiskers -->
+                        <g opacity=".9" stroke="#fed7aa" stroke-width=".8" stroke-linecap="round">
+                            <line x1="354" y1="265" x2="343" y2="263" /><line x1="354" y1="266.5" x2="342.5" y2="267" /><line x1="354.5" y1="268" x2="345" y2="271" />
+                            <line x1="366" y1="265" x2="377" y2="263" /><line x1="366" y1="266.5" x2="377.5" y2="267" /><line x1="365.5" y1="268" x2="375" y2="271" />
+                        </g>
+                        <!-- big amber eyes with slit pupils -->
+                        <g class="sit-eyes">
+                            <ellipse cx="354" cy="258" rx="3.2" ry="3.5" fill="#fbbf24" />
+                            <ellipse cx="354" cy="258" rx="1" ry="2.8" fill="#1e1b4b" />
+                            <circle cx="353" cy="256.8" r=".8" fill="#ffffff" />
+                            <ellipse cx="366" cy="258" rx="3.2" ry="3.5" fill="#fbbf24" />
+                            <ellipse cx="366" cy="258" rx="1" ry="2.8" fill="#1e1b4b" />
+                            <circle cx="365" cy="256.8" r=".8" fill="#ffffff" />
+                        </g>
+                        <!-- nose and "w" mouth -->
+                        <polygon points="358.3,262.6 361.7,262.6 360,264.6" fill="#f472b6" />
+                        <path d="M 360 264.6 Q 358 267.4 355.8 266 M 360 264.6 Q 362 267.4 364.2 266" stroke="#9a3412" stroke-width=".8" fill="none" stroke-linecap="round" />
+                    </g>
+                </g>
+
+                <!-- Meow bubble on wake-up -->
+                <g class="cat-wake-bubble">
+                    <rect x="337" y="217" width="46" height="20" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" />
+                    <polygon points="355,237 365,237 360,243" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" />
+                    <polygon points="354,236.5 366,236.5 360,242" fill="#ffffff" />
+                    <text x="360" y="231" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" fill="#ea580c">Meow!</text>
+                </g>
             </g>
 
             <!-- ==================== ALIGNED WORKSTATION MONITOR ==================== -->
@@ -655,7 +771,7 @@
 <section id="about" class="About-me">
     <div class="about-container">
         <!-- Profile Portrait & Action Buttons -->
-        <div class="about-image-wrapper">
+        <div class="about-image-wrapper reveal-left">
             <div class="about-image">
                 <img src="images/potrait.png" alt="Sachin Koirala - Machine Learning Developer">
             </div>
@@ -671,7 +787,7 @@
             </div>
         </div>
         
-        <div class="about-content">
+        <div class="about-content reveal-right">
             <div class="about-header-row">
                 <span class="section-tag"><i class="fa-solid fa-terminal"></i> About Me</span>
                 <h1>Engineering <span class="gradient-text">AI Systems</span></h1>
@@ -701,387 +817,1654 @@
 
 
 <section class="projects" id="projects">
-    <div class="projects-content">
-        <h1>Projects</h1>
-        <div class="category">
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/Food_101" target="_blank" class="project-title">
-                            Food-101
-                        </a>
-                    </div>
-                    <p class="project-description"> A Swin Transformer model for classifying 101 food categories. </p>
+    <div class="projects-container">
+        <!-- Section Header & Controls -->
+        <div class="projects-header-wrap reveal">
+            <div class="section-title-wrap">
+                <span class="section-tag"><i class="fa-solid fa-code-fork"></i> Portfolio</span>
+                <h1 class="projects-title">Projects</h1>
+                <p class="section-subtitle">A curated horizontal gallery of deep learning architectures, computer vision models, and applied AI systems.</p>
+                <div class="section-title-bar"></div>
+            </div>
+
+            <!-- Minimalist Showcase Controls -->
+            <div class="showcase-controls" aria-label="Project showcase navigation">
+                <!-- Category Filter UI (Left to Previous project button) -->
+                <div class="showcase-filter-dropdown" id="showcase-filter-dropdown">
+                    <button class="showcase-filter-trigger" id="showcase-filter-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" title="Filter projects by category">
+                        <i class="fa-solid fa-sliders filter-icon"></i>
+                        <span class="filter-selected-text" id="filter-selected-text">All Projects</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <ul class="showcase-filter-menu" id="showcase-filter-menu" role="listbox" aria-label="Filter projects by category">
+                        <li class="filter-option active" role="option" data-category="all" aria-selected="true" tabindex="0">
+                            <span class="option-label">All Projects</span>
+                            <span class="option-count">14</span>
+                        </li>
+                        <li class="filter-option" role="option" data-category="vision" aria-selected="false" tabindex="0">
+                            <span class="option-label">Computer Vision</span>
+                            <span class="option-count">5</span>
+                        </li>
+                        <li class="filter-option" role="option" data-category="nlp" aria-selected="false" tabindex="0">
+                            <span class="option-label">NLP &amp; GenAI</span>
+                            <span class="option-count">2</span>
+                        </li>
+                        <li class="filter-option" role="option" data-category="security" aria-selected="false" tabindex="0">
+                            <span class="option-label">Cybersecurity</span>
+                            <span class="option-count">3</span>
+                        </li>
+                        <li class="filter-option" role="option" data-category="ml" aria-selected="false" tabindex="0">
+                            <span class="option-label">Machine Learning</span>
+                            <span class="option-count">4</span>
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/Image-Steganalysis-Using-Ensemble-Classifiers" target="_blank" class="project-title">
-                            Image Steganalysis
-
-                        </a>
-                        <!-- <span class="project-status-archived">Archived</span> -->
-                    </div>
-                    <p class="project-description"> This project implements image steganalysis using ensemble classifiers. </p>
+                <button class="showcase-ctrl-btn showcase-prev" id="showcase-prev" aria-label="Previous project" title="Previous project">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="showcase-counter" aria-live="polite">
+                    <span class="current-index" id="showcase-current-idx">01</span>
+                    <span class="counter-divider">/</span>
+                    <span class="total-count" id="showcase-total-count">14</span>
                 </div>
+                <button class="showcase-ctrl-btn showcase-next" id="showcase-next" aria-label="Next project" title="Next project">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button class="showcase-ctrl-btn showcase-pause" id="showcase-pause" aria-label="Pause showcase motion" title="Pause auto-glide">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+            </div>
+        </div>
 
-                <!-- Project 5 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/Multimodal-Approach-For-Malware-Classification" target="_blank" class="project-title">
-                            Malware Classification
-                        </a>
-                        <!-- <span class="project-status-archived">Archived</span> -->
-                    </div>
-                    <p class="project-description"> Multimodal Approach For Malware Classification. </p>
-                </div>
-
-                <!-- Project 6 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/uniquesht1/codewave_legalsathi" target="_blank" class="project-title">
-                           Legal Sathi
-                        </a>
-                        <!-- <span class="project-status-archived">Archived</span> -->
-                    </div>
-                    <p class="project-description"> Nepali Legal Chatbot </p>
-                </div>
-
+        <!-- Horizontal Showcase Viewport with Gradient Edge Masks -->
+        <div class="showcase-viewport" id="showcase-viewport" tabindex="0" role="region" aria-label="Horizontal project showcase, drag or scroll to explore">
+            <div class="showcase-track" id="showcase-track">
                 
-
-
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/Facial_keypoints_detection" target="_blank" class="project-title">
-                            Facial Keypoint Detection
-                        </a>
-                        <!-- <span class="project-status-archived">Archived</span> -->
+                <!-- Project 01: Food-101 -->
+                <article class="showcase-card" data-index="1" data-category="vision">
+                    <div class="card-media">
+                        <img src="images/food-101.avif" alt="Food-101 Classification preview" class="card-media-img" loading="lazy" />
+                        <div class="media-overlay"></div>
+                        <span class="card-number">01</span>
                     </div>
-                    <p class="project-description">A Deep learning model for detecting facial key points.</p>
-                </div>
-
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/2D-Data-Visualization" target="_blank" class="project-title">
-                            2D Data Visualization
-                        </a>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">COMPUTER VISION</span>
+                            <span class="card-badge">SWIN TRANSFORMER</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/Food_101" target="_blank" rel="noopener noreferrer">
+                                Food-101 Classification
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Fine-tuned Swin Transformer vision model with hierarchical attention mechanisms, delivering high-accuracy classification across 101 diverse culinary categories.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Swin Transformer</span>
+                            <span class="spec-dot">·</span>
+                            <span>PyTorch</span>
+                            <span class="spec-dot">·</span>
+                            <span>Computer Vision</span>
+                            <span class="spec-dot">·</span>
+                            <span>Transfer Learning</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/Food_101" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/Food_101" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Food-101 on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
                     </div>
-                    <p class="project-description">A data visualization web app that enables users to upload CSV files and visualize data through multiple plot types.</p>
-                </div>
+                </article>
 
-                <!-- Project 7 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/Class-Wise-Fact-Generator" target="_blank" class="project-title">
-                            Class wise Fact Generator
-              
-                        </a>
-                        <!-- <span class="project-status-new">Upcoming</span> -->
+                <!-- Project 02: Legal Sathi -->
+                <article class="showcase-card" data-index="2" data-category="nlp">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="legalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0f172a" />
+                                    <stop offset="50%" stop-color="#1e1b4b" />
+                                    <stop offset="100%" stop-color="#090d16" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="220" fill="url(#legalGrad)" />
+                            <!-- Grid background -->
+                            <path d="M 0 40 L 400 40 M 0 80 L 400 80 M 0 120 L 400 120 M 0 160 L 400 160 M 0 200 L 400 200" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+                            <path d="M 80 0 L 80 220 M 160 0 L 160 220 M 240 0 L 240 220 M 320 0 L 320 220" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+                            <!-- Legal Scales / LLM Vector nodes -->
+                            <circle cx="200" cy="85" r="5" fill="#38bdf8" />
+                            <line x1="200" y1="85" x2="200" y2="175" stroke="#94a3b8" stroke-width="2.5" />
+                            <line x1="140" y1="105" x2="260" y2="105" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+                            <!-- Scale Pans -->
+                            <path d="M 140 105 L 120 145 L 160 145 Z" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+                            <ellipse cx="140" cy="146" rx="22" ry="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.5" />
+                            <path d="M 260 105 L 240 145 L 280 145 Z" fill="none" stroke="#ff3366" stroke-width="1.8" />
+                            <ellipse cx="260" cy="146" rx="22" ry="6" fill="rgba(255,51,102,0.25)" stroke="#ff3366" stroke-width="1.5" />
+                            <!-- Base -->
+                            <rect x="175" y="175" width="50" height="8" rx="2" fill="#64748b" />
+                            <!-- Prompt pill mockup -->
+                            <rect x="50" y="24" width="300" height="24" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(56,189,248,0.3)" />
+                            <text x="68" y="40" fill="#38bdf8" font-family="'Space Grotesk', monospace" font-size="10">nepal_constitution_qa_v2 // online</text>
+                            <circle cx="334" cy="36" r="3" fill="#22c55e" />
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">02</span>
                     </div>
-                    <p class="project-description">An API-based system that generates class-wise facts.</p>
-                </div>
-
-                <!-- Project 8 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/Study-Aid-System/tree/main" target="_blank" class="project-title">
-                            Study Aid System
-                
-                        </a>
-                        <!-- <span class="project-status-new">Upcoming</span> -->
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">NLP & GENERATIVE AI</span>
+                            <span class="card-badge">LEGAL LLM</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/uniquesht1/codewave_legalsathi" target="_blank" rel="noopener noreferrer">
+                                Legal Sathi — Nepali Legal Bot
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Bilingual legal assistant chatbot powered by large language models to interpret, summarize, and answer questions on the Constitution and legal rights of Nepal.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>LLMs</span>
+                            <span class="spec-dot">·</span>
+                            <span>Nepali NLP</span>
+                            <span class="spec-dot">·</span>
+                            <span>FastAPI</span>
+                            <span class="spec-dot">·</span>
+                            <span>Vector Search</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/uniquesht1/codewave_legalsathi" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/uniquesht1/codewave_legalsathi" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Legal Sathi on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
                     </div>
-                    <p class="project-description"> Dynamic tool using OpenAI API to generate topic-based explanations, examples, and assessments.</p>
-                </div>
-                
-                <!-- Project 9 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/GRAD-CAM" target="_blank" class="project-title">
-                            GRAD-CAM
-                
-                        </a>
-                        <!-- <span class="project-status-new">Upcoming</span> -->
+                </article>
+
+                <!-- Project 03: Malware Classification -->
+                <article class="showcase-card" data-index="3" data-category="security">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="malwareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0b0f19" />
+                                    <stop offset="60%" stop-color="#1f1122" />
+                                    <stop offset="100%" stop-color="#0b0f19" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="220" fill="url(#malwareGrad)" />
+                            <!-- Hex matrix & Byteplot raster -->
+                            <g font-family="'Space Grotesk', monospace" font-size="9" fill="rgba(255,255,255,0.18)">
+                                <text x="25" y="45">4D 5A 90 00 03 00 00 00</text>
+                                <text x="25" y="70">04 00 00 00 FF FF 00 00</text>
+                                <text x="25" y="95">B8 00 00 00 00 00 00 00</text>
+                                <text x="25" y="120">40 00 00 00 00 00 00 00</text>
+                                <text x="25" y="145">0E 1F BA 0E 00 B4 09 CD</text>
+                                <text x="25" y="170">21 B8 01 4C CD 21 54 68</text>
+                            </g>
+                            <!-- Fusion Arrow -->
+                            <path d="M 215 105 L 245 105" stroke="#ff3366" stroke-width="2" stroke-dasharray="3 3" />
+                            <polygon points="247,105 240,101 240,109" fill="#ff3366" />
+                            <!-- Byteplot 2D heatmap matrix -->
+                            <rect x="260" y="45" width="115" height="115" rx="6" fill="#090d16" stroke="rgba(255,51,102,0.4)" stroke-width="1.5" />
+                            <g opacity="0.85">
+                                <rect x="270" y="55" width="22" height="22" fill="#ff1744" opacity="0.6" />
+                                <rect x="296" y="55" width="22" height="22" fill="#38bdf8" opacity="0.7" />
+                                <rect x="322" y="55" width="22" height="22" fill="#ff3366" opacity="0.8" />
+                                <rect x="348" y="55" width="17" height="22" fill="#1e1b4b" opacity="0.9" />
+
+                                <rect x="270" y="81" width="22" height="22" fill="#a855f7" opacity="0.7" />
+                                <rect x="296" y="81" width="22" height="22" fill="#ff5252" opacity="0.5" />
+                                <rect x="322" y="81" width="22" height="22" fill="#38bdf8" opacity="0.9" />
+                                <rect x="348" y="81" width="17" height="22" fill="#ff3366" opacity="0.7" />
+
+                                <rect x="270" y="107" width="22" height="22" fill="#38bdf8" opacity="0.8" />
+                                <rect x="296" y="107" width="22" height="22" fill="#ff3366" opacity="0.9" />
+                                <rect x="322" y="107" width="22" height="22" fill="#6366f1" opacity="0.7" />
+                                <rect x="348" y="107" width="17" height="22" fill="#f43f5e" opacity="0.6" />
+
+                                <rect x="270" y="133" width="22" height="17" fill="#ec4899" opacity="0.7" />
+                                <rect x="296" y="133" width="22" height="17" fill="#38bdf8" opacity="0.5" />
+                                <rect x="322" y="133" width="22" height="17" fill="#ff1744" opacity="0.8" />
+                                <rect x="348" y="133" width="17" height="17" fill="#ff3366" opacity="0.9" />
+                            </g>
+                            <text x="260" y="180" fill="#94a3b8" font-family="'Space Grotesk', monospace" font-size="8">MULTIMODAL TENSOR FUSION</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">03</span>
                     </div>
-                    <p class="project-description">Visualizing and interpreting CNN decisions by generating heatmaps using Grad-CAM.</p>
-                </div>
-
-                <!-- Project 10 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/R-CNN" target="_blank" class="project-title">
-                            R-CNN for Object Detection
-                
-                        </a>
-                        <!-- <span class="project-status-new">Upcoming</span> -->
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">AI & CYBERSECURITY</span>
+                            <span class="card-badge">MULTIMODAL DEEP LEARNING</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/Multimodal-Approach-For-Malware-Classification" target="_blank" rel="noopener noreferrer">
+                                Multimodal Malware Classification
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Deep learning architecture fusing raw binary opcode sequences and spatial image representations for resilient malware family classification.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Multimodal Deep Learning</span>
+                            <span class="spec-dot">·</span>
+                            <span>PyTorch</span>
+                            <span class="spec-dot">·</span>
+                            <span>Cybersecurity</span>
+                            <span class="spec-dot">·</span>
+                            <span>Feature Fusion</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/Multimodal-Approach-For-Malware-Classification" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/Multimodal-Approach-For-Malware-Classification" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Malware Classification on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
                     </div>
-                    <p class="project-description">Vehicle Detection Using R-CNN.</p>
-                </div>
+                </article>
 
-                <!-- Project 11 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/R-CNN" target="_blank" class="project-title">
-                            Data Analysis Projects
-                
-                        </a>
-                        <!-- <span class="project-status-new">Upcoming</span> -->
+                <!-- Project 04: GRAD-CAM -->
+                <article class="showcase-card" data-index="4" data-category="vision">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="camHeatmap" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ff1744" stop-opacity="0.9" />
+                                    <stop offset="35%" stop-color="#ff9100" stop-opacity="0.75" />
+                                    <stop offset="70%" stop-color="#ffd600" stop-opacity="0.45" />
+                                    <stop offset="90%" stop-color="#00e5ff" stop-opacity="0.2" />
+                                    <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+                            <rect width="400" height="220" fill="#090d16" />
+                            <!-- Neural layers -->
+                            <rect x="40" y="45" width="90" height="130" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                            <text x="50" y="65" fill="#64748b" font-family="'Space Grotesk', monospace" font-size="8">CONV_5_3</text>
+                            <rect x="52" y="78" width="66" height="85" fill="none" stroke="rgba(56,189,248,0.3)" stroke-dasharray="2 2" />
+
+                            <!-- Heatmap target projection -->
+                            <circle cx="280" cy="110" r="75" fill="url(#camHeatmap)" />
+                            <rect x="200" y="45" width="160" height="130" rx="4" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+                            
+                            <!-- Bounding box overlay -->
+                            <rect x="235" y="75" width="90" height="70" fill="none" stroke="#ff3366" stroke-width="1.8" stroke-dasharray="4 2" />
+                            <text x="238" y="70" fill="#ff3366" font-family="'Space Grotesk', monospace" font-size="9" font-weight="700">TARGET: 98.4%</text>
+
+                            <!-- Gradient connection lines -->
+                            <path d="M 130 90 L 200 65 M 130 135 L 200 155" stroke="rgba(56,189,248,0.5)" stroke-width="1.2" />
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">04</span>
                     </div>
-                    <p class="project-description">A collection of exploratory and statistical data analysis tasks</p>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <a href="https://github.com/cruvss/House-Price-Prediction" target="_blank" class="project-title">
-                            House Price Prediction
-                
-                        </a>
-                        <!-- <span class="project-status-new">Upcoming</span> -->
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">EXPLAINABLE AI</span>
+                            <span class="card-badge">CNN INTERPRETABILITY</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/GRAD-CAM" target="_blank" rel="noopener noreferrer">
+                                GRAD-CAM Activation Mapping
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Explainable AI implementation visualizing convolutional neural network decisions by generating Gradient-weighted Class Activation Mapping heatmaps.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Explainable AI</span>
+                            <span class="spec-dot">·</span>
+                            <span>PyTorch</span>
+                            <span class="spec-dot">·</span>
+                            <span>CNN Gradients</span>
+                            <span class="spec-dot">·</span>
+                            <span>OpenCV</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/GRAD-CAM" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/GRAD-CAM" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View GRAD-CAM on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
                     </div>
-                    <p class="project-description">Utilizing data preprocessing techniques to clean and process highly noisy data.</p>
-                </div>
+                </article>
 
+                <!-- Project 05: Facial Keypoints Detection -->
+                <article class="showcase-card" data-index="5" data-category="vision">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#0c101d" />
+                            <!-- Wireframe face oval -->
+                            <path d="M 200 40 C 260 40 280 85 280 135 C 280 185 240 205 200 205 C 160 205 120 185 120 135 C 120 85 140 40 200 40 Z" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                            <!-- Eyebrows & Eyes -->
+                            <path d="M 150 95 Q 170 85 185 92 M 215 92 Q 230 85 250 95" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+                            <ellipse cx="168" cy="108" rx="14" ry="7" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+                            <ellipse cx="232" cy="108" rx="14" ry="7" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+                            <!-- Nose -->
+                            <path d="M 200 105 L 195 142 L 205 142 Z" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+                            <!-- Mouth -->
+                            <path d="M 165 168 Q 200 185 235 168 Q 200 178 165 168 Z" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+                            <!-- Keypoint Markers -->
+                            <g fill="#ff3366">
+                                <circle cx="150" cy="95" r="2.5" /><circle cx="168" cy="88" r="2.5" /><circle cx="185" cy="92" r="2.5" />
+                                <circle cx="215" cy="92" r="2.5" /><circle cx="232" cy="88" r="2.5" /><circle cx="250" cy="95" r="2.5" />
+                                <circle cx="156" cy="108" r="2.5" /><circle cx="168" cy="104" r="2.5" /><circle cx="180" cy="108" r="2.5" />
+                                <circle cx="220" cy="108" r="2.5" /><circle cx="232" cy="104" r="2.5" /><circle cx="244" cy="108" r="2.5" />
+                                <circle cx="200" cy="122" r="2.5" /><circle cx="195" cy="142" r="2.5" /><circle cx="205" cy="142" r="2.5" />
+                                <circle cx="165" cy="168" r="2.5" /><circle cx="200" cy="166" r="2.5" /><circle cx="235" cy="168" r="2.5" />
+                                <circle cx="200" cy="180" r="2.5" />
+                            </g>
+                            <text x="30" y="32" fill="#64748b" font-family="'Space Grotesk', monospace" font-size="9">FACIAL_LANDMARKS_68 // ACTIVE</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">05</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">COMPUTER VISION</span>
+                            <span class="card-badge">COORDINATE REGRESSION</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/Facial_keypoints_detection" target="_blank" rel="noopener noreferrer">
+                                Facial Keypoints Detection
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Deep convolutional regression network predicting precise spatial coordinates for facial landmarks under varying expressions and lighting.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>PyTorch</span>
+                            <span class="spec-dot">·</span>
+                            <span>CNN Regression</span>
+                            <span class="spec-dot">·</span>
+                            <span>Facial Mesh</span>
+                            <span class="spec-dot">·</span>
+                            <span>OpenCV</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/Facial_keypoints_detection" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/Facial_keypoints_detection" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Facial Keypoints on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
+                <!-- Project 06: R-CNN Vehicle Detection -->
+                <article class="showcase-card" data-index="6" data-category="vision">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#090d16" />
+                            <!-- Perspective road lanes -->
+                            <path d="M 120 220 L 180 110 L 220 110 L 280 220" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                            <line x1="200" y1="110" x2="200" y2="220" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-dasharray="8 8" />
+                            <!-- Bounding Boxes -->
+                            <rect x="85" y="125" width="85" height="60" rx="3" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.8" />
+                            <text x="89" y="120" fill="#38bdf8" font-family="'Space Grotesk', monospace" font-size="8">VEHICLE_SEDAN: 0.96</text>
+                            
+                            <rect x="220" y="115" width="105" height="75" rx="3" fill="rgba(255,51,102,0.08)" stroke="#ff3366" stroke-width="1.8" />
+                            <text x="224" y="110" fill="#ff3366" font-family="'Space Grotesk', monospace" font-size="8">VEHICLE_SUV: 0.99</text>
+                            <!-- Selective search region candidates -->
+                            <rect x="60" y="80" width="70" height="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3" />
+                            <rect x="240" y="70" width="80" height="55" fill="none" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3" />
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">06</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">OBJECT DETECTION</span>
+                            <span class="card-badge">REGION PROPOSALS</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/R-CNN" target="_blank" rel="noopener noreferrer">
+                                R-CNN Vehicle Detection
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Two-stage region-based convolutional neural network (R-CNN) implementing selective search region proposals and feature extraction for traffic detection.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>R-CNN</span>
+                            <span class="spec-dot">·</span>
+                            <span>Selective Search</span>
+                            <span class="spec-dot">·</span>
+                            <span>Object Detection</span>
+                            <span class="spec-dot">·</span>
+                            <span>PyTorch</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/R-CNN" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/R-CNN" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View R-CNN on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 07: Digital Image Steganalysis -->
+                <article class="showcase-card" data-index="7" data-category="security">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#0a0e1a" />
+                            <!-- Bitplane stack -->
+                            <polygon points="110,60 210,60 270,120 170,120" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" stroke-width="1.2" />
+                            <polygon points="90,85 190,85 250,145 150,145" fill="rgba(99,102,241,0.08)" stroke="#6366f1" stroke-width="1.2" />
+                            <polygon points="70,110 170,110 230,170 130,170" fill="rgba(255,51,102,0.1)" stroke="#ff3366" stroke-width="1.5" />
+                            <!-- Noise wave curve -->
+                            <path d="M 230 70 Q 260 40 290 80 T 350 70 T 380 90" fill="none" stroke="#ff3366" stroke-width="2" />
+                            <text x="240" y="115" fill="#cbd5e1" font-family="'Space Grotesk', monospace" font-size="8">LSB PAYLOAD ANOMALY DETECTED</text>
+                            <text x="240" y="130" fill="#38bdf8" font-family="'Space Grotesk', monospace" font-size="8">CLASSIFIER CONFIDENCE: 99.1%</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">07</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">FORENSIC SECURITY</span>
+                            <span class="card-badge">ENSEMBLE CLASSIFIERS</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/Image-Steganalysis-Using-Ensemble-Classifiers" target="_blank" rel="noopener noreferrer">
+                                Digital Image Steganalysis
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Forensic steganalysis framework utilizing ensemble classifiers and rich spatial domain features to detect hidden payloads within digital media.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Ensemble Classifiers</span>
+                            <span class="spec-dot">·</span>
+                            <span>Steganography</span>
+                            <span class="spec-dot">·</span>
+                            <span>Machine Learning</span>
+                            <span class="spec-dot">·</span>
+                            <span>Forensics</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/Image-Steganalysis-Using-Ensemble-Classifiers" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/Image-Steganalysis-Using-Ensemble-Classifiers" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Steganalysis on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 08: Study Aid System -->
+                <article class="showcase-card" data-index="8" data-category="nlp">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#0d1117" />
+                            <!-- Knowledge Graph Nodes -->
+                            <circle cx="90" cy="110" r="28" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2" />
+                            <text x="70" y="114" fill="#38bdf8" font-family="'Space Grotesk', monospace" font-size="9" font-weight="700">TOPIC</text>
+
+                            <line x1="118" y1="110" x2="190" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                            <line x1="118" y1="110" x2="190" y2="150" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+
+                            <circle cx="215" cy="70" r="24" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="2" />
+                            <text x="198" y="74" fill="#a855f7" font-family="'Space Grotesk', monospace" font-size="8">SYNTHESIS</text>
+
+                            <circle cx="215" cy="150" r="24" fill="rgba(255,51,102,0.12)" stroke="#ff3366" stroke-width="2" />
+                            <text x="202" y="154" fill="#ff3366" font-family="'Space Grotesk', monospace" font-size="8">QUIZ_AI</text>
+
+                            <line x1="239" y1="70" x2="310" y2="110" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                            <line x1="239" y1="150" x2="310" y2="110" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+
+                            <circle cx="330" cy="110" r="20" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2" />
+                            <text x="314" y="114" fill="#22c55e" font-family="'Space Grotesk', monospace" font-size="8">EVAL</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">08</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">GENERATIVE AI</span>
+                            <span class="card-badge">OPENAI INTEGRATION</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/Study-Aid-System/tree/main" target="_blank" rel="noopener noreferrer">
+                                Study Aid Generative System
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            AI educational companion leveraging OpenAI language models to synthesize complex syllabi into customized modular explanations and quizzes.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>OpenAI API</span>
+                            <span class="spec-dot">·</span>
+                            <span>Prompt Engineering</span>
+                            <span class="spec-dot">·</span>
+                            <span>Python</span>
+                            <span class="spec-dot">·</span>
+                            <span>EdTech Systems</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/Study-Aid-System/tree/main" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/Study-Aid-System/tree/main" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Study Aid on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 09: 2D Data Visualization -->
+                <article class="showcase-card" data-index="9" data-category="ml">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#090d16" />
+                            <!-- Chart Axes -->
+                            <line x1="50" y1="180" x2="360" y2="180" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                            <line x1="50" y1="40" x2="50" y2="180" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                            <!-- Histogram bars -->
+                            <rect x="70" y="120" width="22" height="60" fill="rgba(56,189,248,0.4)" stroke="#38bdf8" />
+                            <rect x="105" y="90" width="22" height="90" fill="rgba(56,189,248,0.5)" stroke="#38bdf8" />
+                            <rect x="140" y="60" width="22" height="120" fill="rgba(255,51,102,0.5)" stroke="#ff3366" />
+                            <rect x="175" y="105" width="22" height="75" fill="rgba(56,189,248,0.4)" stroke="#38bdf8" />
+                            <!-- Polynomial trend line -->
+                            <path d="M 50 160 Q 140 30 240 110 T 360 50" fill="none" stroke="#22c55e" stroke-width="2.5" />
+                            <!-- Scatter points -->
+                            <circle cx="230" cy="115" r="4" fill="#38bdf8" /><circle cx="260" cy="95" r="4" fill="#ff3366" />
+                            <circle cx="290" cy="70" r="4" fill="#38bdf8" /><circle cx="320" cy="65" r="4" fill="#22c55e" />
+                            <circle cx="340" cy="55" r="4" fill="#ff3366" />
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">09</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">DATA SCIENCE & WEB</span>
+                            <span class="card-badge">EXPLORATORY VISUALS</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/2D-Data-Visualization" target="_blank" rel="noopener noreferrer">
+                                2D Interactive Data Visualizer
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Web application enabling users to upload tabular datasets, customize plotting dimensions, and generate interactive publication-grade statistical charts.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Python</span>
+                            <span class="spec-dot">·</span>
+                            <span>Streamlit</span>
+                            <span class="spec-dot">·</span>
+                            <span>Pandas</span>
+                            <span class="spec-dot">·</span>
+                            <span>Matplotlib</span>
+                            <span class="spec-dot">·</span>
+                            <span>Data Analytics</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/2D-Data-Visualization" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/2D-Data-Visualization" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View 2D Data Visualization on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 10: Class-Wise Fact Generator API -->
+                <article class="showcase-card" data-index="10" data-category="ml">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#0b0f19" />
+                            <!-- Terminal bar -->
+                            <rect x="35" y="30" width="330" height="160" rx="6" fill="#070a12" stroke="rgba(255,255,255,0.1)" stroke-width="1.2" />
+                            <circle cx="50" cy="45" r="3.5" fill="#ef4444" /><circle cx="62" cy="45" r="3.5" fill="#eab308" /><circle cx="74" cy="45" r="3.5" fill="#22c55e" />
+                            <!-- Code snippet -->
+                            <g font-family="'Space Grotesk', monospace" font-size="9">
+                                <text x="50" y="75" fill="#38bdf8">GET /api/v1/facts?grade=10&amp;topic=physics</text>
+                                <text x="50" y="95" fill="#22c55e">HTTP/1.1 200 OK [12ms]</text>
+                                <text x="50" y="115" fill="#94a3b8">{</text>
+                                <text x="65" y="130" fill="#cbd5e1">"status": "success",</text>
+                                <text x="65" y="145" fill="#ff3366">"payload": "Newtonian mechanics...",</text>
+                                <text x="65" y="160" fill="#a855f7">"cached": true</text>
+                                <text x="50" y="175" fill="#94a3b8">}</text>
+                            </g>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">10</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">BACKEND & APIS</span>
+                            <span class="card-badge">REST ARCHITECTURE</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/Class-Wise-Fact-Generator" target="_blank" rel="noopener noreferrer">
+                                Class-Wise Fact Generator API
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            High-performance REST API backend delivering curated, class-specific educational facts with parameterized querying and lightweight JSON responses.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>FastAPI</span>
+                            <span class="spec-dot">·</span>
+                            <span>Python</span>
+                            <span class="spec-dot">·</span>
+                            <span>REST Architecture</span>
+                            <span class="spec-dot">·</span>
+                            <span>JSON Caching</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/Class-Wise-Fact-Generator" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/Class-Wise-Fact-Generator" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Fact Generator on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 11: Exploratory Data Analysis Suite -->
+                <article class="showcase-card" data-index="11" data-category="ml">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#090d16" />
+                            <!-- Heatmap Matrix -->
+                            <g transform="translate(60, 45)">
+                                <rect x="0" y="0" width="30" height="30" fill="#ff1744" opacity="0.9" />
+                                <rect x="35" y="0" width="30" height="30" fill="#38bdf8" opacity="0.6" />
+                                <rect x="70" y="0" width="30" height="30" fill="#ff3366" opacity="0.75" />
+                                <rect x="105" y="0" width="30" height="30" fill="#1e293b" opacity="0.8" />
+
+                                <rect x="0" y="35" width="30" height="30" fill="#38bdf8" opacity="0.6" />
+                                <rect x="35" y="35" width="30" height="30" fill="#ff1744" opacity="0.9" />
+                                <rect x="70" y="35" width="30" height="30" fill="#38bdf8" opacity="0.4" />
+                                <rect x="105" y="35" width="30" height="30" fill="#ff3366" opacity="0.85" />
+
+                                <rect x="0" y="70" width="30" height="30" fill="#ff3366" opacity="0.75" />
+                                <rect x="35" y="70" width="30" height="30" fill="#38bdf8" opacity="0.4" />
+                                <rect x="70" y="70" width="30" height="30" fill="#ff1744" opacity="0.9" />
+                                <rect x="105" y="70" width="30" height="30" fill="#6366f1" opacity="0.7" />
+
+                                <rect x="0" y="105" width="30" height="30" fill="#1e293b" opacity="0.8" />
+                                <rect x="35" y="105" width="30" height="30" fill="#ff3366" opacity="0.85" />
+                                <rect x="70" y="105" width="30" height="30" fill="#6366f1" opacity="0.7" />
+                                <rect x="105" y="105" width="30" height="30" fill="#ff1744" opacity="0.9" />
+                            </g>
+                            <!-- Density distributions -->
+                            <path d="M 230 170 Q 270 60 300 130 T 360 170" fill="none" stroke="#38bdf8" stroke-width="2" />
+                            <path d="M 230 170 Q 280 80 320 150 T 360 170" fill="none" stroke="#ff3366" stroke-width="2" stroke-dasharray="3 3" />
+                            <text x="235" y="60" fill="#94a3b8" font-family="'Space Grotesk', monospace" font-size="8">CORRELATION MATRIX [r &gt; 0.85]</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">11</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">DATA SCIENCE</span>
+                            <span class="card-badge">STATISTICAL EDA</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/R-CNN" target="_blank" rel="noopener noreferrer">
+                                Exploratory Data Analysis Suite
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Comprehensive suite of exploratory and inferential statistical analysis case studies examining correlation structures and predictive patterns.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Pandas</span>
+                            <span class="spec-dot">·</span>
+                            <span>NumPy</span>
+                            <span class="spec-dot">·</span>
+                            <span>Seaborn</span>
+                            <span class="spec-dot">·</span>
+                            <span>Hypothesis Testing</span>
+                            <span class="spec-dot">·</span>
+                            <span>EDA</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/R-CNN" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/R-CNN" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View EDA Suite on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 12: House Price Regression Model -->
+                <article class="showcase-card" data-index="12" data-category="ml">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <rect width="400" height="220" fill="#090d16" />
+                            <!-- 3D Regression Hyperplane grid -->
+                            <polygon points="70,150 180,60 330,100 220,190" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.8" />
+                            <!-- Mesh lines on plane -->
+                            <line x1="125" y1="105" x2="275" y2="145" stroke="rgba(56,189,248,0.3)" stroke-width="1" />
+                            <line x1="125" y1="170" x2="235" y2="80" stroke="rgba(56,189,248,0.3)" stroke-width="1" />
+                            <!-- Scatter points with drop lines -->
+                            <circle cx="140" cy="80" r="3.5" fill="#ff3366" />
+                            <line x1="140" y1="80" x2="140" y2="120" stroke="#ff3366" stroke-width="1" stroke-dasharray="2 2" />
+
+                            <circle cx="210" cy="115" r="3.5" fill="#22c55e" />
+                            <line x1="210" y1="115" x2="210" y2="145" stroke="#22c55e" stroke-width="1" stroke-dasharray="2 2" />
+
+                            <circle cx="280" cy="85" r="3.5" fill="#ff3366" />
+                            <line x1="280" y1="85" x2="280" y2="125" stroke="#ff3366" stroke-width="1" stroke-dasharray="2 2" />
+                            <text x="50" y="35" fill="#64748b" font-family="'Space Grotesk', monospace" font-size="8">MULTIVARIATE OLS REGRESSION // R² = 0.92</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">12</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">MACHINE LEARNING</span>
+                            <span class="card-badge">SUPERVISED REGRESSION</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/House-Price-Prediction" target="_blank" rel="noopener noreferrer">
+                                House Price Regression Model
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Supervised machine learning model engineered with automated data cleaning, outlier mitigation, and cross-validated feature selection algorithms.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Scikit-Learn</span>
+                            <span class="spec-dot">·</span>
+                            <span>Regression Algorithms</span>
+                            <span class="spec-dot">·</span>
+                            <span>Feature Engineering</span>
+                            <span class="spec-dot">·</span>
+                            <span>Python</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/House-Price-Prediction" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/House-Price-Prediction" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View House Price on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 13: Jinseiroku -->
+                <article class="showcase-card" data-index="13" data-category="security">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="vaultGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0a0e17" />
+                                    <stop offset="50%" stop-color="#161226" />
+                                    <stop offset="100%" stop-color="#080c14" />
+                                </linearGradient>
+                                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff3366" stop-opacity="0.35" />
+                                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.15" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="220" fill="url(#vaultGrad)" />
+                            
+                            <!-- Hex matrix & Cryptographic grid -->
+                            <g font-family="'Space Grotesk', monospace" font-size="8.5" fill="rgba(255,255,255,0.14)">
+                                <text x="24" y="38">AES-256-GCM // ARGON2id KEK WRAP</text>
+                                <text x="24" y="58">DEK: c9f8a31e84... [ENCRYPTED]</text>
+                                <text x="24" y="78">NONCE: 9b2d87e1a0f4 [ZERO-KNOWLEDGE]</text>
+                                <text x="24" y="98">HASH: e3b0c44298fc1c149afbf4c8</text>
+                            </g>
+
+                            <!-- Vault Shield & Lock Graphic -->
+                            <g transform="translate(255, 42)">
+                                <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" />
+                                <circle cx="55" cy="55" r="40" fill="none" stroke="rgba(255,51,102,0.35)" stroke-width="2" stroke-dasharray="6 4" />
+                                <circle cx="55" cy="55" r="32" fill="url(#shieldGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                                
+                                <rect x="43" y="47" width="24" height="20" rx="4" fill="#0f172a" stroke="#ff3366" stroke-width="2" />
+                                <path d="M 47 47 L 47 39 C 47 34, 63 34, 63 39 L 63 47" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                                <circle cx="55" cy="55" r="2.5" fill="#ff3366" />
+                                <line x1="55" y1="57.5" x2="55" y2="62" stroke="#ff3366" stroke-width="2" />
+                            </g>
+
+                            <!-- Pipeline flow indicator -->
+                            <path d="M 24 135 L 376 135" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                            <circle cx="50" cy="135" r="4" fill="#ff3366" />
+                            <text x="60" y="139" fill="#cbd5e1" font-family="'Space Grotesk', monospace" font-size="8.5">Client Argon2id</text>
+                            <line x1="145" y1="135" x2="175" y2="135" stroke="#ff3366" stroke-width="1.5" stroke-dasharray="3 2" />
+                            <circle cx="188" cy="135" r="4" fill="#818cf8" />
+                            <text x="198" y="139" fill="#cbd5e1" font-family="'Space Grotesk', monospace" font-size="8.5">Encrypted DEK</text>
+                            <line x1="280" y1="135" x2="310" y2="135" stroke="#ff3366" stroke-width="1.5" stroke-dasharray="3 2" />
+                            <circle cx="324" cy="135" r="4" fill="#22c55e" />
+                            <text x="334" y="139" fill="#22c55e" font-family="'Space Grotesk', monospace" font-size="8.5">MinIO S3</text>
+
+                            <!-- Bottom Tag -->
+                            <rect x="24" y="172" width="230" height="24" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(255,51,102,0.3)" />
+                            <circle cx="36" cy="184" r="3.5" fill="#22c55e" />
+                            <text x="46" y="188" fill="#ff3366" font-family="'Space Grotesk', monospace" font-size="9.5" font-weight="700">vault.sachinkoirala.com.np // LIVE</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">13</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">CYBERSECURITY &amp; CRYPTOGRAPHY</span>
+                            <span class="card-badge">ZERO-KNOWLEDGE E2EE</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://vault.sachinkoirala.com.np/" target="_blank" rel="noopener noreferrer">
+                                Jinseiroku — Secure Life Vault
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            Full-SDLC personal vault engineered with client-side zero-knowledge AES-256-GCM encryption, Argon2id key derivation, MinIO S3 object storage, and encrypted document management.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Spring Boot</span>
+                            <span class="spec-dot">·</span>
+                            <span>Angular 22</span>
+                            <span class="spec-dot">·</span>
+                            <span>PostgreSQL</span>
+                            <span class="spec-dot">·</span>
+                            <span>MinIO S3</span>
+                            <span class="spec-dot">·</span>
+                            <span>Argon2id</span>
+                            <span class="spec-dot">·</span>
+                            <span>Web Crypto</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://vault.sachinkoirala.com.np/" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>Visit Live Platform</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/Jinseiroku" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View Jinseiroku on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 14: TextSnap -->
+                <article class="showcase-card" data-index="14" data-category="vision">
+                    <div class="card-media">
+                        <svg class="card-vector-canvas" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="textsnapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0c1017" />
+                                    <stop offset="50%" stop-color="#151b23" />
+                                    <stop offset="100%" stop-color="#090d13" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="220" fill="url(#textsnapGrad)" />
+
+                            <!-- Linux Desktop Wayland Grid -->
+                            <path d="M 0 30 L 400 30 M 0 70 L 400 70 M 0 110 L 400 110 M 0 150 L 400 150 M 0 190 L 400 190" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                            <path d="M 50 0 L 50 220 M 150 0 L 150 220 M 250 0 L 250 220 M 350 0 L 350 220" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+
+                            <!-- Interactive Area Selection Box Mockup -->
+                            <rect x="35" y="45" width="220" height="110" rx="8" fill="rgba(255,51,102,0.06)" stroke="#ff3366" stroke-width="1.8" stroke-dasharray="6 4" />
+                            
+                            <!-- Selection Corner Handles -->
+                            <rect x="31" y="41" width="8" height="8" rx="2" fill="#ffffff" stroke="#ff3366" stroke-width="1.5" />
+                            <rect x="251" y="41" width="8" height="8" rx="2" fill="#ffffff" stroke="#ff3366" stroke-width="1.5" />
+                            <rect x="31" y="151" width="8" height="8" rx="2" fill="#ffffff" stroke="#ff3366" stroke-width="1.5" />
+                            <rect x="251" y="151" width="8" height="8" rx="2" fill="#ffffff" stroke="#ff3366" stroke-width="1.5" />
+
+                            <!-- Screen text inside crop area -->
+                            <g font-family="'Space Grotesk', monospace" font-size="10" fill="#f8fafc">
+                                <text x="55" y="78">sudo dnf install tesseract</text>
+                                <text x="55" y="102">OCR recognition: 99.4%</text>
+                                <text x="55" y="126">copied to clipboard ✓</text>
+                            </g>
+
+                            <!-- Optical scan laser beam -->
+                            <line x1="35" y1="95" x2="255" y2="95" stroke="#ff3366" stroke-width="2" opacity="0.85" />
+                            <rect x="35" y="80" width="220" height="15" fill="rgba(255,51,102,0.15)" />
+
+                            <!-- Extracted Output Card (Right) -->
+                            <rect x="275" y="55" width="100" height="90" rx="10" fill="#0f172a" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+                            <circle cx="295" cy="72" r="4" fill="#22c55e" />
+                            <text x="305" y="75" fill="#94a3b8" font-family="'Space Grotesk', monospace" font-size="8">CLIPBOARD</text>
+                            <rect x="285" y="88" width="75" height="4" rx="2" fill="rgba(255,255,255,0.6)" />
+                            <rect x="285" y="98" width="60" height="4" rx="2" fill="rgba(255,255,255,0.4)" />
+                            <rect x="285" y="108" width="68" height="4" rx="2" fill="rgba(255,51,102,0.7)" />
+                            <rect x="285" y="118" width="45" height="4" rx="2" fill="rgba(255,255,255,0.3)" />
+
+                            <!-- Bottom Tag -->
+                            <rect x="35" y="172" width="260" height="24" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(255,255,255,0.12)" />
+                            <circle cx="48" cy="184" r="3.5" fill="#38bdf8" />
+                            <text x="58" y="188" fill="#cbd5e1" font-family="'Space Grotesk', monospace" font-size="9.5">gnome-shell-extension // WAYLAND OCR</text>
+                        </svg>
+                        <div class="media-overlay"></div>
+                        <span class="card-number">14</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">COMPUTER VISION &amp; OCR</span>
+                            <span class="card-badge">GNOME EXTENSION</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="https://github.com/cruvss/TextSnap" target="_blank" rel="noopener noreferrer">
+                                TextSnap — Linux Screen OCR
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </h3>
+                        <p class="card-desc">
+                            High-performance native GNOME Shell extension for instant Wayland screen text extraction (OCR). Features silent in-memory capture, adaptive dark-background inversion, and instant clipboard pipeline.
+                        </p>
+                        <div class="card-tech-specs">
+                            <span>Tesseract OCR</span>
+                            <span class="spec-dot">·</span>
+                            <span>GJS (JavaScript)</span>
+                            <span class="spec-dot">·</span>
+                            <span>GNOME Shell</span>
+                            <span class="spec-dot">·</span>
+                            <span>Wayland</span>
+                            <span class="spec-dot">·</span>
+                            <span>Libadwaita</span>
+                            <span class="spec-dot">·</span>
+                            <span>Computer Vision</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/cruvss/TextSnap" target="_blank" rel="noopener noreferrer" class="card-link-btn">
+                                <span>View Source Code</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/cruvss/TextSnap" target="_blank" rel="noopener noreferrer" class="card-github-btn" aria-label="View TextSnap on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
             </div>
         </div>
+
+        <!-- Subtle Scrubbing Progress Line & Usage Hint -->
+        <div class="showcase-progress-wrap" aria-hidden="true">
+            <div class="showcase-progress-bar" id="showcase-progress-bar"></div>
+        </div>
+        <p class="showcase-hint"><i class="fa-solid fa-arrow-left-long"></i> Drag, swipe, or scroll horizontally to explore <i class="fa-solid fa-arrow-right-long"></i></p>
     </div>
 </section>
 
 <section class="tech" id="tech">
-    <div class="tech-content">
-        <h1>Tech Stacks</h1>
-        <p>Tools I use, and I'm most passionate about.</p>
-        
-<!-- ------------------------------Database seciton------------------------ -->
-        <div class="category">
-            <h2>Databases</h2>
-            <div class="grid">
-                <div class="card">
-                    <div class="icon mongodb">
-                        <img src="images/mongo.svg" alt="MongoDB">
-                    </div>
-                    <span>MongoDB</span>
-                </div>
-                
-                <div class="card">
-                    <div class="icon supabase">
-                        <img src="images/supa.svg" alt="Supabase">
-                    </div>
-                    <span>Supabase</span>
-                </div>
+    <div class="tech-container">
+        <!-- Section Header & Filter Tabs (Aligned Left) -->
+        <div class="tech-header-wrap reveal">
+            <div class="section-title-wrap">
+                <span class="section-tag"><i class="fa-solid fa-microchip"></i> Engineering Arsenal</span>
+                <h1 class="tech-title">Tech Stacks</h1>
+                <p class="section-subtitle">Core frameworks, computational tools, and platforms powering my intelligent systems and applications.</p>
+                <div class="section-title-bar"></div>
+            </div>
 
-                <div class="card">
-                    <div class="icon supabase">
-                        <img src="images/mysql.svg" alt="MYSQL">
-                    </div>
-                    <span>MySQL</span>
-                </div>
-                <div class="card">
-                    <div class="icon sqlite">
-                        <img src="images/SQLite.svg" alt="SQLite">
-                    </div>
-                    <span>SQLite</span>
-                </div>
-                
+            <!-- Filter Tabs -->
+            <div class="tech-tabs-wrap" role="tablist" aria-label="Technology Domain Filters">
+                <button class="tech-tab-btn active" data-category="all" role="tab" aria-selected="true">
+                    <span>All</span>
+                </button>
+                <button class="tech-tab-btn" data-category="ai" role="tab" aria-selected="false">
+                    <span>AI &amp; Deep Learning</span>
+                </button>
+                <button class="tech-tab-btn" data-category="languages" role="tab" aria-selected="false">
+                    <span>Languages</span>
+                </button>
+                <button class="tech-tab-btn" data-category="backend" role="tab" aria-selected="false">
+                    <span>Backend &amp; DevOps</span>
+                </button>
+                <button class="tech-tab-btn" data-category="databases" role="tab" aria-selected="false">
+                    <span>Databases</span>
+                </button>
+                <button class="tech-tab-btn" data-category="design" role="tab" aria-selected="false">
+                    <span>Design &amp; UI</span>
+                </button>
             </div>
         </div>
 
- <!-- ---------------------------Languages Section ----------------------  -->
-        <div class="category">
-            <h2>Languages</h2>
-            <div class="grid">
-                <div class="card">
-                    <div class="icon python">
-                        <img src="images/python.svg" alt="Python" >
-                    </div>
-                    <span>Python</span>
-                </div>
-
-                <div class="card">
-                    <div class="icon python">
-                        <img src="images/C.svg" alt="C" >
-                    </div>
-                    <span>C</span>
-                </div>
-                <div class="card">
-                    <div class="icon python">
-                        <img src="images/cpp.svg" alt="C plus plus" >
-                    </div>
-                    <span>C++</span>
-                </div>
-                <div class="card">
-                    <div class="icon javascript">
-                        <img src="images/js.svg" alt="Javascript" >                   
-                     </div>
-                    <span>Javascript</span>
-                </div>
-                <div class="card">
-                    <div class="icon html">
-                        <img src="images/matlab.svg" alt="matlab" >
-                    </div>
-                    <span>MATLAB</span>
-                </div>
-                <div class="card">
-                    <div class="icon html">
-                        <img src="images/sql.svg" alt="SQL" >
-                    </div>
-                    <span>SQL</span>
-                </div>
-            </div>
-        </div>
-
-<!-- ---------------------- Frameworks Section ---------------------- -->
-        <div class="category">
-            <h2>Libraries & Tools</h2>
-            <div class="grid">
-                <div class="card">
-                    <div class="icon pytorch">
+        <!-- All 36 Technologies Grid -->
+        <div class="tech-grid" id="tech-grid">
+            <!-- AI & Deep Learning (8) -->
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
                         <img src="images/torch.svg" alt="PyTorch">
                     </div>
-                    <span>PyTorch</span>
+                    <div class="tech-info">
+                        <h3 class="tech-name">PyTorch</h3>
+                        <span class="tech-domain-tag">AI / ML</span>
+                    </div>
                 </div>
-                
-                <div class="card">
-                    <div class="icon TensorFlow">
+            </div>
+
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
                         <img src="images/tf.svg" alt="TensorFlow">
                     </div>
-                    <span>TensorFlow</span>
+                    <div class="tech-info">
+                        <h3 class="tech-name">TensorFlow</h3>
+                        <span class="tech-domain-tag">AI / ML</span>
+                    </div>
                 </div>
+            </div>
 
-                <div class="card">
-                    <div class="icon sklearn">
-                        <img src="images/sklearn.svg" alt="sklearn">
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/sklearn.svg" alt="Scikit-Learn">
                     </div>
-                    <span>sklearn</span>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Scikit-Learn</h3>
+                        <span class="tech-domain-tag">AI / ML</span>
+                    </div>
                 </div>
+            </div>
 
-                <div class="card">
-                    <div class="icon huggingface">
-                        <img src="images/hf.svg" alt="Huggingface">
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/hf.svg" alt="Hugging Face">
                     </div>
-                    <span>Hugging<br>&nbsp&nbsp&nbspFace</span>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Hugging Face</h3>
+                        <span class="tech-domain-tag">AI / ML</span>
+                    </div>
                 </div>
+            </div>
 
-                <!-- Fast API -->
-                <div class="card">
-                    <div class="icon fastapi">
-                        <img src="images/FastAPI.svg" alt="FastAPI">
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/langchain.svg" alt="LangChain">
                     </div>
-                    <span>FastAPI</span>
+                    <div class="tech-info">
+                        <h3 class="tech-name">LangChain</h3>
+                        <span class="tech-domain-tag">AI / ML</span>
+                    </div>
                 </div>
+            </div>
 
-                <!-- Docker -->
-                 <div class="card">
-                    <div class="icon docker">
-                        <img src="images/Docker.svg" alt="Docker">
-                    </div>
-                    <span>Docker</span>
-                 </div>
-                 <!-- Git -->
-                  <div class="card">
-                    <div class="icon git">
-                        <img src="images/Git.svg" alt="Git">
-                    </div>
-                    <span>Git</span>
-                  </div>
-
-                  <!-- OpenCV -->
-                   <div class="card">
-                    <div class="icon opencv">
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
                         <img src="images/OpenCV.svg" alt="OpenCV">
                     </div>
-                    <span>OpenCV</span>
-                   </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">OpenCV</h3>
+                        <span class="tech-domain-tag">AI / ML</span>
+                    </div>
+                </div>
             </div>
-        </div>
-<!-- ------------------------Designs---------------------------->
-        <div class="category">
-            <h2>Designs</h2>
-            <div class="grid">
-                <div class="card">
-                    <div class="icon canva">
-                        <img src="images/canva.svg" alt="Canva">
-                    </div>
-                    <span>Canva</span>
-                </div>
-                
-                <div class="card">
-                    <div class="icon photoshop">
-                        <img src="images/photoshop.svg" alt="Photoshop">
-                    </div>
-                    <span>Photoshop</span>
-                </div>
 
-                <div class="card">
-                    <div class="icon css">
-                        <img src="images/css.svg" alt="CSS">
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/pandas.svg" alt="Pandas">
                     </div>
-                    <span>CSS</span>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Pandas</h3>
+                        <span class="tech-domain-tag">Data Science</span>
+                    </div>
                 </div>
+            </div>
 
-                <div class="card">
-                    <div class="icon html">
+            <div class="tech-card" data-category="ai">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/numpy.svg" alt="NumPy">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">NumPy</h3>
+                        <span class="tech-domain-tag">Scientific</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages (9) -->
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/python.svg" alt="Python">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Python</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/java.svg" alt="Java">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Java</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/cpp.svg" alt="C++">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">C++</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/C.svg" alt="C">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">C</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/typescript.svg" alt="TypeScript">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">TypeScript</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/js.svg" alt="JavaScript">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">JavaScript</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/sql.svg" alt="SQL">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">SQL</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/bash.svg" alt="Bash">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Bash / Shell</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="languages">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/matlab.svg" alt="MATLAB">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">MATLAB</h3>
+                        <span class="tech-domain-tag">Languages</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend & DevOps (8) -->
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/spring.svg" alt="Spring Boot">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Spring Boot</h3>
+                        <span class="tech-domain-tag">Backend</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/fastapi.svg" alt="FastAPI">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">FastAPI</h3>
+                        <span class="tech-domain-tag">Backend</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/Docker.svg" alt="Docker">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Docker</h3>
+                        <span class="tech-domain-tag">DevOps</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/aws.svg" alt="AWS">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">AWS</h3>
+                        <span class="tech-domain-tag">Cloud</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/linux.svg" alt="Linux">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Linux / Ubuntu</h3>
+                        <span class="tech-domain-tag">DevOps</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/kafka.svg" alt="Apache Kafka">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Apache Kafka</h3>
+                        <span class="tech-domain-tag">Backend</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/Git.svg" alt="Git">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Git</h3>
+                        <span class="tech-domain-tag">DevOps</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="backend">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/nginx.svg" alt="Nginx">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Nginx</h3>
+                        <span class="tech-domain-tag">DevOps</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Databases (7) -->
+            <div class="tech-card" data-category="databases">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/postgresql.svg" alt="PostgreSQL">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">PostgreSQL</h3>
+                        <span class="tech-domain-tag">Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="databases">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/redis.svg" alt="Redis">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Redis</h3>
+                        <span class="tech-domain-tag">Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="databases">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/chroma.svg" alt="ChromaDB">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">ChromaDB</h3>
+                        <span class="tech-domain-tag">Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="databases">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/mongo.svg" alt="MongoDB">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">MongoDB</h3>
+                        <span class="tech-domain-tag">Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="databases">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/supa.svg" alt="Supabase">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Supabase</h3>
+                        <span class="tech-domain-tag">Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="databases">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/mysql.svg" alt="MySQL">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">MySQL</h3>
+                        <span class="tech-domain-tag">Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="databases">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/SQLite.svg" alt="SQLite">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">SQLite</h3>
+                        <span class="tech-domain-tag">Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design & UI (4) -->
+            <div class="tech-card" data-category="design">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
                         <img src="images/figma.svg" alt="Figma">
                     </div>
-                    <span>Figma</span>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Figma</h3>
+                        <span class="tech-domain-tag">Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="design">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/photoshop.svg" alt="Photoshop">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Photoshop</h3>
+                        <span class="tech-domain-tag">Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="design">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/css.svg" alt="CSS">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">CSS3</h3>
+                        <span class="tech-domain-tag">Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card" data-category="design">
+                <div class="tech-card-inner">
+                    <div class="tech-icon-box">
+                        <img src="images/canva.svg" alt="Canva">
+                    </div>
+                    <div class="tech-info">
+                        <h3 class="tech-name">Canva</h3>
+                        <span class="tech-domain-tag">Design</span>
+                    </div>
                 </div>
             </div>
         </div>
-    
     </div>
-
-
-
 </section>
 
 
 
 
-<footer id="contact">
-    <div class="footer-container">
-      <div class="left-section">
-        <h2>Contact Me</h2>
-        <p><i class="fa fa-envelope"></i>sachinkoirala2016@gmail.com</p>
-        <!-- <p><i class="fa fa-phone"></i> 980000000</p> -->
-        <div class="social-icons">
-          <a href="https://www.facebook.com/schn.koirala0" target="_blank" ><i class="fa fa-facebook"></i></a>
-          <a href="https://www.instagram.com/_cruvs/" target="_blank"><i class="fa fa-instagram"></i></a>
-          <a href="https://github.com/cruvss" target="_blank"><i class="fa fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/sachinkoirala/" target="_blank"><i class="fa fa-linkedin"></i></a>
+<footer id="contact" class="contact-section">
+    <div class="contact-container">
+        <!-- Section Header -->
+        <div class="contact-header-wrap reveal">
+            <div class="section-title-wrap">
+                <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Get In Touch</span>
+                <h1 class="contact-title">Let's Connect &amp; <span class="gradient-text">Collaborate</span></h1>
+                <p class="section-subtitle">Whether you have a breakthrough ML idea, engineering role, or research discussion, feel free to reach out.</p>
+                <div class="section-title-bar"></div>
+            </div>
         </div>
-        <a href='sachin_cv.pdf' target="_blank">
-            <button class="btn-download">Download CV</button>
-        </a>
-      </div>
-      <div class="right-section">
-        <form id="contact-form">
-            <input type="text" id="name" placeholder="Your Name">
-            <input type="email" id="email" placeholder="Your Email">
-            <textarea id="message" placeholder="Your Message"></textarea>
-            <button type="submit" class="btn-submit">Submit</button>
-        </form>
-      </div>
+
+        <!-- Main 2-Column Grid -->
+        <div class="contact-grid">
+            <!-- Left: Info Card -->
+            <div class="contact-info-card reveal-left">
+                <h3 class="contact-info-headline">Have a project in mind or want to talk AI?</h3>
+                <p class="contact-info-desc">
+                    I'm always excited to discuss applied deep learning, computer vision models, distributed backends, or innovative software products.
+                </p>
+
+                <div class="contact-channels">
+                    <a href="mailto:sachinkoirala2016@gmail.com" class="channel-item" title="Click to compose an email">
+                        <div class="channel-icon-box">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div class="channel-details">
+                            <span class="channel-label">Direct Email</span>
+                            <span class="channel-value">sachinkoirala2016@gmail.com</span>
+                        </div>
+                        <div class="channel-action-arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
+
+                    <div class="channel-item channel-item-static">
+                        <div class="channel-icon-box">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="channel-details">
+                            <span class="channel-label">Location</span>
+                            <span class="channel-value">Kathmandu, Nepal · UTC+05:45</span>
+                        </div>
+                    </div>
+
+                    <div class="channel-item channel-item-static">
+                        <div class="channel-icon-box">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="channel-details">
+                            <span class="channel-label">Response Time</span>
+                            <span class="channel-value">Typically within 24 hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-social-wrap">
+                    <span class="social-section-title">Digital Presence</span>
+                    <div class="contact-social-grid">
+                        <a href="https://github.com/cruvss" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sachinkoirala/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://www.instagram.com/_cruvs/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram Profile">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://www.facebook.com/schn.koirala0" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook Profile">
+                            <i class="fa-brands fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-cv-wrap">
+                    <a href="sachin_cv.pdf" target="_blank" class="contact-cv-btn">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>Download Full Resume</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Form Card -->
+            <div class="contact-form-card reveal-right">
+                <div class="form-header">
+                    <h3 class="form-title">Send a Direct Message</h3>
+                    <p class="form-subtitle">Fill out the details below and I'll receive it straight to my inbox.</p>
+                </div>
+
+                <form id="contact-form" class="modern-contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            <i class="fa-regular fa-user"></i> Your Name
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alan Turing" required autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fa-regular fa-envelope"></i> Email Address
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="email" id="email" name="email" class="form-input" placeholder="e.g. alan@example.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">
+                            <i class="fa-regular fa-message"></i> Message
+                        </label>
+                        <div class="input-wrapper">
+                            <textarea id="message" name="message" class="form-textarea" placeholder="Describe your vision, opportunity, or question..." rows="3" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-status-msg" id="form-status-msg" aria-live="polite"></div>
+
+                    <button type="submit" class="btn-submit-modern" id="btn-submit">
+                        <span class="btn-submit-text">Send Message</span>
+                        <i class="fa-solid fa-paper-plane btn-submit-icon"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom-bar">
+            <div class="footer-bottom-left">
+                <span class="footer-logo">Sachin<span class="logo-dot">.</span></span>
+                <p class="footer-copyright">Copyright © 2026 Sachin Koirala. Engineered with precision.</p>
+            </div>
+            
+            <div class="footer-bottom-nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#tech">Tech</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-bottom-right">
+                <button id="go-to-top" class="go-to-top-btn" title="Back to top" aria-label="Back to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
     </div>
-    <div class="footer-bottom">
-      <p>Copyright © Sachin Koirala.</p>
-    </div>
-    <button id="go-to-top" title="Go to top"><i class="fa-solid fa-angle-up" style="color: #ffffff;"></i></button>
-
-
-
-  </footer>
-
+</footer>
 
 <!-- Script for email js -->
-<script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-</script>
-
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="text/javascript">
    (function(){
       emailjs.init({
@@ -1090,50 +2473,60 @@
    })();
 </script>
 
-
 <script>
     document.getElementById('contact-form').addEventListener('submit', function(event) {
         event.preventDefault();
 
-        // Get form values
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
+        const nameEl = document.getElementById('name');
+        const emailEl = document.getElementById('email');
+        const messageEl = document.getElementById('message');
+        const statusEl = document.getElementById('form-status-msg');
+        const submitBtn = document.getElementById('btn-submit');
 
-        // Validation: Check if fields are empty
-        if (!name || !email || !message) {
-            alert("All fields are required. Please fill out the form completely.");
-            return; // Stop the function if validation fails
+        const name = nameEl.value.trim();
+        const email = emailEl.value.trim();
+        const message = messageEl.value.trim();
+
+        function showStatus(msg, isSuccess) {
+            if (!statusEl) { alert(msg); return; }
+            statusEl.className = 'form-status-msg ' + (isSuccess ? 'status-success' : 'status-error');
+            statusEl.textContent = msg;
+            statusEl.style.display = 'flex';
         }
 
-        // Validation: Check if the email is valid
+        if (!name || !email || !message) {
+            showStatus("Please fill out all fields before sending.", false);
+            return;
+        }
+
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email)) {
-            alert("Please enter a valid email address.");
-            return; // Stop the function if the email is invalid
+            showStatus("Please enter a valid email address.", false);
+            return;
         }
 
-        // Prepare parameters
+        submitBtn.disabled = true;
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span>Sending...</span> <i class="fa-solid fa-circle-notch fa-spin"></i>';
+
         const templateParams = {
             from_name: name,
             from_email: email,
             message: message,
         };
 
-        // Send email
         emailjs.send("service_neh65xp", "template_c0lxdac", templateParams)
             .then(function(response) {
-                alert("Message sent successfully!");
-                console.log("SUCCESS!", response.status, response.text);
-                // Optionally reset the form
+                showStatus("Message sent successfully! I'll get back to you shortly.", true);
                 document.getElementById('contact-form').reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
             }, function(error) {
-                alert("Failed to send the message. Please try again later.");
-                console.log("FAILED...", error);
+                showStatus("Failed to send message. Please email directly at sachinkoirala2016@gmail.com", false);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
             });
     });
-
-
 </script>
 
 <script>

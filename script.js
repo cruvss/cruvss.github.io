@@ -62,6 +62,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 modeTooltip.textContent = "Switch to Light Mode";
             }
         }
+
+        // In light mode, the workstation desk lamp is turned off by default
+        const heroVisual = document.getElementById("hero-visual");
+        if (heroVisual) {
+            if (isLight) {
+                heroVisual.classList.add("lamp-off");
+                heroVisual.classList.remove("lamp-on");
+            } else {
+                heroVisual.classList.remove("lamp-off");
+                heroVisual.classList.remove("lamp-on");
+            }
+        }
     }
 
     // Determine initial theme
@@ -326,6 +338,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const exp = contentContainer.querySelector('.experience-content');
             if (exp) exp.classList.add('active');
         }
+
+        if (window.refreshTimelineReveals) {
+            window.refreshTimelineReveals();
+        }
     }
 
     // Add click event listeners to tabs
@@ -415,13 +431,35 @@ function initCozyScene() {
     const sceneSvg = document.querySelector('.cozy-desk-scene');
     if (!heroVisual || !sceneSvg) return;
 
-    // 1. Interactive Desk Lamp Light Toggle
+    // 1. Interactive Desk Lamp Light Toggle (Off by default in light mode, on by default in dark mode)
     const deskLamp = document.getElementById('interactive-lamp');
     if (deskLamp) {
-        deskLamp.addEventListener('click', (e) => {
-            e.stopPropagation();
-            heroVisual.classList.toggle('lamp-off');
-            
+        // Ensure initial lamp state respects current theme
+        const isCurrentLight = document.body.classList.contains("light-mode") || document.documentElement.classList.contains("light-mode");
+        if (isCurrentLight) {
+            heroVisual.classList.add("lamp-off");
+            heroVisual.classList.remove("lamp-on");
+        }
+
+        const toggleLamp = (e) => {
+            if (e) e.stopPropagation();
+
+            const isLightMode = document.body.classList.contains("light-mode") || document.documentElement.classList.contains("light-mode");
+            if (isLightMode) {
+                // In light mode, lamp is off by default; clicking allows temporarily toggling on or back off
+                if (heroVisual.classList.contains("lamp-on")) {
+                    heroVisual.classList.remove("lamp-on");
+                    heroVisual.classList.add("lamp-off");
+                } else {
+                    heroVisual.classList.add("lamp-on");
+                    heroVisual.classList.remove("lamp-off");
+                }
+            } else {
+                // In dark mode, lamp is on by default; toggles between on and off
+                heroVisual.classList.remove("lamp-on");
+                heroVisual.classList.toggle("lamp-off");
+            }
+
             // Subtle click animation on lamp head
             const lampHead = deskLamp.querySelector('.lamp-head');
             if (lampHead) {
@@ -431,23 +469,44 @@ function initCozyScene() {
                     lampHead.style.transform = 'translate(124px, 198px) rotate(32deg) scale(1)';
                 }, 150);
             }
+        };
+
+        deskLamp.addEventListener('click', toggleLamp);
+        deskLamp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleLamp(e);
+            }
         });
     }
 
-    // 2. Interactive Sleeping Cat (Click to purr and tail swish)
+    // 2. Interactive Cat (Tap / Click to toggle wake up and loaf)
     const catGroup = document.getElementById('interactive-cat');
     if (catGroup) {
         catGroup.style.cursor = 'pointer';
-        catGroup.addEventListener('click', (e) => {
-            e.stopPropagation();
-            
-            // Cat tail rapid swish
-            const tail = catGroup.querySelector('.cat-tail');
-            if (tail) {
-                tail.style.animation = 'catTailSwish 0.8s ease-in-out 3';
-                setTimeout(() => {
-                    tail.style.animation = 'catTailSwish 4.5s ease-in-out infinite';
-                }, 2400);
+
+        const toggleCat = (e) => {
+            if (e) e.stopPropagation();
+            const awake = catGroup.classList.toggle('is-awake');
+            catGroup.setAttribute('aria-pressed', awake ? 'true' : 'false');
+            catGroup.setAttribute('title', awake ? 'Tap to put cat back to sleep' : 'Tap to wake the cat!');
+
+            // Re-trigger meow animation cleanly when waking up
+            const meowBubble = catGroup.querySelector('.cat-wake-bubble');
+            if (meowBubble) {
+                meowBubble.style.animation = 'none';
+                if (awake) {
+                    void meowBubble.offsetWidth;
+                    meowBubble.style.animation = 'meow 2.6s ease forwards';
+                }
+            }
+        };
+
+        catGroup.addEventListener('click', toggleCat);
+        catGroup.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleCat(e);
             }
         });
     }
@@ -577,9 +636,576 @@ function initCosmicScrollEngine() {
     onScroll();
 }
 
+// ==========================================================================
+// SCROLL EXPERIENCE & PROGRESSIVE REVEAL SYSTEM
+// ==========================================================================
+
+function initScrollProgress() {
+    const progressBar = document.getElementById('scroll-progress');
+    if (!progressBar) return;
+
+    let ticking = false;
+
+    function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateProgress);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    updateProgress();
+}
+
+function initScrollReveal() {
+    // If IntersectionObserver is unavailable, reveal everything immediately
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            el.classList.add('is-revealed');
+        });
+        return;
+    }
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.02,
+        rootMargin: '0px 0px 60px 0px'
+    });
+
+    // 1. Observe statically defined reveal elements
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // 2. Progressive reveal for Project showcase viewport
+    const showcaseViewport = document.getElementById('showcase-viewport');
+    if (showcaseViewport) {
+        showcaseViewport.classList.add('reveal');
+        revealObserver.observe(showcaseViewport);
+    }
+
+    // 3. Progressive stagger for Tech stack arsenal cards
+    const techArsenalCards = document.querySelectorAll('.tech-grid .tech-card');
+    techArsenalCards.forEach((card, index) => {
+        card.classList.add('reveal-scale');
+        const delay = Math.min((index % 6) * 45, 270);
+        card.style.setProperty('--stagger-delay', `${delay}ms`);
+        revealObserver.observe(card);
+    });
+
+    // 4. Stagger timeline items in About tabs
+    window.refreshTimelineReveals = function() {
+        const timelineItems = document.querySelectorAll('.tab-content .timeline-item');
+        timelineItems.forEach((item, index) => {
+            item.classList.add('reveal');
+            item.style.setProperty('--stagger-delay', `${index * 65}ms`);
+            revealObserver.observe(item);
+        });
+    };
+
+    // Initial timeline items registration
+    setTimeout(() => {
+        if (window.refreshTimelineReveals) {
+            window.refreshTimelineReveals();
+        }
+    }, 80);
+}
+
+// ==========================================================================
+// ANALOG WALL CLOCK (Syncs with system time)
+// ==========================================================================
+function initWallClock() {
+    const hourHand = document.getElementById('clock-hour');
+    const minHand  = document.getElementById('clock-min');
+    const secHand  = document.getElementById('clock-sec');
+    const wallClock = document.getElementById('wall-clock');
+
+    if (!hourHand || !minHand || !secHand) return;
+
+    function setClock() {
+        const d = new Date();
+        const s = d.getSeconds();
+        const m = d.getMinutes() + s / 60;
+        const h = (d.getHours() % 12) + m / 60;
+
+        secHand.setAttribute('transform', `rotate(${s * 6} 235 63)`);
+        minHand.setAttribute('transform', `rotate(${m * 6} 235 63)`);
+        hourHand.setAttribute('transform', `rotate(${h * 30} 235 63)`);
+
+        if (wallClock) {
+            wallClock.setAttribute('title', `Current Time: ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`);
+        }
+    }
+
+    // Set immediately on load
+    setClock();
+
+    // Loop aligned precisely to each second boundary
+    function loop() {
+        setClock();
+        const delay = 1000 - (Date.now() % 1000);
+        setTimeout(loop, delay);
+    }
+    loop();
+
+    // Re-sync immediately when tab becomes visible again
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            setClock();
+        }
+    });
+}
+
+// ==========================================================================
+// CINEMATIC HORIZONTAL PROJECT SHOWCASE CAROUSEL
+// ==========================================================================
+function initProjectShowcase() {
+    const viewport = document.getElementById('showcase-viewport');
+    const track = document.getElementById('showcase-track');
+    const prevBtn = document.getElementById('showcase-prev');
+    const nextBtn = document.getElementById('showcase-next');
+    const pauseBtn = document.getElementById('showcase-pause');
+    const currentIdxEl = document.getElementById('showcase-current-idx');
+    const totalCountEl = document.getElementById('showcase-total-count');
+    const progressBar = document.getElementById('showcase-progress-bar');
+
+    // Filter elements
+    const filterDropdown = document.getElementById('showcase-filter-dropdown');
+    const filterTrigger = document.getElementById('showcase-filter-trigger');
+    const filterLabel = document.getElementById('filter-selected-text');
+    const filterOptions = document.querySelectorAll('.filter-option');
+
+    if (!viewport || !track) return;
+
+    // Cache the original 12 master cards in pristine condition (as independent clones)
+    const originalMasterCards = Array.from(track.querySelectorAll('.showcase-card')).map(card => card.cloneNode(true));
+    if (originalMasterCards.length === 0) return;
+
+    let activeCardCount = originalMasterCards.length;
+    let currentCategory = 'all';
+
+    // 1. Function to populate and loop track based on category filter
+    function renderTrack(category) {
+        currentCategory = category;
+        track.innerHTML = '';
+
+        const matching = (category === 'all')
+            ? originalMasterCards
+            : originalMasterCards.filter(c => c.getAttribute('data-category') === category);
+
+        activeCardCount = matching.length;
+
+        // Append active cards
+        matching.forEach((card, idx) => {
+            const clone = card.cloneNode(true);
+            clone.setAttribute('data-display-index', String(idx + 1));
+            track.appendChild(clone);
+        });
+
+        // Clone matching cards for seamless infinite continuous loop (if > 1 card)
+        if (activeCardCount > 1) {
+            matching.forEach(card => {
+                const loopClone = card.cloneNode(true);
+                loopClone.setAttribute('aria-hidden', 'true');
+                track.appendChild(loopClone);
+            });
+        }
+
+        // Update total count indicator in controls
+        if (totalCountEl) {
+            totalCountEl.textContent = String(activeCardCount).padStart(2, '0');
+        }
+
+        // Reset scroll position and focus
+        viewport.scrollLeft = 0;
+        lastActiveIndex = -1;
+        updateFocusAndProgress();
+    }
+
+    // 2. Motion and Interaction State
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isPaused = prefersReducedMotion;
+    let isHovered = false;
+    let isInteracting = false;
+    let isSmoothScrolling = false;
+    let isSectionVisible = true;
+    let rafId = null;
+
+    // Subtle, continuous, silky drift speed (pixels per frame)
+    const GLIDE_SPEED = 0.5;
+
+    // Helper to calculate seamless wrapping boundaries
+    function getHalfWidth() {
+        return activeCardCount > 1 ? track.scrollWidth / 2 : 0;
+    }
+
+    function checkWrap() {
+        const halfWidth = getHalfWidth();
+        if (halfWidth <= 0 || activeCardCount <= 1) return;
+        if (viewport.scrollLeft >= halfWidth) {
+            viewport.scrollLeft -= halfWidth;
+        } else if (viewport.scrollLeft < 0) {
+            viewport.scrollLeft += halfWidth;
+        }
+    }
+
+    // 3. Central Card Focus & Scrubbing Progress Calculation
+    let lastActiveIndex = -1;
+    function updateFocusAndProgress() {
+        const viewportRect = viewport.getBoundingClientRect();
+        if (viewportRect.width <= 0) return;
+        const viewportCenter = viewportRect.left + viewportRect.width / 2;
+
+        const allCards = track.querySelectorAll('.showcase-card');
+        if (allCards.length === 0) return;
+
+        let closestCard = null;
+        let minDistance = Infinity;
+
+        allCards.forEach(card => {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenter = cardRect.left + cardRect.width / 2;
+            const distance = Math.abs(cardCenter - viewportCenter);
+            if (distance < minDistance) {
+                minDistance = distance;
+                closestCard = card;
+            }
+        });
+
+        if (closestCard) {
+            const rawIndex = parseInt(closestCard.getAttribute('data-display-index'), 10) || 1;
+
+            if (rawIndex !== lastActiveIndex) {
+                lastActiveIndex = rawIndex;
+                allCards.forEach(c => c.classList.remove('is-in-focus'));
+                closestCard.classList.add('is-in-focus');
+
+                if (currentIdxEl) {
+                    currentIdxEl.textContent = String(rawIndex).padStart(2, '0');
+                }
+                if (progressBar) {
+                    const percent = ((rawIndex / activeCardCount) * 100).toFixed(1);
+                    progressBar.style.width = `${percent}%`;
+                }
+            }
+        }
+    }
+
+    // Initial render
+    renderTrack('all');
+
+    // 4. Category Filter Dropdown Interaction (Left to Previous project button)
+    if (filterDropdown && filterTrigger) {
+        filterTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = filterDropdown.classList.toggle('is-open');
+            filterTrigger.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!filterDropdown.contains(e.target)) {
+                filterDropdown.classList.remove('is-open');
+                filterTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && filterDropdown.classList.contains('is-open')) {
+                filterDropdown.classList.remove('is-open');
+                filterTrigger.setAttribute('aria-expanded', 'false');
+                filterTrigger.focus();
+            }
+        });
+
+        filterOptions.forEach(opt => {
+            function handleSelect() {
+                const cat = opt.getAttribute('data-category');
+                const label = opt.querySelector('.option-label')?.textContent.trim() || opt.textContent.trim();
+
+                filterOptions.forEach(o => {
+                    o.classList.remove('active');
+                    o.setAttribute('aria-selected', 'false');
+                });
+                opt.classList.add('active');
+                opt.setAttribute('aria-selected', 'true');
+
+                if (filterLabel) {
+                    filterLabel.textContent = label;
+                }
+
+                filterDropdown.classList.remove('is-open');
+                filterTrigger.setAttribute('aria-expanded', 'false');
+
+                renderTrack(cat);
+            }
+
+            opt.addEventListener('click', handleSelect);
+            opt.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelect();
+                }
+            });
+        });
+    }
+
+    // 5. Continuous Animation Loop
+    function animationLoop() {
+        if (!isPaused && !isHovered && !isInteracting && !isSmoothScrolling && isSectionVisible) {
+            if (viewport.scrollWidth > viewport.clientWidth) {
+                viewport.scrollLeft += GLIDE_SPEED;
+                checkWrap();
+            }
+        }
+        updateFocusAndProgress();
+        rafId = requestAnimationFrame(animationLoop);
+    }
+
+    // Start motion loop
+    rafId = requestAnimationFrame(animationLoop);
+
+    // 5. Visibility Observer: Sleep when section is offscreen to preserve GPU performance
+    const projectsSection = document.getElementById('projects');
+    if (projectsSection && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                isSectionVisible = entry.isIntersecting;
+            });
+        }, { threshold: 0.05 });
+        observer.observe(projectsSection);
+    }
+
+    // 6. Hover Pause / Resume
+    viewport.addEventListener('mouseenter', () => { isHovered = true; });
+    viewport.addEventListener('mouseleave', () => { 
+        if (!isPointerDown) isHovered = false; 
+    });
+
+    // 7. Manual Controls: Prev, Next, Play/Pause
+    function getCardStep() {
+        const sample = track.querySelector('.showcase-card');
+        return sample ? sample.offsetWidth + 32 : 380;
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            isSmoothScrolling = true;
+            viewport.scrollBy({ left: getCardStep(), behavior: 'smooth' });
+            setTimeout(() => {
+                checkWrap();
+                isSmoothScrolling = false;
+            }, 550);
+        });
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            const halfWidth = getHalfWidth();
+            if (viewport.scrollLeft <= 20 && halfWidth > 0) {
+                viewport.scrollLeft += halfWidth;
+            }
+            isSmoothScrolling = true;
+            viewport.scrollBy({ left: -getCardStep(), behavior: 'smooth' });
+            setTimeout(() => {
+                checkWrap();
+                isSmoothScrolling = false;
+            }, 550);
+        });
+    }
+
+    if (pauseBtn) {
+        if (prefersReducedMotion) {
+            pauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            pauseBtn.setAttribute('aria-label', 'Resume showcase motion');
+            pauseBtn.setAttribute('title', 'Resume auto-glide');
+        }
+
+        pauseBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            if (isPaused) {
+                pauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                pauseBtn.setAttribute('aria-label', 'Resume showcase motion');
+                pauseBtn.setAttribute('title', 'Resume auto-glide');
+            } else {
+                pauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                pauseBtn.setAttribute('aria-label', 'Pause showcase motion');
+                pauseBtn.setAttribute('title', 'Pause auto-glide');
+            }
+        });
+    }
+
+    // 8. Drag-to-Scroll (Desktop pointer / mouse interaction)
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let dragThresholdPassed = false;
+
+    viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isPointerDown = true;
+        isInteracting = true;
+        startX = e.pageX;
+        startScrollLeft = viewport.scrollLeft;
+        dragThresholdPassed = false;
+        viewport.classList.add('is-dragging');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 5) {
+            dragThresholdPassed = true;
+        }
+        viewport.scrollLeft = startScrollLeft - dx;
+        checkWrap();
+    });
+
+    function endPointerDrag() {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        viewport.classList.remove('is-dragging');
+        setTimeout(() => {
+            isInteracting = false;
+            checkWrap();
+        }, 60);
+    }
+
+    window.addEventListener('mouseup', endPointerDrag);
+
+    // Prevent clicking links/cards when dragging
+    viewport.addEventListener('click', (e) => {
+        if (dragThresholdPassed) {
+            e.preventDefault();
+            e.stopPropagation();
+            dragThresholdPassed = false;
+        }
+    }, true);
+
+    // 9. Mobile Touch Gestures
+    viewport.addEventListener('touchstart', (e) => {
+        isInteracting = true;
+        startX = e.touches[0].pageX;
+        startScrollLeft = viewport.scrollLeft;
+        dragThresholdPassed = false;
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+        const dx = e.touches[0].pageX - startX;
+        if (Math.abs(dx) > 6) {
+            dragThresholdPassed = true;
+        }
+        checkWrap();
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+        setTimeout(() => {
+            isInteracting = false;
+            checkWrap();
+        }, 150);
+    }, { passive: true });
+
+    // 10. Manual Wheel and Scroll Handlers
+    viewport.addEventListener('scroll', () => {
+        checkWrap();
+        updateFocusAndProgress();
+    }, { passive: true });
+
+    viewport.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            checkWrap();
+        }
+    }, { passive: true });
+
+    // 11. Keyboard Navigation (Left / Right Arrow Keys)
+    viewport.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (nextBtn) nextBtn.click();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (prevBtn) prevBtn.click();
+        }
+    });
+
+    // Initial calculation
+    updateFocusAndProgress();
+}
+
+/**
+ * Tech Stacks Interactive Domain Filtering
+ * Handles domain tab switching, accessibility attributes, keyboard navigation,
+ * and showing/hiding matching tech cards.
+ */
+function initTechFilters() {
+    const tabs = document.querySelectorAll(".tech-tab-btn");
+    const cards = document.querySelectorAll(".tech-card");
+    const grid = document.getElementById("tech-grid");
+
+    if (!tabs.length || !cards.length || !grid) return;
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => {
+            const category = tab.getAttribute("data-category");
+
+            // Update active tab state and ARIA
+            tabs.forEach((t) => {
+                t.classList.remove("active");
+                t.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+
+            // Filter cards with instantaneous reflow
+            cards.forEach((card) => {
+                const cardCat = card.getAttribute("data-category");
+                const matches = (category === "all" || cardCat === category);
+
+                if (matches) {
+                    card.classList.remove("is-filtered-out");
+                } else {
+                    card.classList.add("is-filtered-out");
+                }
+            });
+        });
+
+        // Accessible keyboard arrow navigation across tabs
+        tab.addEventListener("keydown", (e) => {
+            let nextIndex = null;
+            if (e.key === "ArrowRight") {
+                nextIndex = (index + 1) % tabs.length;
+            } else if (e.key === "ArrowLeft") {
+                nextIndex = (index - 1 + tabs.length) % tabs.length;
+            }
+            if (nextIndex !== null) {
+                e.preventDefault();
+                tabs[nextIndex].focus();
+                tabs[nextIndex].click();
+            }
+        });
+    });
+}
+
 // Initialize on DOM ready
 document.addEventListener("DOMContentLoaded", () => {
     initRoleRotator();
     initCozyScene();
     initCosmicScrollEngine();
+    initScrollProgress();
+    initScrollReveal();
+    initWallClock();
+    initProjectShowcase();
+    initTechFilters();
 });

@@ -1,0 +1,623 @@
+    <div class="hero-visual" id="hero-visual">
+        <div class="cozy-glow"></div>
+        <svg class="cozy-desk-scene" id="cozy-scene" viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cozy developer coding at a workstation with coffee, music, a wall clock and a cat on the desk">
+            <style>
+                /* ---------- Developer ---------- */
+                .coder-head-group { transform-box: view-box; transform-origin: 252px 240px; animation: head-bob 2.4s ease-in-out infinite; }
+                @keyframes head-bob { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.2deg) translateY(.6px); } }
+                .typing-hand { animation: type-key .24s ease-in-out infinite alternate; }
+                .hand-right { animation-delay: .12s; }
+                @keyframes type-key { to { transform: translateY(-1.6px); } }
+                .foot-tap { transform-box: view-box; transform-origin: 226px 384px; animation: foot-tap 2s ease-in-out infinite; }
+                @keyframes foot-tap { 0%, 50%, 100% { transform: rotate(0deg); } 58% { transform: rotate(9deg); } 66% { transform: rotate(0deg); } 74% { transform: rotate(9deg); } 82% { transform: rotate(0deg); } }
+                .hp-led { animation: blink 1.2s steps(2) infinite; }
+                .note { opacity: 0; font: 700 12px 'Plus Jakarta Sans', sans-serif; fill: #38bdf8; animation: note-float 5s ease-out infinite; animation-fill-mode: backwards; }
+                .note-2 { animation-delay: 1.6s; fill: #c084fc; }
+                .note-3 { animation-delay: 3.2s; fill: #34d399; }
+                @keyframes note-float { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(26px, -62px) rotate(20deg); } }
+
+                /* ---------- Monitor ---------- */
+                .code-line { transform-box: fill-box; transform-origin: left center; animation: code-type 7s ease-out infinite; animation-fill-mode: backwards; }
+                .cl-2 { animation-delay: .5s; } .cl-3 { animation-delay: 1s; } .cl-4 { animation-delay: 1.5s; }
+                .cl-5 { animation-delay: 2s; } .cl-6 { animation-delay: 2.5s; } .cl-7 { animation-delay: 3s; }
+                @keyframes code-type { 0% { transform: scaleX(0); opacity: 1; } 12%, 78% { transform: scaleX(1); opacity: 1; } 92%, 100% { transform: scaleX(1); opacity: 0; } }
+                .code-cursor { animation: blink 1s steps(2) infinite; }
+                .laptop-screen-glow { animation: glow-flicker 4s ease-in-out infinite; }
+                @keyframes glow-flicker { 0%, 100% { opacity: .42; } 50% { opacity: .55; } }
+                @keyframes blink { 50% { opacity: 0; } }
+
+                /* ---------- Coffee, plant, window, lights ---------- */
+                .steam-path { animation: steam 3.2s ease-in-out infinite; animation-fill-mode: backwards; }
+                .steam-2 { animation-delay: 1s; } .steam-3 { animation-delay: 2s; }
+                @keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: .8; } 100% { opacity: 0; transform: translateY(-10px); } }
+                .leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: leaf-sway 5s ease-in-out infinite alternate; }
+                .leaf-2 { animation-delay: -1.2s; } .leaf-3 { animation-delay: -2.4s; } .leaf-4 { animation-delay: -3.6s; }
+                @keyframes leaf-sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+                .window-star { animation: twinkle 3s ease-in-out infinite; }
+                .star-2 { animation-delay: .5s; } .star-3 { animation-delay: 1s; } .star-4 { animation-delay: 1.5s; } .star-5 { animation-delay: 2s; } .star-6 { animation-delay: 2.5s; }
+                @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+                .string-bulb { animation: bulb-glow 2.8s ease-in-out infinite; }
+                .bulb-2 { animation-delay: .4s; } .bulb-3 { animation-delay: .8s; } .bulb-4 { animation-delay: 1.2s; }
+                .bulb-5 { animation-delay: 1.6s; } .bulb-6 { animation-delay: 2s; } .bulb-7 { animation-delay: 2.4s; }
+                @keyframes bulb-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+                /* ---------- Interactive bits ---------- */
+                .desk-lamp-group, #interactive-cat { cursor: pointer; outline: none; }
+                .desk-lamp-group:focus-visible, #interactive-cat:focus-visible { outline: 2px solid #38bdf8; outline-offset: 4px; }
+                .lamp-light-beam { transition: opacity .4s ease; }
+                .lamp-bulb, .lamp-shade { transition: fill .4s ease; }
+                #cozy-scene.lamp-off .lamp-light-beam { opacity: 0; }
+                #cozy-scene.lamp-off .lamp-bulb { fill: #64748b; }
+                #cozy-scene.lamp-off .lamp-shade { fill: #92602a; }
+
+                /* ---------- Wall clock ---------- */
+                .clock-hand { stroke-linecap: round; }
+
+                /* ---------- Cat: tap = wake up and sit, tap again = back to sleep ---------- */
+                .cat-zzz { font: 700 9px 'Plus Jakarta Sans', sans-serif; fill: #94a3b8; opacity: .85; animation: zzz 3.6s ease-in-out infinite; animation-fill-mode: backwards; }
+                .zzz-2 { animation-delay: .9s; } .zzz-3 { animation-delay: 1.8s; }
+                @keyframes zzz { 0% { opacity: 0; transform: translate(0, 4px); } 35% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -10px); } }
+                .cat-zzz-group { transition: opacity .2s ease; }
+                #interactive-cat.is-awake .cat-zzz-group { opacity: 0; }
+
+                /* Sleeping loaf */
+                .pose-loaf { transition: opacity .25s ease .05s; }
+                #interactive-cat.is-awake .pose-loaf { opacity: 0; transition-delay: 0s; }
+                .tail-rest { transform-box: view-box; transform-origin: 338px 298px; animation: tail-sway 3.4s ease-in-out infinite alternate; }
+                .cat-breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.2s ease-in-out infinite; }
+                @keyframes breathe { 50% { transform: scale(1.015, 1.04); } }
+                @keyframes tail-sway { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+
+                /* Sitting cat, facing the viewer (springs up when awake) */
+                .pose-sit { opacity: 0; transform: scaleY(.5); transform-box: view-box; transform-origin: 360px 305px; transition: opacity .25s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1); }
+                #interactive-cat.is-awake .pose-sit { opacity: 1; transform: scaleY(1); }
+                .tail-sit { transform-box: view-box; transform-origin: 377px 301px; animation: tail-flick 2.8s ease-in-out infinite alternate; }
+                @keyframes tail-flick { from { transform: rotate(-4deg); } to { transform: rotate(10deg); } }
+                .sit-body { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+                .sit-head { transform-box: view-box; transform-origin: 360px 270px; animation: look-around 9s ease-in-out infinite; }
+                @keyframes look-around { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(5deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(0deg); } }
+                .sit-eyes { transform-box: fill-box; transform-origin: center; animation: eye-blink 4.5s infinite; }
+                @keyframes eye-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+                .sit-ear-r { transform-box: fill-box; transform-origin: 50% 100%; animation: ear-twitch 6s infinite; }
+                @keyframes ear-twitch { 0%, 88%, 100% { transform: rotate(0deg); } 92% { transform: rotate(10deg); } 96% { transform: rotate(0deg); } }
+
+                .cat-wake-bubble { opacity: 0; }
+                #interactive-cat.is-awake .cat-wake-bubble { animation: meow 2.6s ease forwards; }
+                @keyframes meow { 0% { opacity: 0; transform: translateY(5px); } 12%, 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; } }
+
+                @media (prefers-reduced-motion: reduce) { .cozy-desk-scene * { animation: none !important; transition: none !important; } }
+            </style>
+
+            <defs>
+                <linearGradient id="wallGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" class="wall-stop-1" stop-color="#141824" />
+                    <stop offset="100%" class="wall-stop-2" stop-color="#1e2436" />
+                </linearGradient>
+                <linearGradient id="windowNightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0b1120" />
+                    <stop offset="60%" stop-color="#1e1b4b" />
+                    <stop offset="100%" stop-color="#312e81" />
+                </linearGradient>
+                <linearGradient id="windowDaySky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#60a5fa" />
+                    <stop offset="65%" stop-color="#93c5fd" />
+                    <stop offset="100%" stop-color="#fef08a" />
+                </linearGradient>
+                <linearGradient id="deskWood" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#b47b4f" />
+                    <stop offset="35%" stop-color="#8c532b" />
+                    <stop offset="100%" stop-color="#5f3517" />
+                </linearGradient>
+                <linearGradient id="deskRim" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4a2810" />
+                    <stop offset="100%" stop-color="#2d1707" />
+                </linearGradient>
+                <linearGradient id="lampCone" x1="0%" y1="0%" x2="40%" y2="100%">
+                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45" />
+                    <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="screenBeam" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="100%" stop-color="#4338ca" />
+                </linearGradient>
+                <linearGradient id="skinTone" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fcd34d" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+                <linearGradient id="catFur" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fb923c" />
+                    <stop offset="100%" stop-color="#ea580c" />
+                </linearGradient>
+                <radialGradient id="bulbGlow">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity=".9" />
+                    <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="moonGlow">
+                    <stop offset="0%" stop-color="#fef9c3" stop-opacity=".35" />
+                    <stop offset="100%" stop-color="#fef9c3" stop-opacity="0" />
+                </radialGradient>
+                <clipPath id="windowClip">
+                    <rect x="55" y="35" width="120" height="150" rx="14" />
+                </clipPath>
+            </defs>
+
+            <!-- ==================== ROOM ==================== -->
+            <g class="room-backdrop">
+                <rect x="25" y="15" width="470" height="425" rx="30" class="room-arch" fill="url(#wallGradient)" />
+                <line x1="30" y1="410" x2="490" y2="410" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <ellipse cx="255" cy="402" rx="160" ry="15" fill="#3730a3" opacity=".3" />
+                <ellipse cx="255" cy="402" rx="132" ry="10" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5 5" opacity=".3" />
+            </g>
+
+            <!-- ==================== WINDOW ==================== -->
+            <g class="scene-window">
+                <rect x="51" y="31" width="128" height="158" rx="18" fill="#1f2937" stroke="rgba(255,255,255,0.12)" stroke-width="2" class="window-frame" />
+                <g clip-path="url(#windowClip)">
+                    <rect x="55" y="35" width="120" height="150" class="window-sky" fill="url(#windowNightSky)" />
+                    <g class="window-night-elements">
+                        <!-- Half moon (first quarter): lit right half, faint dark side -->
+                        <g class="half-moon" transform="rotate(-18 142 65)">
+                            <circle cx="142" cy="65" r="26" fill="url(#moonGlow)" />
+                            <circle cx="142" cy="65" r="16" fill="#fef08a" opacity=".1" />
+                            <path d="M 142 49 A 16 16 0 0 1 142 81 Z" fill="#fef08a" class="crescent-moon" />
+                            <circle cx="150" cy="58" r="2.6" fill="#eab308" opacity=".28" />
+                            <circle cx="148" cy="71" r="3.4" fill="#eab308" opacity=".24" />
+                            <circle cx="153" cy="65" r="1.6" fill="#eab308" opacity=".3" />
+                        </g>
+                        <circle cx="80" cy="60" r="1.5" fill="#ffffff" class="window-star star-1" />
+                        <circle cx="115" cy="72" r="1.8" fill="#ffffff" class="window-star star-2" />
+                        <circle cx="95" cy="100" r="1.2" fill="#ffffff" class="window-star star-3" />
+                        <circle cx="70" cy="120" r="1.6" fill="#ffffff" class="window-star star-4" />
+                        <circle cx="130" cy="115" r="1.3" fill="#ffffff" class="window-star star-5" />
+                        <circle cx="105" cy="140" r="1.5" fill="#ffffff" class="window-star star-6" />
+                    </g>
+                    <g class="window-day-elements">
+                        <circle cx="140" cy="65" r="16" fill="#fde047" class="day-sun" />
+                        <path d="M 65 110 Q 75 95 90 100 Q 105 92 118 105 Q 128 112 120 120 L 70 120 Z" fill="rgba(255,255,255,0.85)" class="day-cloud" />
+                    </g>
+                    <g class="window-skyline" opacity=".85">
+                        <rect x="58" y="152" width="18" height="33" fill="#0f172a" />
+                        <rect x="78" y="142" width="14" height="43" fill="#111c33" />
+                        <rect x="94" y="158" width="20" height="27" fill="#0f172a" />
+                        <rect x="116" y="148" width="16" height="37" fill="#111c33" />
+                        <rect x="134" y="160" width="18" height="25" fill="#0f172a" />
+                        <rect x="154" y="150" width="20" height="35" fill="#111c33" />
+                        <g fill="#fde68a" opacity=".75">
+                            <rect x="63" y="158" width="3" height="3" /><rect x="68" y="168" width="3" height="3" />
+                            <rect x="82" y="150" width="3" height="3" /><rect x="82" y="162" width="3" height="3" />
+                            <rect x="100" y="166" width="3" height="3" /><rect x="121" y="156" width="3" height="3" />
+                            <rect x="125" y="168" width="3" height="3" /><rect x="140" y="168" width="3" height="3" />
+                            <rect x="160" y="158" width="3" height="3" /><rect x="166" y="170" width="3" height="3" />
+                        </g>
+                    </g>
+                </g>
+                <line x1="55" y1="110" x2="175" y2="110" stroke="#1f2937" stroke-width="3" />
+                <line x1="115" y1="35" x2="115" y2="185" stroke="#1f2937" stroke-width="3" />
+                <rect x="47" y="185" width="136" height="7" rx="3" fill="#374151" class="window-sill" />
+            </g>
+
+            <!-- ==================== WALL DECOR ==================== -->
+            <g class="wall-decor">
+                <!-- Analog wall clock (shows the viewer's system time) -->
+                <g class="wall-clock" id="wall-clock" role="img" aria-label="Analog wall clock showing the current time">
+                    <circle cx="235" cy="39" r="1.8" fill="#94a3b8" />
+                    <circle cx="235" cy="63" r="21.5" fill="#8c532b" stroke="#5f3517" stroke-width="1.5" />
+                    <circle cx="235" cy="63" r="18.5" fill="#f8fafc" />
+                    <circle cx="235" cy="63" r="18.5" fill="none" stroke="#cbd5e1" stroke-width=".8" />
+                    <g stroke="#334155" stroke-linecap="round">
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(30 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(60 235 63)" />
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" transform="rotate(90 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(120 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(150 235 63)" />
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" transform="rotate(180 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(210 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(240 235 63)" />
+                        <line x1="235" y1="46" x2="235" y2="50" stroke-width="2" transform="rotate(270 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(300 235 63)" />
+                        <line x1="235" y1="46.5" x2="235" y2="49" stroke-width="1" transform="rotate(330 235 63)" />
+                    </g>
+                    <line id="clock-hour" class="clock-hand" x1="235" y1="63" x2="235" y2="54" stroke="#1e293b" stroke-width="2.4" />
+                    <line id="clock-min" class="clock-hand" x1="235" y1="63" x2="235" y2="48.5" stroke="#1e293b" stroke-width="1.6" />
+                    <line id="clock-sec" class="clock-hand" x1="235" y1="67" x2="235" y2="46.5" stroke="#ef4444" stroke-width=".9" />
+                    <circle cx="235" cy="63" r="2" fill="#ef4444" />
+                    <circle cx="235" cy="63" r=".8" fill="#ffffff" />
+                    <path d="M 220 56 A 17 17 0 0 1 232 45.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" />
+                </g>
+
+                <rect x="290" y="70" width="125" height="7" rx="3" fill="#8c532b" />
+                <path d="M 305 77 L 305 88 L 313 77 Z" fill="#475569" />
+                <path d="M 395 77 L 395 88 L 403 77 Z" fill="#475569" />
+
+                <rect x="302" y="45" width="8" height="25" rx="1" fill="#ec4899" />
+                <rect x="312" y="40" width="10" height="30" rx="1" fill="#3b82f6" />
+                <rect x="324" y="48" width="7" height="22" rx="1" fill="#10b981" />
+                <g transform="translate(333, 49) rotate(16)">
+                    <rect x="0" y="0" width="8" height="22" rx="1" fill="#f59e0b" />
+                </g>
+
+                <rect x="375" y="55" width="16" height="15" rx="2" fill="#e2e8f0" />
+                <path d="M 383 55 Q 380 45 374 48 Q 382 52 383 55 Z" fill="#10b981" />
+                <path d="M 383 55 Q 388 42 393 46 Q 386 52 383 55 Z" fill="#059669" />
+                <path d="M 383 55 Q 384 40 382 35 Q 386 42 383 55 Z" fill="#34d399" />
+                <path d="M 388 65 Q 396 72 393 84" stroke="#10b981" stroke-width="2.2" fill="none" stroke-linecap="round" />
+
+                <g transform="translate(332, 98) rotate(-6)">
+                    <rect width="22" height="22" rx="2" fill="#fde047" />
+                    <line x1="4" y1="7" x2="18" y2="7" stroke="#a16207" stroke-width="1.2" stroke-linecap="round" />
+                    <line x1="4" y1="12" x2="15" y2="12" stroke="#a16207" stroke-width="1.2" stroke-linecap="round" />
+                    <line x1="4" y1="17" x2="12" y2="17" stroke="#a16207" stroke-width="1.2" stroke-linecap="round" />
+                </g>
+                <g transform="translate(360, 104) rotate(5)">
+                    <rect width="22" height="22" rx="2" fill="#f9a8d4" />
+                    <path d="M 5 9 L 9 13 L 17 6" stroke="#9d174d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="5" y1="18" x2="14" y2="18" stroke="#9d174d" stroke-width="1.2" stroke-linecap="round" />
+                </g>
+
+                <path d="M 285 26 Q 330 46 375 28 Q 420 46 470 30" fill="none" stroke="#475569" stroke-width="1.4" />
+                <g class="string-lights">
+                    <circle cx="307" cy="34" r="9" fill="url(#bulbGlow)" class="string-bulb bulb-1" /><circle cx="307" cy="35" r="2.8" fill="#fbbf24" />
+                    <circle cx="330" cy="37" r="9" fill="url(#bulbGlow)" class="string-bulb bulb-2" /><circle cx="330" cy="38" r="2.8" fill="#f472b6" />
+                    <circle cx="352" cy="35" r="9" fill="url(#bulbGlow)" class="string-bulb bulb-3" /><circle cx="352" cy="36" r="2.8" fill="#38bdf8" />
+                    <circle cx="375" cy="28" r="9" fill="url(#bulbGlow)" class="string-bulb bulb-4" /><circle cx="375" cy="29" r="2.8" fill="#fbbf24" />
+                    <circle cx="398" cy="35" r="9" fill="url(#bulbGlow)" class="string-bulb bulb-5" /><circle cx="398" cy="36" r="2.8" fill="#34d399" />
+                    <circle cx="421" cy="38" r="9" fill="url(#bulbGlow)" class="string-bulb bulb-6" /><circle cx="421" cy="39" r="2.8" fill="#f472b6" />
+                    <circle cx="445" cy="36" r="9" fill="url(#bulbGlow)" class="string-bulb bulb-7" /><circle cx="445" cy="37" r="2.8" fill="#fbbf24" />
+                </g>
+            </g>
+
+            <!-- ==================== DESK & CHAIR ==================== -->
+            <g class="desk-group">
+                <ellipse cx="260" cy="385" rx="200" ry="14" fill="rgba(0,0,0,0.3)" />
+                <rect x="80" y="325" width="12" height="75" rx="3" fill="#374151" />
+                <rect x="428" y="325" width="12" height="75" rx="3" fill="#374151" />
+                <line x1="86" y1="365" x2="434" y2="365" stroke="#374151" stroke-width="4" />
+                <rect x="50" y="305" width="420" height="14" rx="6" fill="url(#deskWood)" />
+                <rect x="52" y="318" width="416" height="8" rx="3" fill="url(#deskRim)" />
+            </g>
+
+            <g class="coder-chair">
+                <rect x="255" y="365" width="10" height="30" rx="3" fill="#1f2937" />
+                <path d="M 235 395 L 285 395" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
+                <circle cx="235" cy="397" r="3" fill="#111827" />
+                <circle cx="285" cy="397" r="3" fill="#111827" />
+                <rect x="215" y="335" width="80" height="16" rx="6" fill="#374151" />
+                <rect x="272" y="195" width="22" height="145" rx="9" fill="#1f2937" />
+                <rect x="276" y="205" width="14" height="125" rx="6" fill="#475569" />
+            </g>
+
+            <!-- ==================== DESK LAMP ==================== -->
+            <g class="desk-lamp-group" id="interactive-lamp" title="Click to toggle desk light!" role="button" tabindex="0" aria-label="Toggle desk lamp">
+                <polygon points="128,198 45,315 285,315" fill="url(#lampCone)" class="lamp-light-beam" id="lamp-beam" />
+                <rect x="75" y="296" width="34" height="9" rx="4" fill="#cbd5e1" class="lamp-metal" />
+                <circle cx="92" cy="296" r="4" fill="#94a3b8" />
+                <line x1="92" y1="296" x2="84" y2="235" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" class="lamp-metal" />
+                <circle cx="84" cy="235" r="4" fill="#94a3b8" />
+                <line x1="84" y1="235" x2="124" y2="198" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" class="lamp-metal" />
+                <circle cx="124" cy="198" r="4" fill="#94a3b8" />
+                <g class="lamp-head" transform="translate(124, 198) rotate(32)">
+                    <path d="M -14 -4 L 14 -4 L 20 16 L -20 16 Z" fill="#f59e0b" class="lamp-shade" />
+                    <circle cx="0" cy="13" r="7" fill="#fef08a" class="lamp-bulb" />
+                </g>
+            </g>
+
+            <!-- ==================== PENCIL CUP ==================== -->
+            <g class="pencil-cup">
+                <line x1="117" y1="289" x2="114" y2="277" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" />
+                <line x1="121" y1="289" x2="122" y2="275" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+                <line x1="124" y1="289" x2="129" y2="279" stroke="#34d399" stroke-width="2" stroke-linecap="round" />
+                <rect x="113" y="288" width="15" height="17" rx="2.5" fill="#6366f1" />
+                <rect x="113" y="293" width="15" height="2.5" fill="#4338ca" />
+            </g>
+
+            <!-- ==================== COFFEE MUG ==================== -->
+            <g class="coffee-mug-group" id="interactive-mug" title="Coffee = Code!">
+                <ellipse cx="152" cy="307" rx="12" ry="3" fill="rgba(0,0,0,0.25)" />
+                <rect x="142" y="278" width="22" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="mug-body" />
+                <path d="M 153 290 Q 153 287 150.5 287 Q 148 287 148 289.5 Q 148 293 153 296 Q 158 293 158 289.5 Q 158 287 155.5 287 Q 153 287 153 290 Z" fill="#ef4444" />
+                <path d="M 142 284 C 134 284, 134 298, 142 298" stroke="#f8fafc" stroke-width="3" fill="none" class="mug-handle" />
+                <ellipse cx="153" cy="278" rx="10" ry="3" fill="#78350f" />
+                <g class="steam-group">
+                    <path d="M 148 274 Q 144 260 150 250 T 146 235" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" class="steam-path steam-1" />
+                    <path d="M 153 273 Q 158 258 152 246 T 156 230" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" class="steam-path steam-2" />
+                    <path d="M 158 274 Q 154 262 160 252 T 155 238" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" stroke-linecap="round" class="steam-path steam-3" />
+                </g>
+            </g>
+
+            <!-- ==================== PLANT ==================== -->
+            <g class="desk-plant-group">
+                <ellipse cx="430" cy="308" rx="18" ry="4" fill="rgba(0,0,0,0.25)" />
+                <path d="M 416 280 L 444 280 L 440 307 L 420 307 Z" fill="#ea580c" />
+                <rect x="414" y="275" width="32" height="6" rx="2" fill="#c2410c" />
+                <g class="plant-leaves">
+                    <path d="M 426 276 Q 405 258 410 240 Q 425 248 428 274 Z" fill="#15803d" class="leaf leaf-1" />
+                    <line x1="426" y1="276" x2="411" y2="242" stroke="#166534" stroke-width="1" />
+                    <path d="M 430 275 Q 425 240 435 224 Q 448 242 432 274 Z" fill="#22c55e" class="leaf leaf-2" />
+                    <line x1="430" y1="275" x2="433" y2="228" stroke="#15803d" stroke-width="1" />
+                    <path d="M 432 276 Q 455 255 450 236 Q 436 248 431 275 Z" fill="#16a34a" class="leaf leaf-3" />
+                    <line x1="432" y1="276" x2="448" y2="238" stroke="#15803d" stroke-width="1" />
+                    <path d="M 428 276 Q 432 260 422 254 Q 424 266 428 276 Z" fill="#4ade80" class="leaf leaf-4" />
+                </g>
+            </g>
+
+            <!-- ==================== CAT (tap: wake up and sit / tap again: sleep) ==================== -->
+            <g class="sleeping-cat-group" id="interactive-cat" title="Tap to wake the cat!" role="button" tabindex="0" aria-pressed="false" aria-label="Cat. Tap to wake up or put to sleep">
+                <ellipse class="cat-desk-shadow" cx="360" cy="306" rx="32" ry="6" fill="#475569" opacity="0.45" />
+
+                <g class="cat-zzz-group">
+                    <text x="388" y="272" class="cat-zzz zzz-1">z</text>
+                    <text x="396" y="262" class="cat-zzz zzz-2">z</text>
+                    <text x="404" y="250" class="cat-zzz zzz-3">Z</text>
+                </g>
+
+                <!-- Pose 1: sleeping loaf -->
+                <g class="cat-pose pose-loaf">
+                    <path class="tail-rest" d="M 338 298 C 326 298, 320 286, 328 278 C 333 273, 338 280, 334 285" stroke="url(#catFur)" stroke-width="5" fill="none" stroke-linecap="round" />
+                    <g class="cat-paws">
+                        <ellipse cx="344" cy="303" rx="7" ry="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="372" cy="304" rx="6" ry="3.5" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="382" cy="304" rx="6" ry="3.5" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                    </g>
+                    <g class="cat-breathe">
+                        <ellipse cx="360" cy="296" rx="24" ry="16" fill="url(#catFur)" />
+                        <path d="M 352 284 Q 355 289 350 295" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                        <path d="M 360 282 Q 363 289 359 298" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                        <path d="M 368 284 Q 371 289 367 296" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round" />
+                    </g>
+                    <g class="cat-head-loaf">
+                        <circle cx="377" cy="294" r="12" fill="url(#catFur)" />
+                        <polygon points="374,284 379,275 383,285" fill="#ea580c" />
+                        <polygon points="376,284 379,278 382,284" fill="#fbcfe8" />
+                        <polygon points="383,286 388,278 390,289" fill="#ea580c" />
+                        <polygon points="384,286 388,280 389,288" fill="#fbcfe8" />
+                        <g opacity="0.85">
+                            <line x1="374" y1="297" x2="367" y2="295" stroke="#fed7aa" stroke-width="0.8" />
+                            <line x1="374" y1="299" x2="366" y2="300" stroke="#fed7aa" stroke-width="0.8" />
+                            <line x1="384" y1="297" x2="391" y2="295" stroke="#fed7aa" stroke-width="0.8" />
+                            <line x1="384" y1="299" x2="392" y2="300" stroke="#fed7aa" stroke-width="0.8" />
+                        </g>
+                        <path d="M 374 294 Q 377 291 380 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <path d="M 383 294 Q 386 291 389 294" stroke="#7c2d12" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <polygon points="380,297 383,297 381.5,299" fill="#f472b6" />
+                        <path d="M 380 300 Q 381.5 301.2 383 300" stroke="#9a3412" stroke-width="0.7" fill="none" stroke-linecap="round" />
+                    </g>
+                </g>
+
+                <!-- Pose 2: awake, sitting upright and facing the viewer (round head, amber slit eyes, tabby stripes) -->
+                <g class="cat-pose pose-sit">
+                    <!-- slim curled tail, behind the body -->
+                    <path class="tail-sit" d="M 377 301 C 392 304, 399 292, 391 280" stroke="url(#catFur)" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                    <path d="M 389 286 L 395 283 M 392 292 L 398 290" stroke="#c2410c" stroke-width="1.4" stroke-linecap="round" />
+
+                    <g class="sit-body">
+                        <!-- haunches -->
+                        <ellipse cx="360" cy="295" rx="19" ry="11" fill="url(#catFur)" />
+                        <path d="M 343 289 Q 348 291 346 297 M 346 285 Q 351 287 350 293" stroke="#c2410c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                        <path d="M 377 289 Q 372 291 374 297 M 374 285 Q 369 287 370 293" stroke="#c2410c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                        <ellipse cx="346" cy="304.4" rx="6" ry="2.8" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="374" cy="304.4" rx="6" ry="2.8" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <!-- chest -->
+                        <ellipse cx="360" cy="281" rx="12" ry="17" fill="url(#catFur)" />
+                        <path d="M 351 276 Q 354 279 352 283 M 369 276 Q 366 279 368 283" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                        <!-- front legs side by side -->
+                        <line x1="354" y1="285" x2="354" y2="302" stroke="#f97316" stroke-width="6" stroke-linecap="round" />
+                        <line x1="366" y1="285" x2="366" y2="302" stroke="#f97316" stroke-width="6" stroke-linecap="round" />
+                        <path d="M 351 293 L 357 293 M 351 297 L 357 297 M 363 293 L 369 293 M 363 297 L 369 297" stroke="#c2410c" stroke-width="1" stroke-linecap="round" />
+                        <ellipse cx="354" cy="304.3" rx="5" ry="2.7" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <ellipse cx="366" cy="304.3" rx="5" ry="2.7" fill="#ffedd5" stroke="#ea580c" stroke-width="1" />
+                        <path d="M 352.5 303.4 L 352.5 305.4 M 355.5 303.4 L 355.5 305.4 M 364.5 303.4 L 364.5 305.4 M 367.5 303.4 L 367.5 305.4" stroke="#ea580c" stroke-width=".7" stroke-linecap="round" />
+                    </g>
+
+                    <g class="sit-head">
+                        <!-- ears: short and wide, set on top corners of the head -->
+                        <polygon points="347,256 348,241 360,249" fill="#ea580c" />
+                        <polygon points="350,254 350,246 357,250" fill="#fbcfe8" />
+                        <g class="sit-ear-r">
+                            <polygon points="373,256 372,241 360,249" fill="#ea580c" />
+                            <polygon points="370,254 370,246 363,250" fill="#fbcfe8" />
+                        </g>
+                        <!-- round head with cheek fluff -->
+                        <ellipse cx="360" cy="259" rx="13" ry="11.5" fill="url(#catFur)" />
+                        <ellipse cx="349.5" cy="263" rx="4.5" ry="3.4" fill="#fb923c" />
+                        <ellipse cx="370.5" cy="263" rx="4.5" ry="3.4" fill="#ea580c" />
+                        <!-- forehead tabby stripes -->
+                        <path d="M 360 248.5 L 360 253 M 355.5 249.2 L 356.6 253 M 364.5 249.2 L 363.4 253" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" />
+                        <!-- small pale muzzle -->
+                        <ellipse cx="360" cy="265" rx="5.5" ry="3.8" fill="#ffedd5" opacity=".9" />
+                        <!-- whiskers -->
+                        <g opacity=".9" stroke="#fed7aa" stroke-width=".8" stroke-linecap="round">
+                            <line x1="354" y1="265" x2="343" y2="263" /><line x1="354" y1="266.5" x2="342.5" y2="267" /><line x1="354.5" y1="268" x2="345" y2="271" />
+                            <line x1="366" y1="265" x2="377" y2="263" /><line x1="366" y1="266.5" x2="377.5" y2="267" /><line x1="365.5" y1="268" x2="375" y2="271" />
+                        </g>
+                        <!-- big amber eyes with slit pupils -->
+                        <g class="sit-eyes">
+                            <ellipse cx="354" cy="258" rx="3.2" ry="3.5" fill="#fbbf24" />
+                            <ellipse cx="354" cy="258" rx="1" ry="2.8" fill="#1e1b4b" />
+                            <circle cx="353" cy="256.8" r=".8" fill="#ffffff" />
+                            <ellipse cx="366" cy="258" rx="3.2" ry="3.5" fill="#fbbf24" />
+                            <ellipse cx="366" cy="258" rx="1" ry="2.8" fill="#1e1b4b" />
+                            <circle cx="365" cy="256.8" r=".8" fill="#ffffff" />
+                        </g>
+                        <!-- nose and "w" mouth -->
+                        <polygon points="358.3,262.6 361.7,262.6 360,264.6" fill="#f472b6" />
+                        <path d="M 360 264.6 Q 358 267.4 355.8 266 M 360 264.6 Q 362 267.4 364.2 266" stroke="#9a3412" stroke-width=".8" fill="none" stroke-linecap="round" />
+                    </g>
+                </g>
+
+                <!-- Meow bubble on wake-up -->
+                <g class="cat-wake-bubble">
+                    <rect x="337" y="217" width="46" height="20" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" />
+                    <polygon points="355,237 365,237 360,243" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" />
+                    <polygon points="354,236.5 366,236.5 360,242" fill="#ffffff" />
+                    <text x="360" y="231" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" fill="#ea580c">Meow!</text>
+                </g>
+            </g>
+
+            <!-- ==================== MONITOR ==================== -->
+            <g class="laptop-group">
+                <polygon points="150,222 240,227 240,305 150,280" fill="url(#screenBeam)" class="laptop-screen-glow" opacity="0.42" />
+                <ellipse cx="185" cy="305" rx="16" ry="3.5" fill="#334155" />
+                <rect x="182" y="272" width="6" height="34" rx="2" fill="#475569" />
+                <rect x="180" y="270" width="10" height="6" rx="2" fill="#64748b" />
+
+                <rect x="142" y="216" width="86" height="58" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1.8" class="monitor-frame" />
+                <rect x="145" y="219" width="80" height="52" rx="3" fill="#090d16" class="monitor-screen" />
+
+                <rect x="145" y="219" width="80" height="8" rx="3" fill="#1e293b" />
+                <circle cx="150" cy="223" r="1.5" fill="#f43f5e" />
+                <circle cx="155" cy="223" r="1.5" fill="#fbbf24" />
+                <circle cx="160" cy="223" r="1.5" fill="#34d399" />
+                <rect x="166" y="221" width="24" height="6" rx="1" fill="#090d16" />
+                <line x1="170" y1="224" x2="186" y2="224" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" />
+
+                <g class="screen-code">
+                    <line x1="151" y1="233" x2="164" y2="233" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" class="code-line cl-1" />
+                    <line x1="168" y1="233" x2="194" y2="233" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="code-line cl-2" />
+                    <line x1="156" y1="240" x2="178" y2="240" stroke="#34d399" stroke-width="2" stroke-linecap="round" class="code-line cl-3" />
+                    <line x1="182" y1="240" x2="210" y2="240" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" class="code-line cl-4" />
+                    <line x1="156" y1="247" x2="200" y2="247" stroke="#c084fc" stroke-width="2" stroke-linecap="round" class="code-line cl-5" />
+                    <line x1="156" y1="254" x2="188" y2="254" stroke="#fb923c" stroke-width="2" stroke-linecap="round" class="code-line cl-6" />
+                    <line x1="151" y1="261" x2="175" y2="261" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="code-line cl-7" />
+                    <line x1="178" y1="259" x2="178" y2="263" stroke="#00f5ff" stroke-width="2" class="code-cursor" />
+                    <rect x="145" y="267" width="80" height="4" fill="#0f172a" />
+                    <circle cx="149" cy="269" r="1" fill="#22c55e" />
+                    <line x1="153" y1="269" x2="174" y2="269" stroke="#64748b" stroke-width="1" />
+                </g>
+
+                <rect x="186" y="302" width="44" height="5" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="1" />
+                <rect x="188" y="300" width="40" height="2" rx="0.5" fill="#64748b" />
+            </g>
+
+            <!-- ==================== COZY CODER ==================== -->
+            <g class="coder-person">
+
+                <!-- Far leg (behind) -->
+                <g class="coder-leg-far">
+                    <path d="M 266 337 L 233 344" stroke="#1e293b" stroke-width="15" stroke-linecap="round" fill="none" />
+                    <path d="M 233 344 L 241 384" stroke="#1e293b" stroke-width="13" stroke-linecap="round" fill="none" />
+                    <rect x="234" y="380" width="14" height="5" rx="2" fill="#475569" />
+                    <g transform="translate(15, 3)">
+                        <path d="M 231 383 L 231 394 L 205 394 Q 201 389 206 386 Q 214 385 222 383 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1" />
+                        <rect x="203" y="393" width="29" height="5" rx="2.5" fill="#64748b" />
+                    </g>
+                </g>
+
+                <!-- Body & hoodie -->
+                <g class="coder-torso">
+                    <rect x="238" y="325" width="40" height="28" rx="6" fill="#334155" />
+                    <path d="M 230 326 C 225 290, 230 248, 255 240 C 275 240, 285 260, 282 326 Z" fill="url(#hoodieGrad)" />
+                    <path d="M 245 275 Q 252 290 248 310" stroke="#312e81" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <path d="M 262 268 Q 268 285 265 312" stroke="#312e81" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <line x1="246" y1="242" x2="244" y2="265" stroke="#e0e7ff" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="252" y1="242" x2="251" y2="262" stroke="#e0e7ff" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M 233 322 Q 256 332 281 322" stroke="#3730a3" stroke-width="3" fill="none" stroke-linecap="round" />
+                </g>
+
+                <!-- Near leg (in front): thigh on the seat, shin to the floor, sneaker taps to the beat -->
+                <g class="coder-leg-near">
+                    <path d="M 266 341 L 219 341" stroke="#334155" stroke-width="17" stroke-linecap="round" fill="none" />
+                    <path d="M 219 341 L 225 383" stroke="#334155" stroke-width="14" stroke-linecap="round" fill="none" />
+                    <path d="M 252 334 L 224 334" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity=".55" />
+                    <rect x="217" y="378" width="16" height="6" rx="2.5" fill="#475569" />
+                    <rect x="219" y="383" width="12" height="3" fill="#e2e8f0" />
+                    <g class="foot-tap">
+                        <path d="M 231 383 L 231 394 L 205 394 Q 201 389 206 386 Q 214 385 222 383 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+                        <path d="M 212 390 L 226 390" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" />
+                        <rect x="203" y="393" width="29" height="5" rx="2.5" fill="#94a3b8" />
+                    </g>
+                </g>
+
+                <!-- Arms & hands typing -->
+                <g class="coder-arms">
+                    <path d="M 235 255 Q 215 272 205 292" stroke="url(#hoodieGrad)" stroke-width="16" stroke-linecap="round" fill="none" />
+                    <path d="M 245 260 Q 225 280 215 296" stroke="#312e81" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.4" />
+                    <rect x="198" y="290" width="16" height="10" rx="3" fill="#3730a3" transform="rotate(-15, 198, 290)" />
+                    <g class="coder-hands">
+                        <ellipse cx="205" cy="303" rx="7" ry="4" fill="url(#skinTone)" class="typing-hand hand-left" />
+                        <ellipse cx="218" cy="302" rx="7" ry="4" fill="url(#skinTone)" class="typing-hand hand-right" />
+                    </g>
+                </g>
+
+                <!-- Head (bobs to the lo-fi beat) -->
+                <g class="coder-head-group">
+                    <rect x="245" y="228" width="16" height="15" rx="4" fill="url(#skinTone)" />
+                    <path d="M 236 240 Q 252 248 268 240 Q 262 232 236 240 Z" fill="#3730a3" />
+
+                    <ellipse cx="248" cy="208" rx="15" ry="17" fill="url(#skinTone)" />
+                    <path d="M 235 210 Q 230 212 234 216" stroke="url(#skinTone)" stroke-width="3" stroke-linecap="round" fill="none" />
+                    <circle cx="238" cy="211" r="5" fill="#ffffff" opacity="0.15" />
+
+                    <rect x="230" y="202" width="12" height="9" rx="2" fill="none" stroke="#0f172a" stroke-width="1.8" />
+                    <line x1="242" y1="206" x2="252" y2="204" stroke="#0f172a" stroke-width="1.5" />
+                    <line x1="232" y1="205" x2="238" y2="209" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+
+                    <path d="M 232 205 C 230 185, 258 178, 264 195 C 266 205, 260 218, 258 222 C 252 216, 248 214, 232 205 Z" fill="#1e1b4b" />
+
+                    <g class="headphones">
+                        <path d="M 242 186 Q 256 180 264 196" stroke="#38bdf8" stroke-width="4.5" fill="none" stroke-linecap="round" class="hp-band" />
+                        <rect x="252" y="196" width="10" height="18" rx="5" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5" class="hp-cup" />
+                        <circle cx="257" cy="205" r="3" fill="#00f5ff" class="hp-led" />
+                    </g>
+                </g>
+
+                <!-- Floating music notes -->
+                <g class="music-notes">
+                    <text x="270" y="186" class="note note-1">&#9834;</text>
+                    <text x="282" y="182" class="note note-2">&#9835;</text>
+                    <text x="276" y="190" class="note note-3">&#9834;</text>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <script>
+    (function () {
+        var svg = document.getElementById('cozy-scene');
+        if (!svg) return;
+
+        /* ---- Lamp: tap to toggle ---- */
+        var lamp = svg.querySelector('#interactive-lamp');
+        function toggleLamp() { svg.classList.toggle('lamp-off'); }
+
+        /* ---- Cat: tap to wake up and sit, tap again to sleep ---- */
+        var cat = svg.querySelector('#interactive-cat');
+        function toggleCat() {
+            var awake = cat.classList.toggle('is-awake');
+            cat.setAttribute('aria-pressed', awake ? 'true' : 'false');
+        }
+
+        function bind(el, fn) {
+            el.addEventListener('click', fn);
+            el.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); }
+            });
+        }
+        bind(lamp, toggleLamp);
+        bind(cat, toggleCat);
+
+        /* ---- Analog clock: follows the viewer's system time ---- */
+        var hourHand = svg.querySelector('#clock-hour');
+        var minHand  = svg.querySelector('#clock-min');
+        var secHand  = svg.querySelector('#clock-sec');
+        function setClock() {
+            var d = new Date();
+            var s = d.getSeconds();
+            var m = d.getMinutes() + s / 60;
+            var h = (d.getHours() % 12) + m / 60;
+            secHand.setAttribute('transform', 'rotate(' + (s * 6) + ' 235 63)');
+            minHand.setAttribute('transform', 'rotate(' + (m * 6) + ' 235 63)');
+            hourHand.setAttribute('transform', 'rotate(' + (h * 30) + ' 235 63)');
+        }
+        (function loop() {
+            setClock();
+            setTimeout(loop, 1000 - (Date.now() % 1000));
+        })();
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) setClock(); });
+    })();
+    </script>
