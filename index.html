@@ -654,21 +654,42 @@
 
 <section id="about" class="About-me">
     <div class="about-container">
-        <div class="about-image">
-            <img src="images/potrait.png" alt="Profile Image">
+        <!-- Profile Portrait & Action Buttons -->
+        <div class="about-image-wrapper">
+            <div class="about-image">
+                <img src="images/potrait.png" alt="Sachin Koirala - Machine Learning Developer">
+            </div>
+            <p class="about-motto">spiral out, keep going</p>
+            <!-- Action Buttons -->
+            <div class="about-actions">
+                <a href="sachin_cv.pdf" target="_blank" class="btn btn-about-cv">
+                    <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+                </a>
+                <a href="#contact" class="btn btn-about-contact">
+                    <i class="fa-regular fa-envelope"></i> Let's Connect
+                </a>
+            </div>
         </div>
         
         <div class="about-content">
-            <h1>About Me</h1>
+            <div class="about-header-row">
+                <span class="section-tag"><i class="fa-solid fa-terminal"></i> About Me</span>
+                <h1>Engineering <span class="gradient-text">AI Systems</span></h1>
+            </div>
             
             <p class="about-description">
-                I'm a Machine Learning Developer and Tech Enthusiast passionate about creating AI-powered solutions. 
-                With expertise in Python, TensorFlow, and PyTorch, I focus on developing efficient and scalable ML models.
+                I'm a Machine Learning Developer and Computer Engineering student at Tribhuvan University (IOE). 
+                I specialize in developing production-ready deep learning models across computer vision (vision transformers, attention architectures), security machine learning (image steganalysis, multimodal malware classification), and applied conversational AI.
             </p>
 
+            <!-- Enhanced Tabs with Icons & Counts -->
             <div class="tabs">
-                <a href="#" class="tab active">Experience</a>
-                <a href="#" class="tab">Education</a>
+                <a href="#" class="tab active" data-tab="Experience">
+                    <i class="fa-solid fa-briefcase"></i> Experience <span class="tab-badge">5</span>
+                </a>
+                <a href="#" class="tab" data-tab="Education">
+                    <i class="fa-solid fa-graduation-cap"></i> Education <span class="tab-badge">2</span>
+                </a>
             </div>
 
             <div class="tab-content">

@@ -222,69 +222,109 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const experienceContent = `
         <div class="experience-content active">
-            <div class="experience-item">
-                <div class="experience-date"> July 2025 – Sept 2025 </div>
-                <div class="experience-title"> ML Engineer, NextWave AI </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="experience-title">Software Engineer Fellowship</span>
+                        <span class="experience-date">Apr 2026 – Jul 2026</span>
+                    </div>
+                    <div class="experience-company"><i class="fa-solid fa-building-columns"></i> Nepal Clearing House Limited</div>
+                </div>
             </div>
 
-            <div class="experience-item">
-                <div class="experience-date"> May 2025 – June 2025 </div>
-                <div class="experience-title"> ML Intern (Team Lead), NextWave AI </div>
-            </div>
-            <div class="experience-item">
-                <div class="experience-date"> Jun 2024 – Dec 2024 </div>
-                <div class="experience-title"> ML Developer, Freelance </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="experience-title">Machine Learning Engineer</span>
+                        <span class="experience-date">Jul 2025 – Sep 2025</span>
+                    </div>
+                    <div class="experience-company"><i class="fa-solid fa-building"></i> NextWave AI</div>
+                </div>
             </div>
 
-            <div class="experience-item">
-                <div class="experience-date"> Dec 2023 - Feb 2024 </div>
-                <div class="experience-title">Technical Lead, Hult Prize at KhCE</div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="experience-title">ML Intern (Team Lead)</span>
+                        <span class="experience-date">May 2025 – Jun 2025</span>
+                    </div>
+                    <div class="experience-company"><i class="fa-solid fa-people-group"></i> NextWave AI</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="experience-title">Machine Learning Developer</span>
+                        <span class="experience-date">Jun 2024 – Dec 2024</span>
+                    </div>
+                    <div class="experience-company"><i class="fa-solid fa-laptop-code"></i> Freelance</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="experience-title">Technical Lead</span>
+                        <span class="experience-date">Dec 2023 – Feb 2024</span>
+                    </div>
+                    <div class="experience-company"><i class="fa-solid fa-award"></i> Hult Prize at KhCE</div>
+                </div>
             </div> 
-
-
         </div>
-
-
     `;
     
     const educationContent = `
         <div class="education-content">
-            <div class="experience-item">
-                <div class="experience-date">2018 - 2020</div>
-                <div class="experience-title">Higher Secondary School, Science Stream</div>
-                <div class="experience-company">National Examination Board (NEB)</div>
-
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="experience-title">Bachelor of Computer Engineering</span>
+                        <span class="experience-date">2021 – 2025</span>
+                    </div>
+                    <div class="experience-company"><i class="fa-solid fa-graduation-cap"></i> Institute of Engineering (IOE), Tribhuvan University</div>
+                    <p class="experience-desc">Specialized in Machine Learning, Deep Learning Architectures, Neural Networks, Computer Vision, and Distributed Systems.</p>
+                </div>
             </div>
-            <div class="experience-item">
-            <br>
-                <div class="experience-date">2021 - 2025 </div>
-                <div class="experience-title">Bachelor of Computer Engineering</div>
-                <div class="experience-company">IOE, Tribhuvan University</div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="experience-title">Higher Secondary (+2 Science)</span>
+                        <span class="experience-date">2018 – 2020</span>
+                    </div>
+                    <div class="experience-company"><i class="fa-solid fa-school"></i> National Examination Board (NEB)</div>
+                    <p class="experience-desc">Graduated with a focus on Mathematics, Physics, and Foundations of Computer Science.</p>
+                </div>
             </div>
         </div>
-
-  
-        
-
     `;
 
     // Function to update content based on selected tab
     function updateContent(selectedTab) {
         const contentContainer = document.querySelector('.tab-content');
+        if (!contentContainer) return;
+        
         const currentActive = contentContainer.querySelector('.active');
         if (currentActive) {
             currentActive.classList.remove('active');
         }
         
-        switch (selectedTab) {
-            case 'Experience':
-                contentContainer.innerHTML = experienceContent;
-                contentContainer.querySelector('.experience-content').classList.add('active');
-                break;
-            case 'Education':
-                contentContainer.innerHTML = educationContent;
-                contentContainer.querySelector('.education-content').classList.add('active');
-                break;
+        if (selectedTab.includes('Education')) {
+            contentContainer.innerHTML = educationContent;
+            const ed = contentContainer.querySelector('.education-content');
+            if (ed) ed.classList.add('active');
+        } else {
+            contentContainer.innerHTML = experienceContent;
+            const exp = contentContainer.querySelector('.experience-content');
+            if (exp) exp.classList.add('active');
         }
     }
 
@@ -300,7 +340,8 @@ document.addEventListener('DOMContentLoaded', function() {
             tab.classList.add('active');
             
             // Update content based on selected tab
-            updateContent(tab.textContent.trim());
+            const tabName = tab.getAttribute('data-tab') || tab.textContent.trim();
+            updateContent(tabName);
         });
     });
 
