@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="main_styles.css?v=3.8.2">  <!--for cache busting -->
+    <link rel="stylesheet" href="main_styles.css?v=3.8.8">  <!--for cache busting -->
     <link id="favicon" rel="icon" type="image/png" href="images/home.png">
     <script src="https://kit.fontawesome.com/2338e2b11b.js" crossorigin="anonymous"></script>
     <title>Home | Sachin</title>
@@ -31,7 +31,7 @@
 </script>
 <!-- Ambient Top Scroll Progress Bar -->
 <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
-<script src="script.js?v=3.8.2"></script>
+<script src="script.js?v=3.8.8"></script>
 
 <!-- Subtle Atmospheric Full-Page Cosmic Background (Section-Aligned Journey) -->
 <div class="page-bg-cosmos" id="page-bg-cosmos" aria-hidden="true">
@@ -267,11 +267,16 @@
             </ul>
         </div>
     </nav>
-    <div class="mode-change">
-        <a href="#" id="theme-toggle" aria-label="Toggle theme">
-            <i class="fa-solid fa-moon"></i>
-            <span class="tooltip">Switch to Dark Mode</span>
-        </a>
+    <div class="header-actions">
+        <div class="mode-change">
+            <a href="#" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+                <span class="tooltip">Switch to Dark Mode</span>
+            </a>
+        </div>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
     </div>
 </header>
 
@@ -289,11 +294,6 @@
             <span class="role-text" id="role-text">ML Developer</span>
             <span class="typing-cursor" aria-hidden="true">|</span>
         </div>
-
-        <!-- Sharpened One-Liner Description -->
-        <p class="description">
-            I build machine learning models and intelligent software that turn complex data into useful products.
-        </p>
 
         <!-- Primary, Secondary, and Resume Action Buttons -->
         <div class="buttons">
@@ -771,6 +771,12 @@
         </div>
     </div>
 </a>
+
+    <!-- Mobile Scroll Hint -->
+    <a href="#about" class="hero-scroll-hint" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <i class="fa-solid fa-chevron-down"></i>
+    </a>
 
 </section>
 
@@ -2306,6 +2312,14 @@
                     </div>
                 </div>
             </div>
+        </div>
+
+        <!-- Mobile Expand / Collapse Button -->
+        <div class="tech-expand-wrap" id="tech-expand-wrap">
+            <button class="btn-tech-expand" id="btn-tech-expand" aria-expanded="false" aria-controls="tech-grid">
+                <span class="expand-text">Show All Skills (36)</span>
+                <i class="fa-solid fa-chevron-down expand-icon"></i>
+            </button>
         </div>
     </div>
 </section>

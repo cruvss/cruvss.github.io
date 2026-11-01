@@ -118,6 +118,69 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --------------------------- Mobile Navigation Drawer ---------------------------
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const navbar = document.querySelector('.navbar');
+
+    function closeMobileMenu() {
+        if (!navbar || !mobileMenuToggle) return;
+        navbar.classList.remove('active');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+        const icon = mobileMenuToggle.querySelector('i');
+        if (icon) {
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars');
+        }
+    }
+
+    function toggleMobileMenu() {
+        if (!navbar || !mobileMenuToggle) return;
+        const isActive = navbar.classList.toggle('active');
+        mobileMenuToggle.setAttribute('aria-expanded', String(isActive));
+        mobileMenuToggle.setAttribute('aria-label', isActive ? 'Close navigation menu' : 'Open navigation menu');
+        const icon = mobileMenuToggle.querySelector('i');
+        if (icon) {
+            if (isActive) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+    }
+
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMobileMenu();
+        });
+    }
+
+    // Close when clicking outside header/navbar
+    document.addEventListener('click', (e) => {
+        if (navbar && navbar.classList.contains('active')) {
+            if (!navbar.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                closeMobileMenu();
+            }
+        }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navbar && navbar.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Close on viewport resize to desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navbar && navbar.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+
     // Function to update active nav link
     const updateActiveLink = (id) => {
         navLinks.forEach(link => {
@@ -148,9 +211,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Handle click events for smooth scrolling
+    // Handle click events for smooth scrolling & auto-close mobile drawer
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
+            closeMobileMenu();
             const href = link.getAttribute('href');
             if (!href || !href.startsWith('#')) return; // Allow normal navigation for external or file links (e.g. resume)
             e.preventDefault();
@@ -506,6 +570,7 @@ function initCozyScene() {
     let animFrameId = null;
 
     function handleMouseMove(e) {
+        if (!heroVisual || heroVisual.offsetWidth === 0) return;
         const rect = heroVisual.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
@@ -1121,12 +1186,73 @@ function initTechFilters() {
     const tabs = document.querySelectorAll(".tech-tab-btn");
     const cards = document.querySelectorAll(".tech-card");
     const grid = document.getElementById("tech-grid");
+    const expandWrap = document.getElementById("tech-expand-wrap");
+    const expandBtn = document.getElementById("btn-tech-expand");
 
     if (!tabs.length || !cards.length || !grid) return;
 
+    let isExpanded = false;
+    let currentCategory = "all";
+
+    function updateExpandState() {
+        const isMobile = window.innerWidth <= 768;
+        if (!expandWrap || !expandBtn) return;
+
+        if (!isMobile || currentCategory !== "all") {
+            // Specific category or desktop view: show all cards for that category without truncation
+            grid.classList.remove("is-truncated");
+            expandWrap.style.display = "none";
+            expandWrap.classList.remove("is-expanded");
+        } else {
+            // "All" category on mobile: show expand/collapse button
+            expandWrap.style.display = "flex";
+            if (isExpanded) {
+                grid.classList.remove("is-truncated");
+                expandWrap.classList.add("is-expanded");
+                expandBtn.setAttribute("aria-expanded", "true");
+                const textSpan = expandBtn.querySelector(".expand-text");
+                const icon = expandBtn.querySelector(".expand-icon");
+                if (textSpan) textSpan.textContent = "Show Less";
+                if (icon) {
+                    icon.classList.remove("fa-chevron-down");
+                    icon.classList.add("fa-chevron-up");
+                }
+            } else {
+                grid.classList.add("is-truncated");
+                expandWrap.classList.remove("is-expanded");
+                expandBtn.setAttribute("aria-expanded", "false");
+                const textSpan = expandBtn.querySelector(".expand-text");
+                const icon = expandBtn.querySelector(".expand-icon");
+                if (textSpan) textSpan.textContent = `Show All Skills (${cards.length})`;
+                if (icon) {
+                    icon.classList.remove("fa-chevron-up");
+                    icon.classList.add("fa-chevron-down");
+                }
+            }
+        }
+    }
+
+    if (expandBtn) {
+        expandBtn.addEventListener("click", () => {
+            isExpanded = !isExpanded;
+            updateExpandState();
+            if (!isExpanded) {
+                // Smoothly scroll back up to the top of tech section
+                const techSection = document.getElementById("tech");
+                if (techSection) {
+                    techSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+        });
+    }
+
+    window.addEventListener("resize", () => {
+        updateExpandState();
+    });
+
     tabs.forEach((tab, index) => {
         tab.addEventListener("click", () => {
-            const category = tab.getAttribute("data-category");
+            currentCategory = tab.getAttribute("data-category");
 
             // Update active tab state and ARIA
             tabs.forEach((t) => {
@@ -1139,7 +1265,7 @@ function initTechFilters() {
             // Filter cards with instantaneous reflow
             cards.forEach((card) => {
                 const cardCat = card.getAttribute("data-category");
-                const matches = (category === "all" || cardCat === category);
+                const matches = (currentCategory === "all" || cardCat === currentCategory);
 
                 if (matches) {
                     card.classList.remove("is-filtered-out");
@@ -1147,6 +1273,9 @@ function initTechFilters() {
                     card.classList.add("is-filtered-out");
                 }
             });
+
+            // Update expand state for the chosen category
+            updateExpandState();
         });
 
         // Accessible keyboard arrow navigation across tabs
@@ -1164,6 +1293,9 @@ function initTechFilters() {
             }
         });
     });
+
+    // Initial check on load
+    updateExpandState();
 }
 
 // Initialize on DOM ready
