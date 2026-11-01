@@ -1,38 +1,7 @@
-// ---------------------------script for loading screen and light mode toggle---------------------------
+// ---------------------------script for light mode toggle---------------------------
 document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo(0, 0);
 
-
-
-
-
-    if (!sessionStorage.getItem('hasVisited')) {
-        // Create and add loader only on first visit
-        const loaderHTML = `
-            <div id="loader-wrapper">
-                <div class="container">
-                    <div class="loader"></div>
-                </div>
-            </div>
-        `;
-        document.body.insertAdjacentHTML('afterbegin', loaderHTML);
-        
-        const loader = document.getElementById("loader-wrapper");
-        
-        // Hide loader after content is loaded
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                loader.style.opacity = '0';
-                loader.style.transition = 'opacity 0.5s ease';
-                
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                    // Mark that user has visited
-                    sessionStorage.setItem('hasVisited', 'true');
-                }, 500);
-            }, 2500);
-        });
-    }
 
     // --------------------------- Theme Toggle (Light / Dark Mode) ---------------------------
     const themeToggleBtn = document.getElementById("theme-toggle") || document.querySelector(".mode-change a");
