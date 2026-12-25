@@ -37,17 +37,13 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('header')) setMenu(false);
 });
 const links = Array.from(nav.querySelectorAll('a'));
-const sections = links.map(link => document.querySelector(link.hash));
+const sections = Array.from(document.querySelectorAll('main > section[id], footer#contact'));
 function highlightSection() {
   const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-  let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= 120);
-  if (atEnd) {
-    // Short sections near the footer can share the same final scroll position.
-    const target = links.findIndex(link => link.hash === location.hash);
-    current = target >= 0 && sections[target].getBoundingClientRect().top >= 74 ? target : links.length - 1;
-  }
-  links.forEach((link, index) => {
-    if (index === current) link.setAttribute('aria-current', 'location');
+  const current = atEnd ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= 120);
+  const activeId = current?.id === 'experiments' ? 'projects' : current?.id;
+  links.forEach(link => {
+    if (link.hash === '#' + activeId) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }
@@ -85,21 +81,32 @@ document.querySelectorAll('[data-case]').forEach(button => {
 
 // Use the existing EmailJS template without loading an SDK on every visit.
 const form = document.getElementById('contact-form');
+const sendButton = form.querySelector('button');
+const deliveryStatus = form.querySelector('[role=status]');
+
+function showDelivery(state, message) {
+  form.dataset.delivery = state;
+  deliveryStatus.textContent = message;
+}
+
+form.addEventListener('input', () => {
+  if (!sendButton.disabled && deliveryStatus.textContent) showDelivery('', '');
+});
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  const button = form.querySelector('button');
-  const status = form.querySelector('[role=status]');
+  if (sendButton.disabled) return;
   const params = Object.fromEntries(new FormData(form));
   for (const key in params) {
     params[key] = params[key].trim();
     if (!params[key]) {
-      status.textContent = 'Please complete all fields.';
+      showDelivery('error', 'Please complete all fields.');
       form.elements[key].focus();
       return;
     }
   }
-  button.disabled = true;
-  status.textContent = 'Sending…';
+  sendButton.disabled = true;
+  showDelivery('sending', 'Sending…');
   try {
     const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
       method: 'POST',
@@ -113,11 +120,11 @@ form.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw new Error('Delivery failed');
-    status.textContent = 'Thanks for reaching out. Your message was sent.';
-    form.reset();
+    showDelivery('sent', 'Message sent. Thank you!');
+    if (Object.keys(params).every(key => form.elements[key].value.trim() === params[key])) form.reset();
   } catch {
-    status.textContent = 'Couldn’t confirm delivery. Please use the email link above.';
+    showDelivery('error', 'Couldn’t confirm delivery. Try again or email me.');
   } finally {
-    button.disabled = false;
+    sendButton.disabled = false;
   }
 });
