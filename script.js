@@ -50,6 +50,114 @@ function highlightSection() {
 window.addEventListener('scroll', highlightSection, {passive: true});
 window.addEventListener('hashchange', highlightSection);
 highlightSection();
+// Keep the full project list in the document until the display is ready.
+function setupRack(rack) {
+  const stage = rack.querySelector('.rack-stage');
+  const controls = rack.querySelector('.rack-controls');
+  const [previous, next, play] = controls.querySelectorAll('button');
+  const count = controls.querySelector('span');
+  const projects = Array.from(rack.querySelectorAll('article'));
+  let position = 0;
+  let timer;
+  const tower = document.createElement('div');
+  tower.className = 'rack-tower';
+  stage.append(tower);
+
+  function part(name, level, face) {
+    const element = document.createElement(name === 'item' ? 'button' : 'div');
+    element.className = 'rack-' + name;
+    element.style.setProperty('--level', level);
+    element.style.setProperty('--face', face);
+    tower.append(element);
+    return element;
+  }
+
+  // Stack thin circular slices so the shelf rims stay solid at shallow angles.
+  for (const level of [-1.5, -.5, .5, 1.5]) {
+    for (let slice = -3; slice <= 3; slice++) {
+      part('disc', level + slice / 160, 0);
+    }
+  }
+  const covers = ['#9de2cd', '#ff99b3', '#bab1ff'];
+  // Each project stays on its own tier, a third of a turn from the next.
+  const cards = projects.map((project, index) => {
+    part('divider', 0, index);
+    const card = part('item', index - 1, index);
+    card.style.setProperty('--cover', covers[index]);
+    card.append(project.querySelector('.preview'), project.querySelector('h3').textContent);
+    card.addEventListener('click', () => {
+      const offset = (index - position % projects.length + projects.length) % projects.length;
+      if (offset) move(offset === 1 ? 1 : -1);
+      else project.querySelector('[data-case]').click();
+    });
+    return card;
+  });
+
+  function render() {
+    const current = (position % projects.length + projects.length) % projects.length;
+    tower.style.setProperty('--rotation', (-position * 120) + 'deg');
+    cards.forEach((card, index) => {
+      const selected = index === current;
+      if (selected) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+      card.setAttribute('aria-label', (selected ? 'Open ' : 'Show ') + projects[index].querySelector('h3').textContent);
+      projects[index].inert = !selected;
+    });
+    count.textContent = (current + 1) + ' / ' + projects.length;
+  }
+
+  function move(step) {
+    stage.classList.add('turned');
+    position += step;
+    render();
+  }
+
+  function setPlaying(playing) {
+    clearInterval(timer);
+    timer = playing ? setInterval(() => move(1), 6000) : null;
+    rack.classList.toggle('playing', playing);
+    play.setAttribute('aria-label', playing ? 'Pause rotation' : 'Start rotation');
+    count.setAttribute('aria-live', playing ? 'off' : 'polite');
+  }
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  play.addEventListener('click', () => setPlaying(!timer));
+  rack.addEventListener('focusin', event => {
+    if (event.target !== play) setPlaying(false);
+  });
+  rack.addEventListener('pointerdown', event => {
+    if (!play.contains(event.target)) setPlaying(false);
+  });
+  rack.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    setPlaying(false);
+    move(event.key === 'ArrowRight' ? 1 : -1);
+    if (stage.contains(event.target)) stage.querySelector('[aria-current]').focus({preventScroll: true});
+  });
+  let startX;
+  let swiped = false;
+  stage.addEventListener('click', event => {
+    if (swiped && event.detail) event.stopPropagation();
+  }, true);
+  stage.addEventListener('pointerdown', event => {
+    swiped = false;
+    event.target.setPointerCapture(event.pointerId);
+    startX = event.clientX;
+  });
+  stage.addEventListener('pointerup', event => {
+    const delta = event.clientX - startX;
+    if (Math.abs(delta) < 40) return;
+    swiped = true;
+    move(delta < 0 ? 1 : -1);
+  });
+  rack.classList.add('ready');
+  controls.hidden = false;
+  render();
+}
+setupRack(document.querySelector('.rack'));
+
 
 const cat = document.querySelector('#cat');
 cat.addEventListener('click', () => {
@@ -64,6 +172,52 @@ cat.addEventListener('keydown', event => {
   }
 });
 
+// Keep all the skill summaries readable until the keypad is initialized.
+const skills = document.querySelector('#tech');
+const viewButton = skills.querySelector('.skill-view');
+const keys = Array.from(skills.querySelectorAll('[role=tab]'));
+let selectedKey = 0;
+
+function showSkills(keyIndex, listView = false) {
+  selectedKey = keyIndex;
+  skills.classList.toggle('interactive', !listView);
+  viewButton.querySelector('span').textContent = listView ? 'Keypad view' : 'List view';
+  keys.forEach((key, i) => {
+    const active = i === keyIndex;
+    const panel = document.getElementById(key.getAttribute('aria-controls'));
+    key.setAttribute('aria-selected', String(active));
+    key.tabIndex = active ? 0 : -1;
+    panel.hidden = !listView && !active;
+    if (listView) {
+      panel.removeAttribute('role');
+      panel.removeAttribute('aria-labelledby');
+      panel.removeAttribute('tabindex');
+    } else {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', key.id);
+      panel.tabIndex = 0;
+    }
+  });
+}
+
+keys.forEach((key, i) => {
+  key.addEventListener('click', () => showSkills(i));
+  key.addEventListener('keydown', event => {
+    const positions = {
+      ArrowLeft: i - 1, ArrowRight: i + 1,
+      ArrowUp: i - 3, ArrowDown: i + 3,
+      Home: 0, End: keys.length - 1,
+    };
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    showSkills((positions[event.key] + keys.length) % keys.length);
+    keys[selectedKey].focus();
+  });
+});
+viewButton.addEventListener('click', () => showSkills(selectedKey, skills.classList.contains('interactive')));
+showSkills(0);
+viewButton.hidden = false;
+
 document.querySelectorAll('[data-case]').forEach(button => {
   const dialog = document.getElementById(button.dataset.case);
   button.setAttribute('aria-haspopup', 'dialog');
@@ -71,6 +225,9 @@ document.querySelectorAll('[data-case]').forEach(button => {
     dialog.showModal();
     dialog.scrollTop = 0;
   });
+});
+
+document.querySelectorAll('dialog').forEach(dialog => {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
@@ -128,3 +285,361 @@ form.addEventListener('submit', async event => {
     sendButton.disabled = false;
   }
 });
+
+// World coordinates are metres on the illustrated route, not geographic locations.
+function createJourneyMap(map, count) {
+  const roads = map.querySelector('.gps-roads');
+  const layers = roads.querySelectorAll(':scope > path');
+  const pin = map.querySelector('.destination');
+  const north = map.querySelector('.north');
+  const distance = map.querySelector('.gps-distance');
+  const leg = 600;
+  const bends = [0, -86, 38, -48, 72, -35];
+  const road = [];
+  const milestones = [];
+  const width = roads.viewBox.baseVal.width;
+
+  // Both the road edges and the navigator use the same fixed street coordinates.
+  function addPoint(x, z) {
+    const prev = road.at(-1);
+    const metres = prev ? prev.metres + Math.hypot(x - prev.x, z - prev.z) : 0;
+    road.push({x, z, metres});
+    return metres;
+  }
+  milestones.push(addPoint(0, 0));
+  for (let i = 0; i < count - 1; i++) {
+    const end = bends[i + 1];
+    const corner = bends[i] + (i % 2 ? -55 : 55);
+    addPoint(bends[i], i * leg + 165);
+    addPoint(corner, i * leg + 285);
+    addPoint(corner, i * leg + 365);
+    addPoint(end, i * leg + 540);
+    milestones.push(addPoint(end, (i + 1) * leg));
+  }
+
+  function position(metres) {
+    const i = road.findIndex(p => p.metres > metres);
+    if (i === -1) return road.at(-1);
+    if (!i) return road[0];
+    const a = road[i - 1], b = road[i];
+    const t = (metres - a.metres) / (b.metres - a.metres);
+    return {x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t};
+  }
+
+  const street = createStreetView(map, position, milestones.at(-1));
+
+  function streetX(z) {
+    const i = road.findIndex(p => p.z > z);
+    if (i === -1) return road.at(-1).x;
+    if (!i) return road[0].x;
+    const a = road[i - 1], b = road[i];
+    return a.x + (b.x - a.x) * (z - a.z) / (b.z - a.z);
+  }
+
+  // Generate blocks once. Turning the camera must never move a building.
+  const blocks = [];
+  for (let row = -8; row <= (count - 1) * 4 + 8; row++) {
+    const front = row * 150 + 12;
+    const back = front + 126;
+    for (const side of [-1, 1]) {
+      const seed = Math.abs(row * 7 + side * 3);
+      let offset = 34;
+      for (let col = 0; col < 11; col++) {
+        const size = col === 0 ? 54 : 92 + ((seed + col) % 3) * 28;
+        const a = offset * side, b = (offset + size) * side;
+        const depths = [front, ...road.filter(p => p.z > front && p.z < back).map(p => p.z), back];
+        const corners = depths.map(z => ({x: streetX(z) + a, z}))
+          .concat(depths.reverse().map(z => ({x: streetX(z) + b, z})));
+        const height = col && (seed + col) % 4 ? 14 + ((seed * col) % 4) * 7 : 0;
+        blocks.push({corners, height, ground: (col + seed) % 5 ? 0 : 1});
+        offset += size + 23;
+      }
+    }
+  }
+
+  function polygon(points) {
+    return 'M' + points.map(p => Math.round(p.x) + ',' + Math.round(p.y)).join(' ') + 'Z';
+  }
+
+  function draw(metres, target, turn) {
+    const origin = position(metres);
+    const goal = milestones[target];
+    const remaining = Math.abs(goal - metres) * .23;
+    const before = position(metres - 44);
+    const after = position(metres + 44);
+    const heading = Math.atan2(after.x - before.x, after.z - before.z) + turn * Math.PI;
+    const sin = Math.sin(heading), cos = Math.cos(heading);
+    // Zoom out for jumps across more than one stop.
+    const zoom = Math.min(1, 625 / Math.max(1, Math.abs(goal - metres)));
+    function project(point) {
+      const dx = (point.x - origin.x) * zoom, dz = (point.z - origin.z) * zoom;
+      const depth = dx * sin + dz * cos;
+      const scale = 340 / Math.max(80, 340 + depth);
+      return {x: width / 2 + (dx * cos - dz * sin) * scale, y: 243 - depth * scale, scale, depth};
+    }
+
+    // Batch each material into one SVG path so the GPS survives canvas resets.
+    const paths = Array(layers.length).fill('');
+    const visible = [];
+    for (const block of blocks) {
+      const points = block.corners.map(project);
+      if (points.every(p => p.depth < -85) || points.every(p => p.depth > 870)
+          || points.every(p => p.x < 0) || points.every(p => p.x > width)) continue;
+      paths[block.ground] += polygon(points);
+      if (block.height) visible.push({points, height: block.height, depth: points[0].depth});
+    }
+    visible.sort((a, b) => b.depth - a.depth);
+    for (const {points, height} of visible) {
+      const roof = points.map(p => ({x: p.x, y: p.y - height * zoom * p.scale}));
+      points.forEach((p, i) => {
+        const j = (i + 1) % points.length;
+        paths[2 + i % 2] += polygon([p, points[j], roof[j], roof[i]]);
+      });
+      paths[4] += polygon(roof);
+    }
+
+    // Only the untravelled portion of the active leg is highlighted.
+    const start = Math.min(metres, goal), end = Math.max(metres, goal);
+    const path = [position(start), ...road.filter(p => p.metres > start && p.metres < end), position(end)];
+    const boundary = side => path.map(p => project({x: p.x + side * 12, z: p.z}));
+    paths[5] = polygon(boundary(-1).concat(boundary(1).reverse()));
+    layers.forEach((layer, i) => layer.setAttribute('d', paths[i]));
+
+    const marker = project(position(goal));
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+    pin.style.left = clamp(marker.x / width * 100, 6, 94) + '%';
+    pin.style.top = clamp(marker.y / 3, 9, 92) + '%';
+    const edge = Math.max(Math.abs(sin), Math.abs(cos));
+    north.style.left = (50 - 50 * cos / edge) + '%';
+    north.style.top = (50 + 50 * sin / edge) + '%';
+    distance.textContent = remaining < 0.0001 ? (target === 0 ? 'Start' : 'Arrived') : Math.ceil(remaining) + ' m';
+    map.classList.toggle('arrived', remaining < 0.0001);
+    street.draw(metres, turn, goal);
+  }
+  return {resize: street.resize, draw, milestones};
+}
+
+function setupJourney(section) {
+  const controls = section.querySelector('.journey-switch');
+  const [mapButton, listButton] = controls.querySelectorAll('button');
+  const map = section.querySelector('#journey-map');
+  const list = section.querySelector('.history');
+  const detail = section.querySelector('dialog');
+  const stops = Array.from(map.querySelectorAll('[data-stop]'));
+  const entries = stops.map(stop => document.getElementById(stop.dataset.stop));
+  const gps = createJourneyMap(map, stops.length);
+  const destinationButton = map.querySelector('.gps-target:not(.at-stop)');
+  const landmarkButton = map.querySelector('.gps-target.at-stop');
+  const future = map.querySelector('.future-route');
+  let revealTimer;
+  const pin = map.querySelector('.destination');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const steps = section.querySelector('.journey-steps');
+  const [back, forward] = steps.querySelectorAll('button');
+  const counter = steps.querySelector('span');
+  const play = map.querySelector('.map-play');
+  const last = stops.length - 1;
+  let current = 0;
+  let target = current;
+  let metres = 0;
+  let turn = 0;
+  let frame = 0;
+  let trip = null;
+  let automatic = false;
+
+  function render() {
+    if (map.hidden) return;
+    gps.draw(metres, target, turn);
+  }
+
+  function controlsState() {
+    const index = trip ? target : current;
+    back.disabled = index === 0;
+    forward.disabled = index === last;
+    const label = frame ? 'Pause' : trip ? 'Resume' : 'Play journey';
+    map.classList.toggle('playing', !!frame);
+    play.querySelector('span').textContent = label;
+    play.setAttribute('aria-label', label === 'Play journey' ? label : label + ' journey');
+    const arrived = current === target && !trip;
+    clearTimeout(revealTimer);
+    if (!arrived || current !== last) {
+      future.hidden = true;
+    } else if (future.hidden) {
+      // Give the NCHL arrival marker time to appear before revealing the road ahead.
+      revealTimer = setTimeout(() => { future.hidden = false; }, 1400);
+    }
+    const landmark = arrived ? current : trip?.landmark;
+    destinationButton.hidden = !trip;
+    destinationButton.textContent = stops[target].textContent.trim();
+    landmarkButton.hidden = landmark == null;
+    if (landmark != null) {
+      const stop = stops[landmark];
+      landmarkButton.replaceChildren(stop.querySelector('.landmark').cloneNode(true), stop.textContent.trim());
+    }
+    pin.setAttribute('aria-label', 'Open ' + entries[target].querySelector('h3').textContent);
+    counter.textContent = (current + 1) + ' / ' + stops.length;
+    counter.setAttribute('aria-label', entries[current].querySelector('h3').textContent);
+    stops.forEach((stop, i) => {
+      stop.classList.toggle('en-route', i === target && i !== current);
+      if (i === current) stop.setAttribute('aria-current', 'step');
+      else stop.removeAttribute('aria-current');
+    });
+    render();
+  }
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    controlsState();
+  }
+
+  function run() {
+    let previous = performance.now();
+    function tick(now) {
+      trip.time += Math.max(0, Math.min(80, now - previous));
+      previous = now;
+      const t = Math.max(0, Math.min(1, (trip.time - trip.delay) / trip.duration));
+      // Cubic interpolation with a rolling speed at both sides of each pass.
+      const fraction = t * t * (3 - 2 * t)
+        + trip.entrySpeed * t * (1 - t) ** 2
+        - trip.exitSpeed * t * t * (1 - t);
+      metres = trip.start + (gps.milestones[target] - trip.start) * fraction;
+      if (trip.delay) {
+        const rotation = Math.min(1, trip.time / trip.delay);
+        turn = trip.heading + (trip.direction - trip.heading) * rotation * rotation * (3 - 2 * rotation);
+      }
+      if (t < 1) {
+        // Keep the logo visible across the handoff to the next GPS target.
+        const landmark = automatic && t < .25 ? current
+          : automatic && t >= .75 ? target : null;
+        if (trip.landmark !== landmark) {
+          trip.landmark = landmark;
+          controlsState();
+        } else render();
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      metres = gps.milestones[target];
+      current = target;
+      frame = 0;
+      if (automatic && current < last) return drive(current + 1, true, true);
+      trip = null;
+      controlsState();
+    }
+    frame = requestAnimationFrame(tick);
+    controlsState();
+  }
+
+  function drive(index, autoplay = false, rolling = false) {
+    cancelAnimationFrame(frame);
+    automatic = autoplay;
+    target = Math.min(last, Math.max(0, index));
+    const delta = gps.milestones[target] - metres;
+    const direction = delta < 0 ? 1 : 0;
+    if ((!motion.matches && !automatic) || Math.abs(delta) < 1) {
+      current = target;
+      metres = gps.milestones[current];
+      turn = direction;
+      trip = null;
+      frame = 0;
+      controlsState();
+      return;
+    }
+    trip = {
+      start: metres, direction, heading: turn, time: 0,
+      entrySpeed: rolling ? .2 : 0,
+      exitSpeed: automatic && target < last ? .2 : 0,
+      landmark: automatic ? current : null,
+      delay: Math.abs(direction - turn) * 280,
+      duration: (automatic ? 1900 : 1450) * Math.max(.5, Math.abs(delta) / 650)
+    };
+    run();
+  }
+
+  function resetPlayback() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    trip = null;
+    automatic = false;
+    turn = 0;
+    metres = gps.milestones[current];
+    target = current;
+    controlsState();
+  }
+
+  back.addEventListener('click', () => drive((trip ? target : current) - 1));
+  forward.addEventListener('click', () => drive((trip ? target : current) + 1));
+  play.addEventListener('click', () => {
+    if (frame) return pause();
+    if (trip) return run();
+    if (current === last) {
+      current = 0;
+      resetPlayback();
+    }
+    drive(current + 1, true);
+  });
+
+  function layout() {
+    if (map.hidden) return;
+    gps.resize();
+    render();
+  }
+
+  function setMap(active) {
+    resetPlayback();
+    steps.hidden = !active;
+    map.hidden = !active;
+    list.hidden = active;
+    mapButton.setAttribute('aria-pressed', String(active));
+    listButton.setAttribute('aria-pressed', String(!active));
+    layout();
+  }
+
+  stops.forEach((stop, i) => {
+    const entry = entries[i];
+    stop.setAttribute('aria-label', stop.textContent.trim() + ', ' + entry.querySelector('.job span').textContent);
+    stop.setAttribute('aria-haspopup', 'dialog');
+    stop.addEventListener('click', () => {
+      current = i;
+      resetPlayback();
+      // Move the live entry so project links and case studies keep their handlers.
+      detail.append(entry);
+      detail.setAttribute('aria-label', entry.querySelector('h3').textContent);
+      detail.showModal();
+      detail.scrollTop = 0;
+    });
+  });
+  pin.addEventListener('click', () => stops[target].click());
+  destinationButton.addEventListener('click', () => stops[target].click());
+  landmarkButton.addEventListener('click', () => stops[trip?.landmark ?? current].click());
+  detail.addEventListener('close', () => {
+    const entry = detail.querySelector("article");
+    list.insertBefore(entry, entries[entries.indexOf(entry) + 1] ?? null);
+  });
+  detail.addEventListener('click', event => {
+    if (event.target.closest('a[href^="#"]')) detail.close();
+  });
+  const linkedEntry = () => entries.find(entry => '#' + entry.id === location.hash);
+  window.addEventListener('hashchange', () => {
+    const entry = linkedEntry();
+    if (entry) {
+      setMap(false);
+      entry.scrollIntoView();
+    }
+  });
+  mapButton.addEventListener('click', () => setMap(true));
+  listButton.addEventListener('click', () => setMap(false));
+  controls.hidden = false;
+  setMap(!linkedEntry());
+  const city = map.querySelector('.city');
+  new ResizeObserver(layout).observe(city);
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) layout();
+  }).observe(city);
+  window.addEventListener('pageshow', layout);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) layout();
+  });
+  motion.addEventListener('change', resetPlayback);
+}
+setupJourney(document.querySelector('#experience'));

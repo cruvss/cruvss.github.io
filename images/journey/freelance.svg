@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#50b3ac"/><stop offset="1" stop-color="#356980"/>
+    </linearGradient>
+    <radialGradient id="base"><stop stop-color="#204856"/><stop offset="1" stop-color="#15293f"/></radialGradient>
+    <path id="arc" d="M36 78A65 65 0 0 1 94 20M29 78A72 72 0 0 1 94 13"/>
+  </defs>
+  <circle cx="100" cy="85" r="81.5" fill="url(#base)" stroke="url(#rim)" stroke-width="5"/>
+  <g stroke="url(#rim)" fill="none" stroke-width="3">
+    <path d="M37 84A63 63 0 0 1 100 25V13m7 7a65 65 0 0 1 58 58m-5 7a60 60 0 0 1-60 60v12m-7-7a65 65 0 0 1-58-58"/>
+    <path d="M53 65Q65 41 87 35M113 35q22 6 34 30M53 104q12 25 34 31m26 0q23-6 34-31" opacity=".7"/>
+    <use href="#arc"/><use href="#arc" transform="rotate(90 100 85)"/><use href="#arc" transform="rotate(180 100 85)"/><use href="#arc" transform="rotate(270 100 85)"/>
+    <path d="M28 85h12m120 0h12M148 35l7 7M45 128l7 7" stroke-width="5"/>
+  </g>
+  <path fill="#eff7f7" d="M81 58 51 85l30 27v-12L64 85l17-15Zm38 0 30 27-30 27v-12l17-15-17-15ZM105 50h10l-20 70H85Z"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" fill="#ed3992">
+  <defs>
+    <g id="cluster">
+      <circle cx="84" cy="6" r="4.8"/><circle cx="116" cy="6" r="4.8"/>
+      <circle cx="56.5" cy="17" r="4.8"/><circle cx="143.5" cy="17" r="4.8"/>
+      <circle cx="85.5" cy="22" r="6.4"/><circle cx="114.5" cy="22" r="6.4"/>
+      <circle cx="66.5" cy="30" r="6.2"/><circle cx="133.5" cy="30" r="6.2"/>
+      <circle cx="83.5" cy="43" r="8.7"/><circle cx="116.5" cy="43" r="8.7"/>
+    </g>
+  </defs>
+  <use href="#cluster"/>
+  <use href="#cluster" transform="rotate(90 100 85)"/>
+  <use href="#cluster" transform="rotate(180 100 85)"/>
+  <use href="#cluster" transform="rotate(270 100 85)"/>
+  <path d="M85 63h30c0 21-4 30-12 36v9q0 4 7 6v2H90v-2q7-2 7-6v-9c-8-6-12-15-12-36Z"/>
+  <path d="M87 69q-7 0-7-7h-7q3 29 24 34m16-27q7 0 7-7h7q-3 29-24 34" fill="none" stroke="#db3b88" stroke-width="3"/>
+</svg>

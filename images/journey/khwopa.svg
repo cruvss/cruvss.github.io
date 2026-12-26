@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+  <defs>
+    <path id="top" d="M48 112A58.5 58.5 0 1 1 152 112"/>
+    <path id="bottom" d="M52 131Q100 172 148 131"/>
+    <path id="star" d="M0-8 2-2.5H8L3 1 5 7 0 3-5 7-3 1-8-2.5H-2Z"/>
+  </defs>
+  <g stroke="#12608c" stroke-width="1.5" fill="#f4f8fa">
+    <circle cx="100" cy="85" r="83"/>
+    <circle cx="100" cy="85" r="77.5"/>
+  </g>
+  <g fill="#b04545" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" stroke="#b04545">
+    <text font-size="17" stroke-width=".65"><textPath href="#top" startOffset="50%" textLength="229" lengthAdjust="spacingAndGlyphs">KHWOPA COLLEGE OF ENGINEERING</textPath></text>
+    <text font-size="11" stroke-width=".4"><textPath href="#bottom" startOffset="50%" textLength="95" lengthAdjust="spacingAndGlyphs">BHAKTAPUR, 2008</textPath></text>
+  </g>
+  <g fill="#146ca3">
+    <use href="#star" x="49" y="124"/><use href="#star" x="151" y="124"/>
+    <path d="M61 116A49.5 49.5 0 1 1 139 116V112H132V107H126V102H120V98H115V94H111V85L126 77 114 74 121 66 110 64 116 59 108 57 112 52H105L107 48H102L100 42 98 48H93L95 52H88L92 57 84 59 90 64 79 66 86 74 74 77 89 85V94H85V98H80V102H74V107H68V112H61Z"/>
+  </g>
+  <g fill="#b04545">
+    <path d="M74 107h52l-26-17Zm6-2 20-13 20 13Z" fill-rule="evenodd"/>
+    <path d="m86 103 14-9 14 9Z"/>
+    <circle cx="100" cy="121" r="13.5"/>
+  </g>
+  <path d="M100 110 91 126H109ZM100 132 91 116H109Z" stroke="white" fill="none" stroke-width=".9"/>
+</svg>

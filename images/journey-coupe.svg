@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 186" stroke="#15172e" stroke-width="2.4" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#eaffff"/><stop offset=".12" stop-color="#34ebee"/>
+      <stop offset=".48" stop-color="#00adb9"/><stop offset=".86" stop-color="#007697"/>
+      <stop offset="1" stop-color="#153558"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#262048"/><stop offset=".53" stop-color="#593d68"/><stop offset="1" stop-color="#fd8d90"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#ddd5f1"/><stop offset=".4" stop-color="#9386a8"/><stop offset="1" stop-color="#45405e"/>
+    </linearGradient>
+    <g id="rear">
+      <rect x="26" y="115" width="42" height="62" rx="7" fill="#101023"/>
+      <path d="M46 67 33 61Q36 50 18 51Q4 52 7 61L33 66L44 77" fill="url(#paint)"/>
+      <path d="M36 70 70 29 59 63" fill="#201931"/>
+    </g>
+    <g id="lights">
+      <path d="M32 91 132 94 125 116 37 113Z" fill="#9d1439"/>
+      <path d="M34 93 128 96 124 108 39 106Z" fill="#ff2455" stroke="none"/>
+      <path d="m39 97 80 2m-77 4 75 2" stroke="#ffcdab" stroke-width="2.7"/>
+      <path d="m54 92 3 20m17-20 2 20m18-19 1 20" opacity=".6"/>
+      <path d="m33 136 72 3 10 11-76-3Z" fill="#15253d"/>
+      <path d="m45 140 35 1" stroke="#fd5874" stroke-width="3"/>
+      <ellipse cx="67" cy="158" rx="15" ry="9" fill="url(#metal)"/>
+      <ellipse cx="67" cy="158" rx="10" ry="6" fill="#141326"/>
+      <path d="M76 65V51h11l6 15" fill="#26233e"/>
+    </g>
+  </defs>
+  <use href="#rear"/><use href="#rear" transform="translate(360) scale(-1 1)"/>
+  <path d="M27 81 47 62 80 17Q87 7 107 7Q180 1 253 7Q273 7 280 17L313 62 333 81 327 141 319 157H41L33 141Z" fill="url(#paint)"/>
+  <path d="M63 59 88 21Q91 15 104 15Q180 10 256 15Q269 15 272 21L297 59Z" fill="url(#glass)"/>
+  <path d="m75 55 19-32 72-4-36 10L99 50m166-28 21 33h-28l-46-32" fill="#ffc2c1" opacity=".18" stroke="none"/>
+  <path d="M86 45h188M91 36h178M96 29h168" opacity=".4" stroke-width="1"/>
+  <path d="M154 41h52l8 7h-68Z" fill="#ff4261"/>
+  <path d="M44 64 316 64 331 79H29Z" fill="#5df5ef"/>
+  <path d="m33 66 80 10h134l80-10-30 15H64Z" fill="#00aeb5" stroke="none"/>
+  <path d="M28 79q152 6 304 0l-4 41-296 1Z" fill="#252337"/>
+  <path d="M32 84q148 5 296 0" stroke="#64ebf2"/>
+  <path d="M24 120 133 122l12-6h70l12 6 109-2-7 33-34 11H65l-34-11Z" fill="url(#paint)"/>
+  <path d="M27 150 110 154 127 145H233l17 9 83-4-8 14-75 7H110l-75-7Z" fill="#17182e"/>
+  <path d="M118 151h124M133 154v13m15-13v13m16-13v13m32-13v13m16-13v13m15-13v13" stroke="#49455d"/>
+  <use href="#lights"/><use href="#lights" transform="translate(360) scale(-1 1)"/>
+  <path d="M173 97h14l-7 6Z" fill="white"/>
+  <rect x="147" y="113" width="66" height="27" rx="3" fill="#ffe9bd"/>
+  <text x="180" y="132" font-family="monospace" font-weight="bold" font-size="15" text-anchor="middle" stroke="none" fill="#2c2040">CRUVSS</text>
+  <path d="M37 48Q180 44 323 48L321 57H39Z" fill="#201f38"/>
+  <path d="M39 49Q180 45 321 49" stroke="#a3fffa" stroke-width="3"/>
+</svg>
