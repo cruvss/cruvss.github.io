@@ -47,10 +47,26 @@ function highlightSection() {
     else link.removeAttribute('aria-current');
   });
 }
+const header = document.querySelector('header');
+const progressBar = document.querySelector('.scroll-progress');
+let isHeaderScrolled = false;
+function updateScrollUI() {
+  const scrolled = window.scrollY > 30;
+  if (scrolled !== isHeaderScrolled) {
+    isHeaderScrolled = scrolled;
+    header.classList.toggle('scrolled', scrolled);
+  }
+  const max = root.scrollHeight - window.innerHeight;
+  const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  progressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
+}
+window.addEventListener('scroll', updateScrollUI, {passive: true});
+window.addEventListener('resize', updateScrollUI, {passive: true});
+updateScrollUI();
 window.addEventListener('scroll', highlightSection, {passive: true});
 window.addEventListener('hashchange', highlightSection);
 highlightSection();
-// Keep the full project list in the document until the display is ready.
+// Keep the full project list in the document until the vintage TV is ready.
 function setupRack(rack) {
   const stage = rack.querySelector('.rack-stage');
   const controls = rack.querySelector('.rack-controls');
@@ -59,69 +75,150 @@ function setupRack(rack) {
   const projects = Array.from(rack.querySelectorAll('article'));
   let position = 0;
   let timer;
-  const tower = document.createElement('div');
-  tower.className = 'rack-tower';
-  stage.append(tower);
+  let staticTimer;
 
-  function part(name, level, face) {
-    const element = document.createElement(name === 'item' ? 'button' : 'div');
-    element.className = 'rack-' + name;
-    element.style.setProperty('--level', level);
-    element.style.setProperty('--face', face);
-    tower.append(element);
-    return element;
-  }
+  const tv = document.createElement('div');
+  tv.className = 'tv-set';
+  tv.innerHTML =
+    '<div class="tv-cabinet">' +
+      '<div class="tv-frame">' +
+        '<div class="tv-screen">' +
+          '<div class="tv-viewport"></div>' +
+          '<div class="tv-scanlines" aria-hidden="true"></div>' +
+          '<div class="tv-static" aria-hidden="true"></div>' +
+          '<div class="tv-osd" aria-hidden="true">CH 01</div>' +
+        '</div>' +
+        '<div class="tv-panel">' +
+          '<div class="tv-tuner">' +
+            '<div class="tv-meters" aria-hidden="true">' +
+              '<span class="tv-meter"><i class="tv-needle"></i></span>' +
+              '<span class="tv-meter"><i></i></span>' +
+            '</div>' +
+            '<div class="tv-dial-plate">' +
+              '<div class="tv-ticks" aria-hidden="true">' +
+                '<i></i><i></i><i></i><i></i><i></i><i></i>' +
+                '<i></i><i></i><i></i><i></i><i></i><i></i>' +
+              '</div>' +
+              '<button class="tv-dial" type="button" aria-label="Next channel"></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tv-mini-knobs">' +
+            '<button class="tv-knob" type="button" aria-label="Previous channel"></button>' +
+            '<span class="tv-knob-cap" aria-hidden="true"></span>' +
+            '<span class="tv-knob-cap" aria-hidden="true"></span>' +
+          '</div>' +
+          '<div class="tv-speaker" aria-hidden="true"></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<svg class="tv-legs" viewBox="0 0 400 64" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="tv-wood-front" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#4e2b18"/>' +
+          '<stop offset=".45" stop-color="#8c5331"/>' +
+          '<stop offset=".8" stop-color="#6b3c21"/>' +
+          '<stop offset="1" stop-color="#3c2011"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="tv-wood-back" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#2d180c"/>' +
+          '<stop offset=".5" stop-color="#53301b"/>' +
+          '<stop offset="1" stop-color="#28150b"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="tv-ferrule" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#8e8677"/>' +
+          '<stop offset=".42" stop-color="#ede6d6"/>' +
+          '<stop offset="1" stop-color="#7c7364"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="200" cy="59" rx="190" ry="4.5" fill="#181512" opacity=".18"/>' +
+      '<ellipse cx="57" cy="49" rx="8" ry="2" fill="#181512" opacity=".26"/>' +
+      '<ellipse cx="343" cy="49" rx="8" ry="2" fill="#181512" opacity=".26"/>' +
+      '<ellipse cx="29" cy="59" rx="10" ry="2.4" fill="#181512" opacity=".34"/>' +
+      '<ellipse cx="371" cy="59" rx="10" ry="2.4" fill="#181512" opacity=".34"/>' +
+      '<rect x="18" y="0" width="364" height="6" fill="#3a2112"/>' +
+      '<path d="M58 0h18L61 49h-7Z" fill="url(#tv-wood-back)" stroke="#231a14" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M54.8 39h9.3L61 49h-7Z" fill="url(#tv-ferrule)" stroke="#231a14" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M324 0h18l4 49h-7Z" fill="url(#tv-wood-back)" stroke="#231a14" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M335.9 39h9.3l.8 10h-7Z" fill="url(#tv-ferrule)" stroke="#231a14" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M28 0h56l-3 8H32Z" fill="#4f2d19" stroke="#231a14" stroke-width="1.3"/>' +
+      '<path d="M316 0h56l-4 8h-49Z" fill="#4f2d19" stroke="#231a14" stroke-width="1.3"/>' +
+      '<path d="M36 0h26L34 59H24Z" fill="url(#tv-wood-front)" stroke="#231a14" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<path d="M26.6 46h13.6L34 59H24Z" fill="url(#tv-ferrule)" stroke="#231a14" stroke-width="1.3" stroke-linejoin="round"/>' +
+      '<path d="M338 0h26l12 59h-10Z" fill="url(#tv-wood-front)" stroke="#231a14" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<path d="M359.8 46h13.6l2.6 13h-10Z" fill="url(#tv-ferrule)" stroke="#231a14" stroke-width="1.3" stroke-linejoin="round"/>' +
+    '</svg>';
+  stage.append(tv);
 
-  // Stack thin circular slices so the shelf rims stay solid at shallow angles.
-  for (const level of [-1.5, -.5, .5, 1.5]) {
-    for (let slice = -3; slice <= 3; slice++) {
-      part('disc', level + slice / 160, 0);
-    }
-  }
-  const covers = ['#9de2cd', '#ff99b3', '#bab1ff'];
-  // Each project stays on its own tier, a third of a turn from the next.
-  const cards = projects.map((project, index) => {
-    part('divider', 0, index);
-    const card = part('item', index - 1, index);
-    card.style.setProperty('--cover', covers[index]);
-    card.append(project.querySelector('.preview'), project.querySelector('h3').textContent);
-    card.addEventListener('click', () => {
-      const offset = (index - position % projects.length + projects.length) % projects.length;
-      if (offset) move(offset === 1 ? 1 : -1);
-      else project.querySelector('[data-case]').click();
+  const screen = tv.querySelector('.tv-screen');
+  const viewport = tv.querySelector('.tv-viewport');
+  const osd = tv.querySelector('.tv-osd');
+  const dial = tv.querySelector('.tv-dial');
+  const knob = tv.querySelector('.tv-knob');
+  const ticks = tv.querySelectorAll('.tv-ticks i');
+
+  const channels = projects.map((project, index) => {
+    const channel = document.createElement('button');
+    channel.className = 'tv-channel';
+    channel.type = 'button';
+    channel.append(project.querySelector('.preview'));
+    channel.setAttribute('aria-label', 'Open ' + project.querySelector('h3').textContent);
+    channel.addEventListener('click', () => {
+      project.querySelector('[data-case]').click();
     });
-    return card;
+    viewport.append(channel);
+    return channel;
   });
+
+  function formatChannel(number) {
+    return String(number).padStart(2, '0');
+  }
+
+  function triggerStatic() {
+    clearTimeout(staticTimer);
+    screen.classList.remove('tuning');
+    void screen.offsetWidth;
+    screen.classList.add('tuning');
+    staticTimer = setTimeout(() => screen.classList.remove('tuning'), 320);
+  }
 
   function render() {
     const current = (position % projects.length + projects.length) % projects.length;
-    tower.style.setProperty('--rotation', (-position * 120) + 'deg');
-    cards.forEach((card, index) => {
+    tv.style.setProperty('--dial', position);
+    tv.style.setProperty('--knob', -position);
+    tv.style.setProperty('--ch', current);
+    channels.forEach((channel, index) => {
       const selected = index === current;
-      if (selected) card.setAttribute('aria-current', 'true');
-      else card.removeAttribute('aria-current');
-      card.setAttribute('aria-label', (selected ? 'Open ' : 'Show ') + projects[index].querySelector('h3').textContent);
+      channel.hidden = !selected;
+      if (selected) channel.setAttribute('aria-current', 'true');
+      else channel.removeAttribute('aria-current');
       projects[index].inert = !selected;
     });
-    count.textContent = (current + 1) + ' / ' + projects.length;
+    ticks.forEach((tick, index) => {
+      tick.classList.toggle('active', index === current * 4);
+    });
+    osd.textContent = 'CH ' + formatChannel(current + 1);
+    count.textContent = 'CH ' + formatChannel(current + 1) + ' / ' + formatChannel(projects.length);
   }
 
   function move(step) {
-    stage.classList.add('turned');
+    stage.classList.add('tuned');
     position += step;
     render();
+    triggerStatic();
   }
 
   function setPlaying(playing) {
     clearInterval(timer);
     timer = playing ? setInterval(() => move(1), 6000) : null;
     rack.classList.toggle('playing', playing);
-    play.setAttribute('aria-label', playing ? 'Pause rotation' : 'Start rotation');
+    play.setAttribute('aria-label', playing ? 'Pause channel rotation' : 'Start channel rotation');
     count.setAttribute('aria-live', playing ? 'off' : 'polite');
   }
 
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
+  dial.addEventListener('click', () => move(1));
+  knob.addEventListener('click', () => move(-1));
   play.addEventListener('click', () => setPlaying(!timer));
   rack.addEventListener('focusin', event => {
     if (event.target !== play) setPlaying(false);
@@ -134,19 +231,19 @@ function setupRack(rack) {
     event.preventDefault();
     setPlaying(false);
     move(event.key === 'ArrowRight' ? 1 : -1);
-    if (stage.contains(event.target)) stage.querySelector('[aria-current]').focus({preventScroll: true});
+    if (viewport.contains(event.target)) viewport.querySelector('[aria-current]').focus({preventScroll: true});
   });
   let startX;
   let swiped = false;
-  stage.addEventListener('click', event => {
+  screen.addEventListener('click', event => {
     if (swiped && event.detail) event.stopPropagation();
   }, true);
-  stage.addEventListener('pointerdown', event => {
+  screen.addEventListener('pointerdown', event => {
     swiped = false;
     event.target.setPointerCapture(event.pointerId);
     startX = event.clientX;
   });
-  stage.addEventListener('pointerup', event => {
+  screen.addEventListener('pointerup', event => {
     const delta = event.clientX - startX;
     if (Math.abs(delta) < 40) return;
     swiped = true;
@@ -630,7 +727,7 @@ function setupJourney(section) {
   mapButton.addEventListener('click', () => setMap(true));
   listButton.addEventListener('click', () => setMap(false));
   controls.hidden = false;
-  setMap(!linkedEntry());
+  setMap(false);
   const city = map.querySelector('.city');
   new ResizeObserver(layout).observe(city);
   new IntersectionObserver(([entry]) => {

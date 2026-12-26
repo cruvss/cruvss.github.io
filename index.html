@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="main_styles.css?v=34">
+  <link rel="stylesheet" href="main_styles.css?v=35">
   <script src="drive.js?v=4" defer></script>
   <script src="script.js?v=27" defer></script>
 </head>
@@ -44,9 +44,10 @@
       <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>
     </symbol>
   </svg>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <div class="wrap bar">
+    <div class="bar">
       <a class="brand" href="#home" aria-label="Sachin Koirala, home"><span aria-hidden="true">&gt;_</span>Sachin<span class="dot">.</span></a>
       <nav id="navigation" aria-label="Main">
         <a href="#about">About</a>
@@ -69,7 +70,7 @@
         <div class="meta"><span><i></i>Open to work</span><span><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg> Kathmandu, Nepal</span></div>
         <h1>Sachin Koirala<span class="dot">.</span></h1>
         <p class="role">AI/ML &amp; Software Engineer</p>
-        <p class="summary">I train <strong>computer vision</strong> models, deploy <strong>ML pipelines</strong> on AWS and build <strong>backend APIs</strong>. At NextWave AI, I cut image processing time by over 40%.</p>
+        <p class="summary">I train <strong>computer vision</strong> models, deploy <strong>ML pipelines</strong> on AWS and build <strong>backend APIs</strong>.</p>
         <div class="actions">
           <a class="button primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="button outline" href="#contact"><svg class="icon mail" aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
@@ -230,7 +231,7 @@
         </div>
         <div class="bio">
           <h2>About me<span class="dot">.</span></h2>
-          <p>I’m Sachin, a computer engineering graduate from Khwopa College of Engineering in Nepal. For my research, I studied how to classify software using two clues — what a file looks like as an image and how the program behaves.</p>
+          <p>I’m Sachin, a computer engineering graduate from Khwopa College of Engineering in Nepal. For my published research, I co-built a model that classifies malware at 84% accuracy by combining bytecode images with runtime API call sequences.</p>
           <p>I like taking a model from training data to a working application. At NextWave AI, I built image processing pipelines. During my fellowship at Nepal Clearing House, I took on a different challenge and built an encrypted document vault.</p>
           <a class="text-link accent" href="#experience">My experience <svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
@@ -462,13 +463,13 @@
           <h2>Tools &amp; experiments<span class="dot">.</span></h2>
           <a class="text-link" href="https://github.com/cruvss?tab=repositories">All repositories <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
-        <div class="rack" role="region" aria-label="Featured tools" aria-roledescription="carousel">
+        <div class="rack tv" role="region" aria-label="Featured tools" aria-roledescription="carousel">
           <div class="rack-stage"></div>
           <div class="rack-controls" hidden>
-            <button class="round" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+            <button class="round" aria-label="Previous channel"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
             <span aria-live="polite"></span>
-            <button class="round" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
-            <button class="round" aria-label="Start rotation">
+            <button class="round" aria-label="Next channel"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+            <button class="round" aria-label="Start channel rotation">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M8 5v14M16 5v14"/></svg>
             </button>
           </div>
@@ -526,7 +527,7 @@
             </article>
           </div>
         </div>
-        <details class="archive" open>
+        <details class="archive">
           <summary>
             <span class="archive-title">Project archive<span class="dot">.</span></span>
             <span class="shelf-key"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Open a book to read its case study</span>
