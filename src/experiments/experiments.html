@@ -1,0 +1,137 @@
+      <div class="wrap block">
+        <div class="section-head">
+          <h2>Tools &amp; experiments<span class="dot">.</span></h2>
+          <a class="text-link" href="https://github.com/cruvss?tab=repositories">All repositories <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="rack tv" role="region" aria-label="Featured tools" aria-roledescription="carousel">
+          <div class="rack-stage"></div>
+          <div class="rack-controls" hidden>
+            <button class="round" aria-label="Previous channel"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+            <span aria-live="polite"></span>
+            <button class="round" aria-label="Next channel"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+            <button class="round" aria-label="Start channel rotation">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M8 5v14M16 5v14"/></svg>
+            </button>
+          </div>
+          <div class="highlights">
+            <article>
+              <div class="preview screen-sample" aria-label="Illustration of TextSnap preparing a dark screenshot for OCR" role="img">
+                <code>python train.py</code>
+                <svg class="icon down" aria-hidden="true"><use href="#down"/></svg>
+                <code>python train.py</code>
+              </div>
+              <div class="brief">
+                <small>Desktop software</small>
+                <h3>TextSnap</h3>
+                <p>I built a GNOME extension that copies text from a screen selection. It adjusts dark screenshots for OCR and retries if Tesseract finds no text.</p>
+                <div class="project-links">
+                  <button class="text-link accent" data-case="textsnap">How it works <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+                  <a class="text-link" href="https://github.com/cruvss/TextSnap" aria-label="TextSnap source"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a>
+                </div>
+              </div>
+            </article>
+            <article>
+              <div class="preview heatmap">
+                <img loading="lazy" src="images/grad-cam.png" width="512" height="389" alt="Grad-CAM heatmap with high activation around the dog’s face and low activation across the cat.">
+              </div>
+              <div class="brief">
+                <small>Model interpretability</small>
+                <h3>Grad-CAM</h3>
+                <p>Which parts of an image influence a prediction? I used PyTorch hooks to turn a ResNet-18 prediction into this heatmap.</p>
+                <div class="project-links">
+                  <button class="text-link accent" data-case="gradcam">Read heatmap <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+                  <a class="text-link" href="https://github.com/cruvss/GRAD-CAM" aria-label="Grad-CAM source"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a>
+                </div>
+              </div>
+            </article>
+            <article>
+              <div class="preview api-sample" role="img" aria-label="Example API request for grade five facts about Newton in English">
+                <div>
+                  <code><b>POST</b> /generate-facts</code>
+                  <pre>&#123;
+  "topic": <span>"Newton"</span>,
+  "grade_level": <span>5</span>,
+  "language": <span>"English"</span>
+&#125;</pre>
+                </div>
+              </div>
+              <div class="brief">
+                <small>Generative AI</small>
+                <h3>Class-Wise Fact Generator</h3>
+                <p>I built a FastAPI service that generates facts for a student’s grade level and turns them into narrated clips with Azure Speech in six languages.</p>
+                <div class="project-links">
+                  <button class="text-link accent" data-case="narration">Explore API <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+                  <a class="text-link" href="https://github.com/cruvss/Class-Wise-Fact-Generator" aria-label="Fact generator source"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <details class="archive">
+          <summary>
+            <span class="archive-title">Project archive<span class="dot">.</span></span>
+            <span class="shelf-key"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Open a book to read its case study</span>
+            <svg class="archive-toggle icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="shelves">
+            <div class="shelf">
+              <div class="upright">
+                <button class="volume rose" data-case="logging">
+                  <span>PII masking library</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+                <button class="volume violet" data-case="latency">
+                  <span>Résumé generator</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+              </div>
+              <div class="stack">
+                <img class="shelf-cat" src="images/shelf-cat.svg" width="240" height="102" alt="" loading="lazy">
+                <button class="volume mint" data-case="job-crm">
+                  <span>JobSeeker CRM</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+                <button class="volume paper" data-case="focusreader">
+                  <span>FocusReader</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+                <button class="volume blue" data-case="legal-sathi">
+                  <span>Legal Sathi</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="shelf">
+              <div class="upright">
+                <button class="volume apricot" data-case="keypoints">
+                  <span>Facial keypoints</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+                <button class="volume midnight" data-case="vehicle-detection">
+                  <span>R-CNN vehicle detection</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+                <button class="volume mint" data-case="steganalysis">
+                  <span>Image steganalysis</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+              </div>
+              <div class="stack">
+                <img class="shelf-plant" src="images/shelf-plant.svg" width="176" height="158" alt="" loading="lazy">
+                <button class="volume violet" data-case="study-aid">
+                  <span>Study aid generator</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+                <button class="volume paper" data-case="visualizer">
+                  <span>2D data visualizer</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+                <button class="volume rose" data-case="house-prices">
+                  <span>House price prediction</span>
+                  <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>

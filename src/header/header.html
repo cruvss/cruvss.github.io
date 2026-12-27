@@ -1,0 +1,16 @@
+<div class="bar">
+  <a class="brand" href="#home" aria-label="Sachin Koirala, home"><span aria-hidden="true">&gt;_</span>Sachin<span class="dot">.</span></a>
+  <nav id="navigation" [class.open]="menuOpen" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#tech">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button class="round" id="theme" appAnimatedThemeToggler type="button" aria-label="Dark theme"><svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg> <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg></button>
+    <a class="button dark" href="sachin_cv.pdf" download="Sachin_Koirala_Resume.pdf" aria-label="Download résumé PDF"><svg class="icon download" aria-hidden="true"><use href="#download"/></svg> Résumé</a>
+    <button id="toggle" (click)="toggleMenu($event)" class="round" aria-label="Navigation" [attr.aria-expanded]="menuOpen" aria-controls="navigation"><svg class="icon menu" aria-hidden="true"><use href="#menu"/></svg> <svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+</div>

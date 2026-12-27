@@ -2,3 +2,6 @@ dump/
 .env
 # config.js
 .vscode/
+/node_modules/
+/dist/
+/.angular/

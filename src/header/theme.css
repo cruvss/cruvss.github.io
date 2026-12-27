@@ -1,0 +1,34 @@
+:root[data-theme-transition]::view-transition-group(root) {
+  animation-duration: var(--theme-duration);
+}
+
+:root[data-theme-transition]::view-transition-old(root),
+:root[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-transition]::view-transition-new(root) {
+  clip-path: circle(0px at var(--theme-origin));
+  animation: theme-reveal var(--theme-duration) cubic-bezier(.33, 0, .16, 1) both;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0px at var(--theme-origin)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+}
+
+#theme { position: relative; }
+#theme .icon { position: absolute; }
+[data-theme=dark] #theme .moon,
+:root:not([data-theme=dark]) #theme .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #theme .icon {
+    transition: transform .48s cubic-bezier(.2, .85, .35, 1.35), opacity .2s ease;
+  }
+  #theme:active .icon { scale: .82; }
+}

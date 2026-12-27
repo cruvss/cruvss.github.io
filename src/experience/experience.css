@@ -1,0 +1,12 @@
+/* Experience */
+.history { position: relative; border-left: 1px solid var(--border); }
+.history article { padding-left: 32px; position: relative; }
+.history article::before { content: ''; position: absolute; top: 8px; left: -7px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--pink); background: var(--bg); }
+.history article:first-child:before { background: var(--pink); }
+.history article + article { margin-top: clamp(56px, 5vw, 76px); }
+.history .project-links { margin-top: 18px; }
+.job { align-items: baseline; flex-wrap: wrap; gap: 4px; }
+.job span, .bottom { font-size: .85rem; }
+h4 { color: var(--accent); margin: 5px 0 12px; font-size: .97rem; }
+.history ul, ol { padding-left: 19px; }
+.history li + li, ol li + li { margin-top: 10px; }

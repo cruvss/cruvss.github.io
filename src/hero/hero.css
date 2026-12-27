@@ -1,0 +1,50 @@
+/* Introduction */
+.hero { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; padding-block: clamp(80px, 12svh, 136px); gap: 18px; }
+.meta, .meta span, .actions, .socials { display: flex; align-items: center; }
+.meta { font-size: .84rem; gap: 17px; font-weight: 600; }
+.meta span { gap: 8px; line-height: 1.2; }
+.meta span + span { border-left: 1px solid var(--border); padding-left: 15px; gap: 6px; }
+h1 { font-size: clamp(3rem, 6.05vw, 5rem); line-height: 1.06; letter-spacing: -.057em; margin: 23px 0 9px; }
+.role { font-size: clamp(1.55rem, 2.65vw, 2.2rem); color: var(--accent); font-weight: 600; letter-spacing: -.04em; }
+.summary { max-width: 515px; margin-top: 22px; font-size: 1.06rem; }
+.actions { gap: 13px; margin-top: 30px; }
+.socials { gap: 25px; margin-top: 23px; flex-wrap: wrap; }
+.socials a { font-weight: 600; font-size: .89rem; min-height: 32px; }
+.socials .icon { width: 1.36em; height: 1.36em; }
+.socials .out { width: .9em; height: .9em; color: var(--text); margin-left: -4px; }
+.visual { position: relative; isolation: isolate; color: var(--code); }
+.visual::before, .architecture {
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.visual::before { content: ''; position: absolute; inset: -9% 0; mask-image: radial-gradient(ellipse,black 45%,transparent 73%); z-index: -1; }
+.workstation { display: block; width: 100%; }
+#cat { cursor: pointer; }
+#cat:focus-visible { outline: none; }
+#cat:focus-visible rect { stroke: var(--accent); }
+#cat[aria-pressed=false] .awake, #cat[aria-pressed=true] .sleep { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor { animation: blink 1.2s steps(2) infinite; }
+  .led { animation: blink 3s steps(2) infinite; }
+  .steam, .zzz { animation: waft 3.4s ease-in-out infinite alternate; }
+}
+@keyframes blink { 50% { opacity: .3; } }
+@keyframes waft { to { opacity: .42; transform: translateY(-5px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > *, .hero .visual {
+    animation: hero-enter .5s cubic-bezier(.2, .75, .3, 1) backwards;
+  }
+  .intro h1 { animation-delay: 50ms; }
+  .intro .role, .hero .visual { animation-delay: 100ms; }
+  .intro .summary { animation-delay: 150ms; }
+  .intro .actions { animation-delay: 200ms; }
+  .intro .socials { animation-delay: 250ms; }
+
+  .actions .primary .icon { transition: translate .22s ease-out; }
+  .actions .primary:is(:hover, :focus-visible) .icon { translate: 0 3px; }
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; translate: 0 12px; }
+}

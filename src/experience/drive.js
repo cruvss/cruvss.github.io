@@ -1,5 +1,5 @@
 // Both the chase view and GPS use SVG so the trip works without a canvas context.
-function createStreetView(map, position, length) {
+export function createStreetView(map, position, length) {
   const city = map.querySelector('.city');
   const car = map.querySelector('.coupe');
   const unit = .23;

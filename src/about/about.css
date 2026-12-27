@@ -1,0 +1,10 @@
+/* Section rhythm and portrait */
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.block { padding-block: clamp(90px, 9vw, 136px); }
+.about-layout { display: grid; align-items: center; grid-template-columns: 40% 1fr; gap: 9%; }
+.portrait { position: relative; margin-inline: auto; width: min(100%, 370px); aspect-ratio: 38/36; display: grid; place-items: center; isolation: isolate; }
+.portrait::before { content: ''; position: absolute; inset: 5% 7%; background: radial-gradient(var(--dots) 1.4px, transparent 1.6px) 0 0 / 14px 14px; transform: rotate(-10deg); z-index: -1; border-radius: 42%; }
+.portrait img { display: block; width: 75%; height: auto; border-radius: 50%; box-shadow: 0 0 0 8px var(--paper), 0 14px 35px #19182c14; }
+.portrait svg { position: absolute; width: 100%; color: var(--ink); }
+.bio p { max-width: 57ch; margin-top: 22px; font-size: 1.05rem; line-height: 1.85; }
+.bio a { margin-top: 26px; }

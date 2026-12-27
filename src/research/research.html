@@ -1,0 +1,29 @@
+<div class="wrap block">
+  <h2>Published research<span class="dot">.</span></h2>
+  <article class="flagship">
+    <div class="project-body">
+      <small>16th IOE Graduate Conference</small>
+      <h3>Multimodal malware classification</h3>
+      <p>My coauthors and I combined images of file bytes with sequences of API calls to classify software into seven categories. Our best model reached <strong>84% accuracy</strong>.</p>
+      <p>The two models differed by just one percentage point in overall accuracy. For spyware, the LSTM caught 63% of samples and the GRU caught 37%. The LSTM’s higher recall came with lower precision.</p>
+      <div class="project-links">
+        <button class="text-link accent" data-case="comparison">Compare models <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+        <a class="text-link" href="https://conference.ioe.edu.np/publications/ioegc16/IOEGC-16-082-D2-6.pdf">Paper (PDF) <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="text-link" href="https://github.com/cruvss/Multimodal-Approach-For-Malware-Classification"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a>
+      </div>
+    </div>
+    <figure class="architecture">
+      <figcaption>Multimodal architecture</figcaption>
+      <div class="flow">
+        <div class="branches">
+          <div class="node"><svg class="icon picture" aria-hidden="true"><use href="#picture"/></svg> Byte images<span>CNN</span></div>
+          <div class="node"><svg class="icon signal" aria-hidden="true"><use href="#signal"/></svg> API calls<span>BiGRU / BiLSTM</span></div>
+        </div>
+        <div class="fork"></div>
+        <div class="node fusion"><svg class="icon fusion" aria-hidden="true"><use href="#fusion"/></svg> Fusion<span>Concatenate</span></div>
+        <div class="connector"></div>
+        <div class="node"><svg class="icon shield" aria-hidden="true"><use href="#shield"/></svg> Classifier<span>7 classes</span></div>
+      </div>
+    </figure>
+  </article>
+</div>

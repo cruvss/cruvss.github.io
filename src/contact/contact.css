@@ -1,0 +1,52 @@
+/* Contact */
+.contact-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 8%;
+  align-items: center;
+  padding-block: clamp(36px, 4vw, 54px);
+}
+.channels h2 { font-size: clamp(1.75rem, 2.5vw, 2.1rem); }
+.channels p { margin: 10px 0 16px; max-width: 40ch; font-size: .94rem; }
+.email { font-size: clamp(1rem, 1.65vw, 1.25rem); letter-spacing: -.025em; }
+.channels .socials { margin-top: 8px; }
+.bottom { padding-block: 16px; border-top: 1px solid var(--line); }
+.bottom .down { transform: rotate(180deg); }
+#contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; font-size: .86rem; line-height: 1.5; }
+.message-field, .send-row { grid-column: 1 / -1; }
+input, textarea { width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--border); padding: 9px 12px; border-radius: 9px; display: block; margin-top: 5px; font-size: 1rem; }
+textarea { min-height: 78px; resize: vertical; }
+.send-row { display: flex; align-items: center; gap: 14px; position: relative; container-type: inline-size; }
+.send-row button { flex: none; min-height: 44px; padding-inline: 17px; font-size: .87rem; }
+.send-row [role=status] { font-weight: 600; }
+#contact-form[data-delivery=sent] [role=status] { color: var(--ink); }
+#contact-form[data-delivery=error] [role=status] { color: var(--accent); }
+button:disabled { opacity: .6; }
+
+/* The pigeon waits above the button until the mail service accepts the request. */
+.pigeon { display: none; position: absolute; width: clamp(78px, 20cqw, 108px); bottom: 100%; left: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-delivery=sending] .pigeon { display: block; animation: hover-mail .65s ease-in-out infinite alternate; }
+  [data-delivery=sent] .pigeon { display: block; animation: deliver-mail 1.65s linear forwards; }
+  .pigeon .near-wing { transform-origin: 73px 60px; animation: wingbeat .36s ease-in-out infinite alternate; }
+  .pigeon .far-wing { transform-origin: 72px 50px; animation: wingbeat .36s -.06s ease-in-out infinite alternate; }
+  .pigeon .letter { transform-origin: 116px 50px; animation: letter-swing .44s ease-in-out infinite alternate; }
+}
+@keyframes hover-mail {
+  from { transform: translate(32px, 10px) scale(.85); }
+  to { transform: translate(32px, 4px) scale(.85); }
+}
+@keyframes wingbeat {
+  from { transform: rotate(9deg); }
+  to { transform: skewX(15deg) scaleY(-.65); }
+}
+@keyframes letter-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(12deg); }
+}
+@keyframes deliver-mail {
+  0% { transform: translate(32px, 7px) scale(.85); animation-timing-function: ease-in; }
+  35% { transform: translate(26cqw, -54px) rotate(-8deg); }
+  68% { transform: translate(55cqw, -72px); opacity: 1; }
+  100% { transform: translate(calc(100cqw - 100%), -170px) scale(.62) rotate(-14deg); opacity: 0; display: none; }
+}

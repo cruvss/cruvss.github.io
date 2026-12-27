@@ -1,0 +1,239 @@
+<dialog id="textsnap" aria-labelledby="textsnap-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>TextSnap / GNOME Shell</small>
+  <h2 id="textsnap-title">Copying text from a screenshot</h2>
+  <p>A terminal in a video or a screenshot in a bug report can contain a command you want to copy. TextSnap lets you select just that region and puts the recognized text on your clipboard.</p>
+  <h3>Preparing the image</h3>
+  <p>With preprocessing enabled, the extension doubles the image dimensions, converts it to grayscale and inverts dark selections. Estimating brightness across the whole selection keeps the decision simple, though mixed backgrounds can be harder to handle.</p>
+  <h3>Handling an empty result</h3>
+  <p>If preprocessing fails, TextSnap uses the original capture. If Tesseract finds no text, the extension retries with automatic page segmentation unless that mode was already active. It also supports scanning QR codes and barcodes before OCR.</p>
+  <div class="project-links">
+    <a class="text-link accent" href="https://github.com/cruvss/TextSnap/blob/main/ocr.js">Read OCR code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+    <a class="text-link" href="https://github.com/cruvss/TextSnap/blob/main/extension.js">GNOME integration <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+</dialog>
+<dialog id="gradcam" aria-labelledby="gradcam-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Grad-CAM / PyTorch</small>
+  <h2 id="gradcam-title">Two animals, one prediction</h2>
+  <figure class="notebook-result">
+    <img loading="lazy" src="images/grad-cam.png" width="512" height="389" alt="The strongest red region surrounds the dog’s face. The cat in the foreground is blue.">
+    <figcaption>Output from my ResNet-18 notebook</figcaption>
+  </figure>
+  <p>The cat fills much of the foreground, yet the strongest activation for the top prediction is around the dog’s face. The colors show relative importance to that class score. They don’t measure confidence or mark object boundaries.</p>
+  <h3>How I made the heatmap</h3>
+  <p>I captured activations and gradients from the final convolutional block of a pretrained ResNet-18. I averaged the gradients to weight each feature map, kept positive contributions and overlaid the result on the photo.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/GRAD-CAM/blob/main/GradCam.ipynb">Open notebook <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="narration" aria-labelledby="narration-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Class-Wise Fact Generator / FastAPI</small>
+  <h2 id="narration-title">From a topic to narrated facts</h2>
+  <p>A teacher supplies a topic, grade level and language. The API returns a list of short facts, narration tones and links to audio files.</p>
+  <h3>Two stages</h3>
+  <ol>
+    <li><code>/generate-facts</code> requests grade-specific text and a narration tone for each fact from OpenAI.</li>
+    <li><code>/convert-to-audio</code> selects an Azure Speech voice for English, Hindi, Arabic, Tamil, Malayalam or Bengali and creates a WAV file for each fact.</li>
+  </ol>
+  <h3>One trade-off</h3>
+  <p>Separate endpoints let a client request narration for existing text. The combined request waits for every clip to finish, so a longer lesson takes more time. I’d return the text first and make audio available as each clip finishes.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/Class-Wise-Fact-Generator/blob/main/code/main.py#L338-L433">View both endpoints <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="comparison" aria-labelledby="research-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>16th IOE Graduate Conference</small>
+  <h2 id="research-title">What the accuracy score missed</h2>
+  <p>Our team paired two views of each file. A convolutional network learned visual patterns from byte images. A sequence model learned patterns from API calls. We joined the features before classification.</p>
+  <h3>Comparing the sequence models</h3>
+  <p>We compared two bidirectional models on the same seven classes. The GRU had a small lead in overall accuracy. The LSTM had a small lead in macro F1, which weights each class equally.</p>
+  <table>
+    <caption>Results from tables 2 and 3 of our paper</caption>
+    <thead><tr><th scope="col">Metric</th><th scope="col">BiGRU</th><th scope="col">BiLSTM</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Accuracy</th><td>84%</td><td>83%</td></tr>
+      <tr><th scope="row">Macro F1</th><td>0.81</td><td>0.82</td></tr>
+      <tr><th scope="row">Spyware recall</th><td>37%</td><td>63%</td></tr>
+      <tr><th scope="row">Spyware precision</th><td>58%</td><td>48%</td></tr>
+    </tbody>
+  </table>
+  <h3>Choosing a model</h3>
+  <p>The GRU trained faster. The LSTM caught a larger share of the spyware samples, but more of its spyware predictions were wrong. I’d weigh the cost of missed cases against the time spent reviewing false alarms.</p>
+  <div class="project-links"><a class="text-link" href="https://conference.ioe.edu.np/publications/ioegc16/IOEGC-16-082-D2-6.pdf">Read paper (PDF) <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a> <a class="text-link" href="https://github.com/cruvss/Multimodal-Approach-For-Malware-Classification"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a></div>
+</dialog>
+<dialog id="food" aria-labelledby="food-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Computer vision / Food-101</small>
+  <h2 id="food-title">Comparing two vision transformers</h2>
+  <p>I used a 70/30 split of Food-101. For each of the 101 categories, I used 700 images for training and 300 for testing.</p>
+  <h3>What changed?</h3>
+  <p>My first version used DeiT and reached 78% test accuracy. I then fine-tuned a Swin Transformer, which uses local attention windows at multiple scales. The second version reached 85% on the test set.</p>
+  <h3>From notebook to demo</h3>
+  <p>I deployed the Swin classifier on Hugging Face Spaces with a Gradio interface so anyone can test the model without running the training notebook. Try an example image or upload a food photo. The demo may take a moment to start after a period of inactivity.</p>
+  <div class="project-links"><a class="text-link" href="https://huggingface.co/spaces/cruvss/FoodVision_Big">Try FoodVision <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a> <a class="text-link" href="https://github.com/cruvss/Food_101"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a></div>
+</dialog>
+<dialog id="vision" aria-labelledby="vision-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>NextWave AI / Computer vision</small>
+  <h2 id="vision-title">Making vision data easier to process</h2>
+  <p>I led a six-person engineering team that delivered three ML projects. One of them used YOLOv9 to detect baseballs in real time.</p>
+  <h3>Preparing data for annotation</h3>
+  <p>I designed a workflow that shared processing between local machines and the cloud. This reduced data processing time by over 40% and helped the team prepare images for annotation faster.</p>
+  <h3>What the result measures</h3>
+  <p>The time saving applies to preparing data. For the detector itself, I’d measure inference latency alongside recall on difficult frames, particularly when the ball is small or blurred.</p>
+</dialog>
+<dialog id="jinseiroku" aria-labelledby="vault-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Jinseiroku / Architecture</small>
+  <h2 id="vault-title">Inside the document vault</h2>
+  <p>I wanted people to keep documents alongside tasks and renewal dates without sending readable files to the server.</p>
+  <h3>What happens on upload?</h3>
+  <ol>
+    <li>Angular encrypts the document in the browser using a separate key for each file.</li>
+    <li>Spring Security checks the request’s JWT before the vault API handles the upload.</li>
+    <li>MinIO stores the encrypted bytes. PostgreSQL holds the records that connect documents to the rest of the application.</li>
+  </ol>
+  <h3>Two trade-offs</h3>
+  <p>Encrypting the document in the browser keeps the content private from the API. It also limits server-side search because the backend can’t index readable document text.</p>
+  <p>Separating files from relational data keeps large objects out of database queries. A failed database write after an upload can leave an unreferenced object. A recovery test I’d add would simulate that failure and check for leftover files.</p>
+  <h3>Deployment</h3>
+  <p>I deployed the application on a DigitalOcean Linux server with Docker, Nginx and HTTPS. Flyway versions database changes. The Stripe Checkout integration runs as a demo.</p>
+  <div class="project-links"><a class="text-link accent" href="https://vault.sachinkoirala.com.np/">Live demo <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a class="text-link" href="https://github.com/cruvss/Jinseiroku/tree/main/backend"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Backend code</a></div>
+</dialog>
+<dialog id="logging" aria-labelledby="logging-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Nepal Clearing House / Java</small>
+  <h2 id="logging-title">Keeping personal data out of logs</h2>
+  <p>Logs help developers diagnose problems, but a single log statement can also copy personally identifiable information (PII) into a second system.</p>
+  <h3>Why a library?</h3>
+  <p>I built a reusable Spring Boot library to detect and mask sensitive values automatically. A shared implementation gives developers one place to maintain masking rules across applications.</p>
+  <h3>Illustrative example with synthetic data</h3>
+  <div class="sample"><code>email=alex&#64;example.com</code><code>email=<b>a***&#64;example.com</b></code></div>
+  <h3>What I’d test</h3>
+  <p>Masking too little risks exposing personal data. Masking too much can hide the request ID needed to trace a failure. I’d test messages with nested fields, missing values and exceptions, checking that identifiers needed for debugging remain useful.</p>
+</dialog>
+<dialog id="latency" aria-labelledby="latency-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>NextWave AI / Performance</small>
+  <h2 id="latency-title">45 seconds saved per résumé</h2>
+  <p>Generating an applicant tracking system (ATS) résumé took a minute on average. I optimized the generator’s core processing logic, bringing that wait down to 15 seconds.</p>
+  <h3>Average response time</h3>
+  <div class="benchmark"><span>Before</span><i></i><b>60s</b><span>After</span><i></i><b>15s</b></div>
+  <p>That’s a 75% reduction in average response time. The average alone doesn’t tell us how long the slowest requests took or how the service behaved under concurrent load.</p>
+  <h3>What I’d measure next</h3>
+  <p>I’d compare median and 95th percentile latency using the same set of short and long résumés at several levels of concurrency, then check the generated documents for missing sections.</p>
+</dialog>
+<dialog id="job-crm" aria-labelledby="job-crm-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>JobSeeker CRM / PostgreSQL + MinIO</small>
+  <h2 id="job-crm-title">Which résumé did I send?</h2>
+  <p>When I tailor a résumé for each role, the latest file on my laptop may be different from the one a recruiter has. I built JobSeeker CRM to keep each application tied to the version I sent.</p>
+  <h3>Keeping the file and its history together</h3>
+  <p>MinIO stores the PDFs. PostgreSQL tracks the applications and their résumé references. A badge on each Kanban card shows the selected version as the application moves through interviews.</p>
+  <h3>A regression test I’d add</h3>
+  <p>Apply with version 1, upload version 2, then reopen the first application. Its badge and download should still point to version 1.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/Job-CRM"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="focusreader" aria-labelledby="focusreader-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>FocusReader / React + Canvas</small>
+  <h2 id="focusreader-title">Keeping one letter in focus</h2>
+  <p>FocusReader displays text or a PDF one word at a time. As short and long words alternate, a highlighted letter stays in the same place on screen.</p>
+  <h3>How the alignment works</h3>
+  <p>I split each word around an anchor letter. Canvas measures the text before it and the width of the letter itself. That gives me the starting position for each word.</p>
+  <h3>Playback at the default speed</h3>
+  <div class="sample"><code>300 words per minute</code><code>60,000 ms ÷ 300 = <b>200 ms per word</b></code></div>
+  <h3>Handling long words</h3>
+  <p>If a word takes up more than 70% of the canvas width, I reduce the font size before calculating its position.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/RSVP"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="legal-sathi" aria-labelledby="legal-sathi-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Legal Sathi / FastAPI + ChromaDB</small>
+  <h2 id="legal-sathi-title">Finding the passages behind a question</h2>
+  <p>Our team built Legal Sathi to help people ask questions about Nepal’s legal documents in everyday language. A question can use different words from the passage that answers it.</p>
+  <h3>Retrieval before generation</h3>
+  <p>We split the documents into passages and encoded them as vectors. For each question, the FastAPI backend retrieves three passages from ChromaDB and includes them in the prompt sent to Llama 3.1.</p>
+  <h3>When the documents don’t cover a question</h3>
+  <p>The closest matches can still be irrelevant. I’d test questions outside the collection and check whether the assistant flags missing evidence before offering an explanation.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/uniquesht1/codewave_legalsathi"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="keypoints" aria-labelledby="keypoints-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Facial keypoints / PyTorch + Streamlit</small>
+  <h2 id="keypoints-title">Locating eyes, noses and mouths</h2>
+  <p>I built an app that marks facial landmarks on an uploaded photo. The model needs to place each point precisely, even when a smile changes the shape of the mouth.</p>
+  <h3>Predicting coordinates</h3>
+  <p>I used a pretrained VGG16 network to extract visual features and trained a regression model to predict pairs of x and y coordinates. The Streamlit app draws the points over the uploaded photo.</p>
+  <h3>Why show the overlay?</h3>
+  <p>A small average error can hide a badly misplaced point. The overlay makes it easy to spot a prediction that lands off the corner of a mouth or drifts away from an eye.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/Facial_keypoints_detection"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="vehicle-detection" aria-labelledby="vehicle-detection-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>R-CNN / PyTorch + ResNet-101</small>
+  <h2 id="vehicle-detection-title">Finding buses and trucks in traffic</h2>
+  <p>A traffic photo can contain several vehicles. I used selective search to propose regions, then an R-CNN with a ResNet-101 backbone to classify each region and refine its bounding box.</p>
+  <h3>How a region gets its training label</h3>
+  <p>I matched each proposed box to the annotation with the highest intersection over union (IoU), a measure of how much two boxes overlap.</p>
+  <div class="sample"><code>Best IoU &gt; 0.50 → <b>bus or truck</b></code><code>Best IoU ≤ 0.50 → background</code></div>
+  <h3>Removing duplicate detections</h3>
+  <p>Several regions can cover the same truck. Non-maximum suppression keeps the highest-scoring box and removes nearby boxes with too much overlap.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/R-CNN"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="steganalysis" aria-labelledby="steganalysis-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Image steganalysis / Ensemble learning</small>
+  <h2 id="steganalysis-title">Detecting hidden messages in images</h2>
+  <p>Two images can look identical even if one contains a hidden message. Our team studied whether statistical patterns in the image could reveal that difference.</p>
+  <h3>How we made the prediction</h3>
+  <p>We used CC-C300 features from the IStego100K dataset. We trained multiple Fisher linear discriminant classifiers on resampled data and combined their predictions using bagging.</p>
+  <h3>What I’d check before trusting a score</h3>
+  <p>I’d keep each original image and its modified version in the same data split. That would test whether the ensemble can recognize the pattern in photos it has never seen.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/Image-Steganalysis-Using-Ensemble-Classifiers"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="study-aid" aria-labelledby="study-aid-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>Study aid generator / FastAPI + Streamlit</small>
+  <h2 id="study-aid-title">One topic, several ways to explain it</h2>
+  <p>A student might need a short definition, a familiar analogy and a practice question about the same concept. I built a tool that accepts those instructions together.</p>
+  <h3>One request from the interface</h3>
+  <p>The Streamlit app sends the topic, subject, grade level and prompts to FastAPI. The API combines each prompt with the lesson details and returns the explanations in order.</p>
+  <h3>Example lesson</h3>
+  <div class="sample"><code>Grade 6 · Science · Evaporation</code><code>1. Explain why wet clothes dry.</code><code>2. Ask what changes on a windy day.</code></div>
+  <h3>Where the wait comes from</h3>
+  <p>The model handles one prompt at a time. I’d compare that with running a few requests concurrently while preserving the order of the answers.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/Study-Aid-System/tree/main"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="visualizer" aria-labelledby="visualizer-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>2D data visualizer / Streamlit + Matplotlib</small>
+  <h2 id="visualizer-title">Choosing a chart for a CSV file</h2>
+  <p>I built a Streamlit app to explore a CSV file without editing plotting code. It supports six views, from line charts to a correlation matrix.</p>
+  <h3>Checking the columns first</h3>
+  <p>A bar chart can use a category on the horizontal axis. A scatter plot needs two numeric columns. The app checks the selected columns and explains which choice needs to change.</p>
+  <h3>Example with housing data</h3>
+  <div class="sample"><code>District × price → <b>box plot</b></code><code>Area × price → <b>scatter plot</b></code></div>
+  <h3>From preview to download</h3>
+  <p>Matplotlib writes the figure to an in-memory buffer so the user can download a 300 DPI PNG.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/2D-Data-Visualization"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>
+<dialog id="house-prices" aria-labelledby="house-prices-title">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <small>House price prediction / scikit-learn</small>
+  <h2 id="house-prices-title">Comparing housing listings in Nepal</h2>
+  <p>One listing gives land area in ropani, another in aana, and a third in square feet. I converted land areas to aana and road widths to meters before comparing regression models.</p>
+  <h3>How the models compared</h3>
+  <p>I held out 20% of the listings for testing and evaluated all three models on that same split.</p>
+  <table>
+    <caption>Test results from the Nepal housing notebook</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">R²</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Linear regression</th><td>0.276</td></tr>
+      <tr><th scope="row">Random forest</th><td>0.332</td></tr>
+      <tr><th scope="row">XGBoost</th><td>0.258</td></tr>
+    </tbody>
+  </table>
+  <h3>What the best score tells me</h3>
+  <p>The random forest explained about a third of the variation in test prices. I’d inspect errors by neighborhood and price range before using it to estimate an individual home’s value.</p>
+  <div class="project-links"><a class="text-link accent" href="https://github.com/cruvss/House-Price-Prediction"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</dialog>

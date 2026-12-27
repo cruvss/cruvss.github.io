@@ -1,0 +1,134 @@
+<div class="journey-header">
+  <h2>My journey<span class="dot">.</span></h2>
+  <div class="journey-switch" role="group" aria-label="Journey view" hidden>
+    <button aria-controls="journey-map"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Map</button>
+    <button aria-controls="journey-list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>List</button>
+  </div>
+</div>
+<div id="journey-map" hidden>
+  <div class="drive">
+    <svg class="city" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div class="future-route" hidden>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M12 18v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="4"/>
+        <rect x="6" y="16" width="28" height="21" rx="5" fill="currentColor"/>
+        <path d="M20 24v6" stroke="#211b34" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span>Next stop unknown</span>
+    </div>
+    <img class="coupe" src="images/journey-coupe.svg" alt="" width="360" height="186">
+    <div class="gps">
+      <svg class="gps-roads" viewBox="0 0 396 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="gps-route" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="25" y2="246">
+            <stop stop-color="#ff70b6"/>
+            <stop offset=".68" stop-color="#ff63ae"/>
+            <stop offset="1" stop-color="#ff69b4" stop-opacity=".26"/>
+          </linearGradient>
+        </defs>
+        <path fill="#a09d9b"/>
+        <path fill="#929990"/>
+        <path fill="#868798"/>
+        <path fill="#777887"/>
+        <path fill="#9899a9"/>
+        <path fill="url(#gps-route)" stroke="#ffe0ec" stroke-opacity=".5" stroke-width="1.5"/>
+        <g class="gps-unknown">
+          <path d="M198 243V165L222 133V99L204 77" fill="none" stroke="#ff8aba" stroke-width="10" stroke-dasharray="17 10"/>
+          <circle cx="204" cy="66" r="35" fill="#211b34" stroke="#ff8aba" stroke-width="5"/>
+          <text x="204" y="85" text-anchor="middle" fill="white" font-size="55" font-weight="800">?</text>
+        </g>
+      </svg>
+      <span class="north" aria-hidden="true">N</span>
+      <svg class="locator" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22"/><path d="M22 9 33 33 22 26 11 33Z" fill="white"/></svg>
+      <button class="destination" aria-haspopup="dialog"></button>
+      <span class="gps-distance"></span>
+    </div>
+    <button class="gps-target" aria-haspopup="dialog" hidden></button>
+    <button class="gps-target at-stop" aria-haspopup="dialog" hidden></button>
+    <button class="map-play" aria-label="Play journey">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M8 5v14M16 5v14"/></svg>
+      <span>Play journey</span>
+    </button>
+  </div>
+  <div class="landmarks">
+    <button data-stop="uniglobe">
+      <img class="landmark" src="images/journey/uniglobe.svg" alt="">
+      +2 Science
+    </button>
+    <button data-stop="khwopa">
+      <img class="landmark" src="images/journey/khwopa.svg" alt="">
+      Khwopa
+    </button>
+    <button data-stop="hult">
+      <img class="landmark" src="images/journey/hult.svg" alt="">
+      Hult Prize
+    </button>
+    <button data-stop="freelance">
+      <img class="landmark" src="images/journey/freelance.svg" alt="">
+      Freelance
+    </button>
+    <button data-stop="nextwave">
+      <img class="landmark" src="images/journey/nextwave.svg" alt="">
+      NextWave AI
+    </button>
+    <button data-stop="nchl">
+      <img class="landmark" src="images/journey/nchl.svg" alt="">
+      NCHL
+    </button>
+  </div>
+</div>
+<div class="journey-steps" role="group" aria-label="Journey navigation" hidden>
+  <button><svg class="icon" aria-hidden="true"><use href="#right"/></svg>Previous</button>
+  <span role="status"></span>
+  <button>Next<svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+</div>
+<div class="history" id="journey-list">
+  <article id="uniglobe">
+    <div class="job"><h3>Uniglobe Secondary School</h3><span>2018 – 2020</span></div>
+    <h4>+2 Science · Kathmandu</h4>
+    <p>I completed my higher secondary education in science under Nepal’s National Examinations Board, earning a GPA of 3.61 out of 4.</p>
+  </article>
+  <article id="khwopa">
+    <div class="job"><h3>Khwopa College of Engineering</h3><span>2021 – 2025</span></div>
+    <h4>B.E. in Computer Engineering · Bhaktapur</h4>
+    <p>At Khwopa, I studied computer engineering and researched how to identify malware by combining images of files with sequences of instructions.</p>
+    <div class="project-links"><a class="text-link accent" href="#research">Explore my research <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></div>
+  </article>
+  <article id="hult">
+    <div class="job"><h3>Hult Prize at KhCE</h3><span>Dec 2023 – Feb 2024</span></div>
+    <h4>Technical Lead</h4>
+    <p>I coordinated a five-person team that kept the audiovisual equipment and digital platforms running throughout a month-long event for over 300 participants.</p>
+  </article>
+  <article id="freelance">
+    <div class="job"><h3>Freelance</h3><span>Jun – Dec 2024</span></div>
+    <h4>Machine Learning Developer</h4>
+    <ul>
+      <li>Developed a glaucoma detection model using retinal images and evolutionary algorithms for feature selection.</li>
+      <li>Built educational tools with OpenAI APIs and Azure Text to Speech.</li>
+    </ul>
+  </article>
+  <article id="nextwave">
+    <div class="job"><h3>NextWave AI</h3><span>May – Oct 2025</span></div>
+    <h4>Machine Learning Engineer</h4>
+    <ul>
+      <li>Led six engineers across three ML projects, including a real-time baseball detector built with YOLOv9.</li>
+      <li>Reduced processing time for vision data by over 40% by splitting work between local machines and the cloud.</li>
+      <li>Automated data collection and model training on AWS for horse race prediction using five years of historical data.</li>
+      <li>Built FastAPI services for speech fluency scoring and emotion detection.</li>
+    </ul>
+    <div class="project-links"><button class="text-link accent" data-case="vision">Vision pipeline case study <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button></div>
+  </article>
+  <article id="nchl">
+    <div class="job"><h3>Nepal Clearing House Limited</h3><span>Apr – Jul 2026</span></div>
+    <h4>Software Engineer Fellowship</h4>
+    <ul>
+      <li>Deployed Jinseiroku on a DigitalOcean Linux server using Docker, Nginx and HTTPS.</li>
+      <li>Built a reusable Spring Boot library to mask personal information in application logs.</li>
+    </ul>
+    <div class="project-links"><a class="text-link accent" href="#jinseiroku-project">View Jinseiroku <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></a></div>
+  </article>
+</div>
+<a href="sachin_cv.pdf" class="text-link accent" target="_blank" rel="noopener">View résumé (PDF) <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+<dialog id="journey-detail" aria-label="Journey milestone">
+  <form method="dialog"><button class="round" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+</dialog>

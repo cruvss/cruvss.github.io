@@ -1,0 +1,51 @@
+<div class="section-head">
+  <h2>Featured projects<span class="dot">.</span></h2>
+  <a class="text-link" href="#experiments">More projects <svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+<article class="flagship">
+  <div class="project-body">
+    <div class="project-heading"><span class="tile"><svg class="icon picture" aria-hidden="true"><use href="#picture"/></svg></span><h3>Food-101 image classifier</h3></div>
+    <p>I trained two vision transformers to recognize 101 types of food. Swin reached <strong>85% test accuracy</strong>, so I deployed it as a Gradio app on Hugging Face Spaces.</p>
+    <ul class="tags"><li>PyTorch</li><li>Swin Transformer</li><li>Gradio</li></ul>
+    <div class="project-links">
+      <button class="text-link accent" data-case="food">Training &amp; deployment <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+      <a class="text-link" href="https://huggingface.co/spaces/cruvss/FoodVision_Big">Try demo <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="text-link" href="https://github.com/cruvss/Food_101"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a>
+    </div>
+  </div>
+  <figure class="architecture">
+    <figcaption>Food-101 test accuracy</figcaption>
+    <div class="accuracy">
+      <div class="score"><span>DeiT</span><b>78%</b></div>
+      <meter min="0" max="100" value="78" aria-label="DeiT accuracy">78%</meter>
+      <div class="score"><span>Swin Transformer</span><b>85%</b></div>
+      <meter min="0" max="100" value="85" aria-label="Swin accuracy">85%</meter>
+      <p>7 percentage points higher on 30,300 test images</p>
+    </div>
+  </figure>
+</article>
+<article class="flagship" id="jinseiroku-project">
+  <div class="project-body">
+    <div class="project-heading"><span class="tile"><svg class="icon vault" aria-hidden="true"><use href="#vault"/></svg></span><h3>Jinseiroku document vault</h3></div>
+    <p>I built a full-stack app for storing documents and tracking renewals. The browser encrypts each file before upload. The Spring Boot API stores the encrypted file in MinIO and its record in PostgreSQL.</p>
+    <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Angular</li><li>PostgreSQL</li></ul>
+    <div class="project-links">
+      <button class="text-link accent" data-case="jinseiroku">Explore architecture <svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+      <a class="text-link" href="https://vault.sachinkoirala.com.np/">Live demo <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="text-link" href="https://github.com/cruvss/Jinseiroku"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg> Source</a>
+    </div>
+  </div>
+  <figure class="architecture">
+    <figcaption>Document upload</figcaption>
+    <div class="flow upload">
+      <div class="node"><svg class="icon browser" aria-hidden="true"><use href="#browser"/></svg> Angular<span>Encrypt file</span></div>
+      <div class="connector"></div>
+      <div class="node"><img src="images/spring.svg" alt=""> Spring Boot<span>REST API</span></div>
+      <div class="fork"></div>
+      <div class="branches">
+        <div class="node"><svg class="icon db" aria-hidden="true"><use href="#db"/></svg> PostgreSQL<span>File records</span></div>
+        <div class="node"><svg class="icon box" aria-hidden="true"><use href="#box"/></svg> MinIO<span>Encrypted files</span></div>
+      </div>
+    </div>
+  </figure>
+</article>

@@ -1,0 +1,10 @@
+dialog { width: min(640px, 92%); max-height: 85dvh; padding: clamp(25px,4.2vw,54px); border: 1px solid var(--line); border-radius: 20px; overscroll-behavior: contain; }
+dialog::backdrop { background: #11131cb0; }
+dialog form { position: sticky; top: 16px; height: 0; z-index: 1; }
+dialog .round { background: var(--band); position: absolute; right: -14px; top: -12px; }
+dialog h2 { font-size: 2rem; margin: 14px 0; }
+dialog small { display: flex; align-items: center; min-height: 38px; margin-right: 50px; color: var(--accent); }
+dialog p + .sample { margin-top: 14px; }
+dialog h3 { font-size: 1.2rem; margin: 24px 0 10px; }
+dialog p + p, dialog .project-links, dialog .benchmark + p { margin-top: 18px; }
+html:has(dialog[open]) { overflow: hidden; }

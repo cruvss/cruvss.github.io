@@ -1,0 +1,121 @@
+/* Technical skills */
+.skills-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.skill-view:not([hidden]) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-size: .9rem; font-weight: 700; }
+.skill-view:hover { color: var(--accent); }
+.keypad, .interactive .keys-icon, #tech:not(.interactive) .list-icon { display: none; }
+.skills-layout { margin-top: clamp(38px, 5vw, 72px); }
+.interactive .skills-layout { display: grid; grid-template-columns: 45% 1fr; gap: 9%; align-items: center; }
+.skill-details ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
+.skill-details li { background: var(--band); border: 1px solid var(--line); border-radius: 7px; font-size: .9rem; font-weight: 600; line-height: 1.5; padding: 5px 11px; }
+.skill-details .text-link { text-align: left; justify-self: start; }
+.skill-details [data-case]:not([aria-haspopup]) { display: none; }
+.interactive .skill-details h3 { font-size: clamp(1.55rem, 2.3vw, 2rem); margin-bottom: 18px; }
+.interactive .skill-details p { margin: 24px 0 15px; max-width: 52ch; }
+#tech:not(.interactive) article {
+  display: grid;
+  grid-template-columns: 20% 1fr 24%;
+  align-items: center;
+  gap: 2%;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+#tech:not(.interactive) article h3 { font-size: 1.2rem; }
+#tech:not(.interactive) article p { display: none; }
+
+/* A six-key pad with a raised case and independently moving keycaps. */
+.interactive .skills-layout::before {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: stretch;
+  margin-block: -10px -26px;
+  background: radial-gradient(var(--dots) 1px, transparent 1.25px) 0 0 / 16px 16px;
+  mask-image: radial-gradient(ellipse, black 60%, transparent 74%);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.interactive .keypad {
+  --edge: #252336;
+  --depth: clamp(6px, .75vw, 10px);
+  --rim: clamp(12px, 1.55vw, 20px);
+  position: relative;
+  display: block;
+  grid-area: 1 / 1;
+  margin: 44px auto 22px;
+  width: min(96%, 474px);
+  padding: 0 var(--rim) var(--rim);
+  background: #e9e8f3;
+  color: var(--edge);
+  border: 3px solid;
+  border-radius: 23px;
+  box-shadow: inset 0 4px #fff, inset 0 -4px #d1d0e0, 0 8px #9b9ab3, 0 11px var(--edge), 0 22px 0 -1px #27234d13;
+  transform: rotate(-3deg);
+}
+.key-cable { position: absolute; width: 51%; bottom: 100%; right: 12%; }
+.keypad-top { display: flex; align-items: center; gap: 16px; height: clamp(35px, 3.8vw, 46px); }
+.keypad-top b { font: 900 1.35rem monospace; letter-spacing: -.15em; }
+.keypad-top i { width: 52px; height: 10px; background: repeating-linear-gradient(-65deg, transparent 0 4px, #74738e 4px 7px); }
+.keypad-top span { margin: 0 32px 0 auto; width: 10px; height: 10px; border: 2px solid; border-radius: 50%; background: #ff648a; box-shadow: 15px 0 0 -2px #ffcc8c, 15px 0, 30px 0 0 -2px #83e2c1, 30px 0; }
+.skill-keys { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: calc(6px + var(--depth)) 6px; padding: 5px 5px calc(5px + var(--depth)); border-radius: 15px; background: var(--edge); }
+#key-ml { --cap: #ff96b0; }
+#key-cv { --cap: #b9b1ff; }
+#key-lm { --cap: #9fe4d1; }
+#key-deploy { --cap: #a9d4ff; }
+#key-web { --cap: #ffce95; }
+#key-data { --cap: #fffaf3; }
+.skill-keys button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px 4px;
+  min-height: clamp(86px, 8.2vw, 108px);
+  font: 700 clamp(.8rem, 1.1vw, .95rem)/1.1 var(--heading);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  background: var(--cap);
+  border-radius: 10px;
+  box-shadow: inset 0 4px #ffffff66, inset 0 -3px #2221381a, 0 var(--depth) color-mix(in srgb, var(--cap), var(--edge) 36%);
+  transition: transform .15s, box-shadow .15s;
+}
+.skill-keys .icon { width: 32px; height: 32px; }
+.skill-keys button:hover { transform: translateY(-2px); }
+.skill-keys button:is([aria-selected=true],:active) {
+  transform: translateY(var(--depth));
+  box-shadow: inset 0 3px 0 #27254340;
+}
+.skill-keys button[aria-selected=true]::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--edge);
+}
+.skill-keys button:focus-visible { outline: 3px solid var(--edge); outline-offset: -6px; }
+@media (max-width: 980px) {
+  .interactive .skills-layout { grid-template-columns: 48% 1fr; gap: 5%; }
+  .skill-details li { font-size: .83rem; padding: 4px 8px; }
+  #tech:not(.interactive) article { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 740px) {
+  .interactive .skills-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 26px; }
+  .interactive .keypad { width: min(95%, 400px); transform: rotate(-2deg); }
+  .skill-keys button { min-height: 80px; font-size: .8rem; gap: 6px; }
+  .skill-keys .icon { width: 26px; height: 26px; }
+  .skill-view:not([hidden]) { font-size: .8rem; gap: 5px; }
+  .skills-header h2 { font-size: clamp(1.45rem, 6vw, 2rem); }
+  .interactive .skill-details h3 { font-size: 1.4rem; margin-bottom: 14px; }
+  .interactive .skill-details p { margin: 16px 0 12px; font-size: .95rem; }
+}
+@media (max-width: 375px) {
+  .interactive .keypad { --rim: 8px; }
+  .skill-keys button { font-size: .73rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .interactive .skill-details article { animation: show-skill .22s ease-out; }
+}
+@keyframes show-skill { from { opacity: .5; transform: translateY(5px); } }

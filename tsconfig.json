@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "preserve",
+    "strict": true,
+    "allowJs": true,
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "outDir": "dist/out-tsc"
+  },
+  "angularCompilerOptions": {"strictTemplates": true},
+  "files": ["src/main.ts"]
+}

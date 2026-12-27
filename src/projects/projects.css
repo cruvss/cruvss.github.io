@@ -1,0 +1,70 @@
+/* Featured work */
+.section-head, .job, .bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.section-head, #research h2 { margin-bottom: clamp(44px, 5vw, 74px); }
+.flagship { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: center; gap: 7%; }
+.flagship + .flagship { margin-top: clamp(72px, 8vw, 114px); }
+#jinseiroku-project { scroll-margin-top: 36px; }
+#jinseiroku-project .architecture { grid-row: 1; grid-column: 1; }
+.project-body { display: flex; align-items: start; flex-direction: column; gap: 22px; }
+.project-body p { max-width: 53ch; }
+#research small { color: var(--accent); }
+#research h3 { max-width: 22ch; }
+.project-heading { display: flex; align-items: center; gap: 14px; }
+.flagship h3 { font-size: clamp(1.6rem, 2.35vw, 2rem); text-wrap: balance; }
+.tile { background: var(--tint); color: var(--accent); font-size: 1.26rem; width: 46px; height: 46px; border-radius: 13px; flex: none; }
+.tags, .project-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tags { list-style: none; padding: 0; }
+.tags li { font-size: .77rem; font-weight: 600; border: 1px solid var(--line); background: var(--band); padding: 3px 10px; border-radius: 6px; }
+.project-links { margin-top: 9px; gap: 13px 24px; }
+.architecture {
+  position: relative;
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  min-height: 365px;
+  padding: 70px 30px 45px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background-color: var(--band);
+}
+#research .architecture { background-color: var(--paper); }
+.architecture figcaption, small { font: 600 .74rem/1.3 monospace; text-transform: uppercase; letter-spacing: .1em; }
+.architecture figcaption { position: absolute; top: 25px; left: 28px; }
+.flow { width: 100%; max-width: 445px; display: grid; grid-template-columns: 1fr .48fr 1fr .33fr 1fr; align-items: center; }
+.node { color: var(--ink); background: var(--paper); border: 1px solid var(--border); border-radius: 12px; font-weight: 700; font-size: .84rem; line-height: 1.5; display: grid; justify-items: center; padding: 15px 4px; box-shadow: 0 3px 5px #17192509; }
+.node span { color: var(--text); font-size: .73rem; font-weight: 500; }
+.node :is(svg,img) { width: 26px; height: 26px; margin-bottom: 6px; }
+.flow > .node:nth-child(3) { border-color: var(--pink); }
+.node.fusion svg { color: var(--accent); }
+.branches { display: grid; gap: 22px; }
+.branches .node:first-child svg { color: #5383d2; }
+.branches .node:last-child svg { color: var(--pink); }
+.fork, .connector { position: relative; height: 2px; background: var(--text); }
+.fork { width: 50%; justify-self: end; transform: scaleX(-1); }
+.upload .fork { justify-self: start; transform: none; }
+.fork:before { content: ""; position: absolute; width: 100%; height: 120px; left: 100%; top: -60px; border: solid var(--text); border-width: 2px 0 2px 2px; border-radius: 9px 0 0 9px; }
+.connector:after { content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px; border: solid var(--text); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+#jinseiroku-project .tile { background: #dcf7ee; color: #09624b; }
+.sample, .benchmark { border-radius: 10px; color: var(--code); background: var(--band); width: 100%; padding: 18px 22px; display: grid; gap: 8px; font-size: .88rem; line-height: 1.6rem; }
+.sample code { overflow-wrap: anywhere; }
+.sample code:first-child { color: var(--text); }
+.sample b { color: var(--accent); }
+.benchmark { grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 15px; }
+.benchmark i { height: 10px; background: var(--border); border-radius: 3px; }
+.benchmark i:last-of-type { width: 25%; background: var(--green); }
+.accuracy {
+  width: min(100%, 420px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: clamp(17px,2vw,28px);
+  border-radius: 14px;
+  font-size: .88rem;
+}
+.score { display: flex; justify-content: space-between; font-weight: 600; }
+.score b { font: bold 1.15rem var(--heading); color: var(--ink); }
+.accuracy meter { display: block; width: 100%; height: 12px; margin: 7px 0 17px; appearance: none; background: var(--line); border-radius: 5px; border: 0; overflow: hidden; --bar: #8895b7; }
+.accuracy meter:last-of-type { --bar: var(--green); }
+.accuracy meter::-webkit-meter-bar { background: var(--line); border: 0; height: 12px; }
+.accuracy meter::-webkit-meter-optimum-value { background: var(--bar); border-radius: 5px; }
+.accuracy meter::-moz-meter-bar { background: var(--bar); border-radius: 5px; }
+.accuracy p { font-size: .81rem; }
