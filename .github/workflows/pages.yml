@@ -1,7 +1,7 @@
 name: Deploy portfolio
 on:
   push:
-    branches: [main]
+    branches: [feat/migrate-to-angularjs]
   workflow_dispatch:
 permissions:
   contents: read
